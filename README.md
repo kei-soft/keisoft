@@ -16,6 +16,7 @@
 | **PhotoView** | 폴더를 훑어보고, 크게 열어 보고, 바로 고치는 이미지 관리자·뷰어·편집기 | [소개](https://keisoft.kr/photoview/) | [PhotoView.msi](https://keisoft.kr/photoview/PhotoView.msi) |
 | **AutoSub** | 영상을 끌어다 놓으면 Whisper 음성 인식으로 SRT 자막을 만들어 주는 자동 자막 추출기 (설치 없이 실행) | [소개](https://keisoft.kr/autosub/) | [AutoSub-portable.zip](https://keisoft.kr/autosub/AutoSub-portable.zip) |
 | **FastFind** | NTFS 파일 목록을 메모리에 올려 두고 입력하는 즉시 찾는 파일 검색기 (정규식·필터 지원, 설치 없이 실행) | [소개](https://keisoft.kr/fastfind/) | [FastFind.exe](https://keisoft.kr/fastfind/FastFind.exe) |
+| **Dropperch** | 파일·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 임시 보관함 (트레이 상주·단축키, 설치 없이 실행) | [소개](https://keisoft.kr/dropperch/) | [Dropperch.exe](https://keisoft.kr/dropperch/Dropperch.exe) |
 
 모두 Windows 10/11용입니다. 설치 파일에 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다.
 
@@ -32,6 +33,7 @@ quickcapture/     QuickCapture 소개 페이지 + 설치 파일
 photoview/        PhotoView 소개 페이지 + 설치 파일
 autosub/          AutoSub 소개 페이지 + 실행 파일(.zip, 설치 불필요)
 fastfind/         FastFind 소개 페이지 + 실행 파일(.exe, 설치 불필요)
+dropperch/        Dropperch 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 CNAME             사용자 지정 도메인 (keisoft.kr)
 ```
 

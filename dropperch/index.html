@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropperch — 파일을 잠깐 올려두는 임시 보관함</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="파일·폴더·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 Windows 임시 보관함입니다. 시계표시줄 상주, 단축키, 다크 모드, 한국어·영어를 지원합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="케이소프트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Dropperch — 파일을 잠깐 올려두는 임시 보관함">
+<meta property="og:description" content="파일·폴더·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 Windows 임시 보관함입니다. 시계표시줄 상주, 단축키, 다크 모드, 한국어·영어를 지원합니다.">
+<meta property="og:url" content="https://keisoft.kr/dropperch/">
+<meta property="og:image" content="https://keisoft.kr/dropperch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dropperch 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dropperch — 파일을 잠깐 올려두는 임시 보관함">
+<meta name="twitter:description" content="파일·폴더·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 Windows 임시 보관함입니다. 시계표시줄 상주, 단축키, 다크 모드, 한국어·영어를 지원합니다.">
+<meta name="twitter:image" content="https://keisoft.kr/dropperch/og.jpg">
+<style>
+  /* #region 테마 */
+  :root {
+    --bg: #1e1f24; --panel: #282a32; --line: #3a3d48; --text: #ebecf0; --sub: #9aa0ae;
+    --accent: #2563eb; --accent2: #0ea5e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+    font-family: "Segoe UI Variable", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  h2 { font-size: 1.5rem; margin: 0 0 6px; }
+  .lead { color: var(--sub); margin: 0 0 28px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  a { color: #60a5fa; }
+  /* #endregion */
+
+  /* #region 히어로 */
+  .hero { text-align: center; padding: 72px 0 60px; }
+  .hero svg { width: 96px; height: 96px; filter: drop-shadow(0 8px 20px rgba(14, 165, 233, .4)); }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem); margin: 18px 0 8px;
+    background: linear-gradient(90deg, #60a5fa, var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--sub); font-size: 1.1rem; margin: 0 auto; max-width: 560px; }
+  .btn {
+    display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 1.05rem;
+    text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 8px 24px rgba(14, 165, 233, .3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(14, 165, 233, .45); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta { display: block; margin-top: 10px; font-size: .85rem; color: var(--sub); }
+  .shot { margin: 44px auto 0; max-width: 860px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  /* #endregion */
+
+  /* #region 카드 / 표 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--sub); font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: 0; }
+  kbd, code {
+    background: var(--line); border-radius: 6px; padding: 2px 8px; font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; white-space: nowrap;
+  }
+  ol.steps { padding-left: 1.2em; } ol.steps li { margin-bottom: 8px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent2); border-radius: 8px; padding: 14px 18px; color: var(--sub); }
+  .tablewrap { overflow-x: auto; }
+  footer { text-align: center; color: var(--sub); padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: .9rem; }
+  /* #endregion */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- #region 소개 -->
+  <header class="hero">
+    <img src="../sw/img/icon-dropperch.png" width="96" height="96" alt="Dropperch 아이콘" style="border-radius:22px;filter:drop-shadow(0 8px 20px rgba(14,165,233,.4))">
+    <h1>Dropperch</h1>
+    <p>파일·폴더·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가, 필요한 창으로 끌어다 놓는 Windows 임시 보관함입니다.</p>
+    <a class="btn" href="https://github.com/kei-soft/keisoft/raw/main/dropperch/Dropperch.exe" download>⬇ Dropperch.exe 다운로드</a>
+    <span class="meta">Dropperch.exe · 72 MB · Windows 10/11 · 설치 없이 바로 실행</span>
+    <div class="shot" style="max-width:360px"><img src="screenshot.png" alt="Dropperch 화면 (한국어)"></div>
+  </header>
+  <!-- #endregion -->
+
+  <!-- #region 사용법 -->
+  <section>
+    <h2>이렇게 써요</h2>
+    <p class="lead">창을 나란히 띄우지 않아도, 파일을 잠깐 맡겨 두고 다른 창으로 옮길 수 있습니다.</p>
+    <div class="grid">
+      <div class="card"><h3>① 담기</h3><p>탐색기·바탕화면·브라우저에서 파일이나 텍스트를 선반 위로 끌어다 놓습니다. 스크린샷은 <kbd>Ctrl</kbd>+<kbd>V</kbd> 로 바로 PNG로 담깁니다.</p></div>
+      <div class="card"><h3>② 이동</h3><p>작업하던 창으로 돌아갑니다. 선반은 항상 위에 떠 있어서 가려지지 않습니다.</p></div>
+      <div class="card"><h3>③ 꺼내기</h3><p>카드를 끌어서 메신저·메일·폴더에 놓습니다. 아래 핸들을 잡으면 담긴 항목을 한 번에 옮깁니다.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 특징 -->
+  <section>
+    <h2>기능</h2>
+    <p class="lead">원본 파일은 복사하지 않고 위치만 기억합니다. 클립보드에서 만든 이미지만 PNG로 저장합니다.</p>
+    <div class="grid">
+      <div class="card"><h3>종류별 카드</h3><p>파일·이미지·폴더·텍스트를 색으로 구분해 보여 줍니다. 이미지는 썸네일이 나옵니다.</p></div>
+      <div class="card"><h3>다중 선택</h3><p>체크박스로 골라 선택한 항목만 끌어다 놓기·ZIP·복사·삭제할 수 있습니다.</p></div>
+      <div class="card"><h3>검색과 필터</h3><p>이름·경로·텍스트를 검색하고 전체/파일/이미지/폴더/텍스트로 좁힙니다.</p></div>
+      <div class="card"><h3>ZIP · 폴더로 복사</h3><p>담아 둔 항목을 ZIP으로 묶거나 한 폴더로 복사합니다. 원본은 그대로 남습니다.</p></div>
+      <div class="card"><h3>고정</h3><p>📌로 고정한 카드는 "비우기"를 눌러도 남습니다.</p></div>
+      <div class="card"><h3>다크 모드 · 한/영</h3><p>라이트·다크 테마와 한국어·English 화면을 버튼 하나로 바꿉니다. 고른 설정은 기억합니다.</p></div>
+      <div class="card"><h3>트레이 상주</h3><p>✕를 눌러도 종료되지 않고 시계표시줄에 숨습니다. 아이콘을 누르면 다시 나타납니다.</p></div>
+      <div class="card"><h3>전역 단축키</h3><p>어느 창에서든 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> 로 선반을 켜고 끕니다.</p></div>
+      <div class="card"><h3>Windows 시작 시 자동 실행</h3><p>트레이 메뉴에서 켜면 로그인할 때 창 없이 트레이로 조용히 시작합니다. 기본은 꺼져 있습니다.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 설치 -->
+  <section>
+    <h2>사용 방법</h2>
+    <p class="lead"><a href="https://github.com/kei-soft/keisoft/raw/main/dropperch/Dropperch.exe" download>Dropperch.exe</a> 를 내려받아 실행하면 됩니다. 설치 과정이 없습니다.
+      (<a href="https://github.com/kei-soft/keisoft/blob/main/dropperch/Dropperch.exe" style="color:var(--sub)">GitHub 페이지에서 보기</a>)</p>
+    <div class="grid">
+      <div class="card"><h3>관리자 권한 불필요</h3><p>일반 권한으로 실행됩니다. 설정은 <code>%LocalAppData%\DropShelf</code> 에 저장됩니다.</p></div>
+      <div class="card"><h3>.NET 포함</h3><p>런타임이 파일 안에 들어 있어 별도로 설치할 것이 없습니다. 처음 실행할 때만 잠깐 압축을 풉니다.</p></div>
+      <div class="card"><h3>완전히 끄려면</h3><p>✕는 트레이로 숨기기입니다. 시계표시줄 아이콘을 우클릭해 <b>종료</b>를 누르세요.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">서명되지 않은 실행 파일이라 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다. 단축키 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> 를 다른 프로그램이 이미 쓰고 있으면 안내가 뜨고, 트레이 아이콘은 그대로 쓸 수 있습니다.</p>
+  </section>
+  <!-- #endregion -->
+
+  <footer><a href="../sw/" style="color:var(--sub)">← 개발 SW 전체 보기</a><br>Dropperch · Windows 10/11 · WPF (.NET 10)</footer>
+</div>
+</body>
+</html>
