@@ -57,6 +57,8 @@
   .meta { display: block; margin-top: 10px; font-size: .85rem; color: var(--sub); }
   .shot { margin: 44px auto 0; max-width: 860px; }
   .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .demo { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; max-width: 860px; }
+  .demo img, .demo video { width: 340px; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); background: #000; }
   /* #endregion */
 
   /* #region 카드 / 표 */
@@ -88,7 +90,10 @@
     <p>파일·폴더·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가, 필요한 창으로 끌어다 놓는 Windows 임시 보관함입니다.</p>
     <a class="btn" href="https://github.com/kei-soft/keisoft/raw/main/dropperch/Dropperch.exe" download>⬇ Dropperch.exe 다운로드</a>
     <span class="meta">Dropperch.exe · 72 MB · Windows 10/11 · 설치 없이 바로 실행</span>
-    <div class="shot" style="max-width:360px"><img src="screenshot.png" alt="Dropperch 화면 (한국어)"></div>
+    <div class="shot demo">
+      <img src="screenshot.png" alt="Dropperch 화면 (한국어)">
+      <video src="intro-short.mp4" poster="intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Dropperch 소개 영상"></video>
+    </div>
   </header>
   <!-- #endregion -->
 
