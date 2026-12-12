@@ -18,6 +18,7 @@
 | **FastFind** | NTFS 파일 목록을 메모리에 올려 두고 입력하는 즉시 찾는 파일 검색기 (정규식·필터 지원, 설치 없이 실행) | [소개](https://keisoft.kr/fastfind/) | [FastFind.exe](https://keisoft.kr/fastfind/FastFind.exe) |
 | **Dropperch** | 파일·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 임시 보관함 (트레이 상주·단축키, 설치 없이 실행) | [소개](https://keisoft.kr/dropperch/) | [Dropperch.exe](https://keisoft.kr/dropperch/Dropperch.exe) |
 | **HanEngFix (한영픽스)** | 한영 상태를 잘못 두고 친 글을 단축키 한 번(한/영 키 두 번)으로 고쳐 주는 오타 변환기 (트레이 상주·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/hanengfix/) | [HanEngFix.exe](https://keisoft.kr/hanengfix/HanEngFix.exe) |
+| **PhotoSafe** | 휴대폰을 USB로 연결해 사진·영상을 날짜별·월별 폴더로 PC에 백업하는 프로그램 (중지 후 이어서 백업·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/photosafe/) | [PhotoSafe.exe](https://keisoft.kr/photosafe/PhotoSafe.exe) |
 
 모두 Windows 10/11용입니다. 설치 파일에 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다.
 
@@ -36,6 +37,7 @@ autosub/          AutoSub 소개 페이지 + 실행 파일(.zip, 설치 불필�
 fastfind/         FastFind 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 dropperch/        Dropperch 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 hanengfix/        HanEngFix 소개 페이지 + 실행 파일(.exe, 설치 불필요)
+photosafe/       PhotoSafe 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 CNAME             사용자 지정 도메인 (keisoft.kr)
 ```
 
