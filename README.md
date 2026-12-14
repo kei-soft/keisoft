@@ -19,6 +19,7 @@
 | **Dropperch** | 파일·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 임시 보관함 (트레이 상주·단축키, 설치 없이 실행) | [소개](https://keisoft.kr/dropperch/) | [Dropperch.exe](https://keisoft.kr/dropperch/Dropperch.exe) |
 | **HanEngFix (한영픽스)** | 한영 상태를 잘못 두고 친 글을 단축키 한 번(한/영 키 두 번)으로 고쳐 주는 오타 변환기 (트레이 상주·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/hanengfix/) | [HanEngFix.exe](https://keisoft.kr/hanengfix/HanEngFix.exe) |
 | **PhotoSafe** | 휴대폰을 USB로 연결해 사진·영상을 날짜별·월별 폴더로 PC에 백업하는 프로그램 (중지 후 이어서 백업·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/photosafe/) | [PhotoSafe.exe](https://keisoft.kr/photosafe/PhotoSafe.exe) |
+| **LiveCaption** | PC 소리·마이크를 Whisper로 인식해 실시간 자막으로 보여 주고 외국어는 한국어 번역(DeepL·오프라인)까지 표시하는 프로그램 (OBS 자막 창, SRT·TXT 저장) | [소개](https://keisoft.kr/livecaption/) | [LiveCaption.exe](https://github.com/kei-soft/LiveCaption/releases/latest/download/LiveCaption.exe) |
 
 모두 Windows 10/11용입니다. 설치 파일에 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다.
 
@@ -38,6 +39,7 @@ fastfind/         FastFind 소개 페이지 + 실행 파일(.exe, 설치 불필�
 dropperch/        Dropperch 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 hanengfix/        HanEngFix 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 photosafe/       PhotoSafe 소개 페이지 + 실행 파일(.exe, 설치 불필요)
+livecaption/      LiveCaption 소개 페이지 (실행 파일은 GitHub Release로 연결)
 CNAME             사용자 지정 도메인 (keisoft.kr)
 ```
 
