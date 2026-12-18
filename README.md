@@ -22,6 +22,7 @@
 | **LiveCaption** | PC 소리·마이크를 Whisper로 인식해 실시간 자막으로 보여 주고 외국어는 한국어 번역(DeepL·오프라인)까지 표시하는 프로그램 (OBS 자막 창, SRT·TXT 저장) | [소개](https://keisoft.kr/livecaption/) | [LiveCaption.exe](https://github.com/kei-soft/LiveCaption/releases/latest/download/LiveCaption.exe) |
 | **PdfMate (피디메이트)** | PDF를 서버에 올리지 않고 내 PC에서만 합치고, 페이지를 회전·이동·삭제하고, 구간별·1장씩 나눠 저장하는 프로그램 (다크 모드, 설치 없이 실행) · [소스](https://github.com/kei-soft/pdfmate) | [소개](https://keisoft.kr/pdfmate/) | [PdfMate.exe](https://keisoft.kr/pdfmate/PdfMate.exe) |
 | **Chargewick** | 블루투스 마우스·키보드·헤드셋·이어폰의 배터리 잔량을 트레이 링 아이콘과 카드로 보여 주고, 기준 아래로 떨어지면 알려 주는 프로그램 (7일 기록·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/chargewick/) | [Chargewick.exe](https://keisoft.kr/chargewick/Chargewick.exe) |
+| **PicStudio (픽스튜디오)** | 화면 캡처(영역·창·스크롤)·이미지 편집·GIF/MP4 녹화·글자 추출(OCR)·화면 고정(Pin)을 하나로 묶은 올인원 프로그램 (색상 추출·눈금자·돋보기 등 도구 포함, 설치 없이 실행) | [소개](https://keisoft.kr/picstudio/) | [PicStudio.exe](https://keisoft.kr/picstudio/PicStudio.exe) |
 
 모두 Windows 10/11용입니다. 설치 파일에 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다.
 
@@ -44,6 +45,7 @@ photosafe/       PhotoSafe 소개 페이지 + 실행 파일(.exe, 설치 불필�
 livecaption/      LiveCaption 소개 페이지 (실행 파일은 GitHub Release로 연결)
 pdfmate/          PdfMate 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 chargewick/       Chargewick 소개 페이지 + 실행 파일(.exe, 설치 불필요)
+picstudio/        PicStudio 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 CNAME             사용자 지정 도메인 (keisoft.kr)
 ```
 
