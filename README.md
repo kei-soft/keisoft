@@ -17,10 +17,10 @@
 | **AutoSub** | 영상을 끌어다 놓으면 Whisper 음성 인식으로 SRT 자막을 만들어 주는 자동 자막 추출기 (설치 없이 실행) | [소개](https://keisoft.kr/autosub/) | [AutoSub-portable.zip](https://keisoft.kr/autosub/AutoSub-portable.zip) |
 | **FastFind** | NTFS 파일 목록을 메모리에 올려 두고 입력하는 즉시 찾는 파일 검색기 (정규식·필터 지원, 설치 없이 실행) | [소개](https://keisoft.kr/fastfind/) | [FastFind.exe](https://keisoft.kr/fastfind/FastFind.exe) |
 | **Dropperch** | 파일·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 임시 보관함 (트레이 상주·단축키, 설치 없이 실행) | [소개](https://keisoft.kr/dropperch/) | [Dropperch.exe](https://keisoft.kr/dropperch/Dropperch.exe) |
-| **HanEngFix (한영픽스)** | 한영 상태를 잘못 두고 친 글을 단축키 한 번(한/영 키 두 번)으로 고쳐 주는 오타 변환기 (트레이 상주·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/hanengfix/) | [HanEngFix.exe](https://keisoft.kr/hanengfix/HanEngFix.exe) |
+| **HanEngFix** | 한영 상태를 잘못 두고 친 글을 단축키 한 번(한/영 키 두 번)으로 고쳐 주는 오타 변환기 (트레이 상주·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/hanengfix/) | [HanEngFix.exe](https://keisoft.kr/hanengfix/HanEngFix.exe) |
 | **PhotoSafe** | 휴대폰을 USB로 연결해 사진·영상을 날짜별·월별 폴더로 PC에 백업하는 프로그램 (중지 후 이어서 백업·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/photosafe/) | [PhotoSafe.exe](https://keisoft.kr/photosafe/PhotoSafe.exe) |
 | **LiveCaption** | PC 소리·마이크를 Whisper로 인식해 실시간 자막으로 보여 주고 외국어는 한국어 번역(DeepL·오프라인)까지 표시하는 프로그램 (OBS 자막 창, SRT·TXT 저장) | [소개](https://keisoft.kr/livecaption/) | [LiveCaption.exe](https://github.com/kei-soft/LiveCaption/releases/latest/download/LiveCaption.exe) |
-| **PdfMate (피디메이트)** | PDF를 서버에 올리지 않고 내 PC에서만 합치고, 페이지를 회전·이동·삭제하고, 구간별·1장씩 나눠 저장하는 프로그램 (다크 모드, 설치 없이 실행) · [소스](https://github.com/kei-soft/pdfmate) | [소개](https://keisoft.kr/pdfmate/) | [PdfMate.exe](https://keisoft.kr/pdfmate/PdfMate.exe) |
+| **PdfMate** | PDF를 서버에 올리지 않고 내 PC에서만 합치고, 페이지를 회전·이동·삭제하고, 구간별·1장씩 나눠 저장하는 프로그램 (다크 모드, 설치 없이 실행) · [소스](https://github.com/kei-soft/pdfmate) | [소개](https://keisoft.kr/pdfmate/) | [PdfMate.exe](https://keisoft.kr/pdfmate/PdfMate.exe) |
 | **Chargewick** | 블루투스 마우스·키보드·헤드셋·이어폰의 배터리 잔량을 트레이 링 아이콘과 카드로 보여 주고, 기준 아래로 떨어지면 알려 주는 프로그램 (7일 기록·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/chargewick/) | [Chargewick.exe](https://keisoft.kr/chargewick/Chargewick.exe) |
 | **PicStudio (픽스튜디오)** | 화면 캡처(영역·창·스크롤)·이미지 편집·GIF/MP4 녹화·글자 추출(OCR)·화면 고정(Pin)을 하나로 묶은 올인원 프로그램 (색상 추출·눈금자·돋보기 등 도구 포함, 설치 없이 실행) | [소개](https://keisoft.kr/picstudio/) | [PicStudio.exe](https://keisoft.kr/picstudio/PicStudio.exe) |
 
