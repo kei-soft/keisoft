@@ -197,6 +197,16 @@
         <p>더블클릭으로 전체 화면이 되고, 마우스를 멈추면 컨트롤과 커서가 자동으로 사라집니다.</p>
       </div>
       <div class="card">
+        <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></div>
+        <h3>화면 확대</h3>
+        <p><kbd>+</kbd> <kbd>-</kbd> 또는 <kbd>Ctrl</kbd> + 마우스 휠로 마우스가 가리키는 곳을 최대 8배까지 확대하고, 끌어서 화면을 옮깁니다.</p>
+      </div>
+      <div class="card">
+        <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg></div>
+        <h3>영상 2개 나란히 보기</h3>
+        <p>우클릭 메뉴(<kbd>Ctrl</kbd> <kbd>D</kbd>)로 한 창 안에 화면을 하나 더 띄웁니다. 가운데 경계선을 끌어 폭을 조절하고, 화면마다 따로 재생합니다.</p>
+      </div>
+      <div class="card">
         <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M9 2h6"/></svg></div>
         <h3>배속과 키보드 조작</h3>
         <p>0.2배에서 4배까지 속도를 조절하고, 탐색·볼륨·캡처까지 거의 모든 동작을 키보드로 할 수 있습니다.</p>
@@ -227,6 +237,8 @@
           <tr><th>재생 포맷</th><td>MP4, MKV, AVI, WebM, HEVC 등 대부분</td><td>Windows가 지원하는 포맷 (MP4, WMV, MP3 등). MKV·HEVC는 PC에 따라 안 될 수 있음</td></tr>
           <tr><th>탐색 바 미리보기</th><td>장면 + 시간</td><td>시간만</td></tr>
           <tr><th>화면 캡처</th><td>지원</td><td>지원</td></tr>
+          <tr><th>화면 확대</th><td>지원</td><td>지원</td></tr>
+          <tr><th>영상 2개 나란히 보기</th><td>지원</td><td>지원</td></tr>
           <tr><th>설치 파일</th><td><a href="https://github.com/kei-soft/keisoft/raw/main/noeulplayer/NoeulPlayer-1.1.0-x64.msi" style="color:var(--accent)">72.3MB 받기</a></td><td><a href="https://github.com/kei-soft/keisoft/raw/main/noeulplayer/NoeulPlayer-Lite-1.1.0-x64.msi" style="color:var(--accent)">49.1MB 받기</a></td></tr>
           <tr><th>설치 후 용량</th><td>약 200MB</td><td>약 130MB</td></tr>
         </tbody>
@@ -253,6 +265,9 @@
       <div><span>화면 캡처</span><span><kbd>Ctrl</kbd><kbd>E</kbd></span></div>
       <div><span>이전 / 다음 파일</span><span><kbd>PgUp</kbd><kbd>PgDn</kbd></span></div>
       <div><span>파일 열기 / 재생목록</span><span><kbd>O</kbd><kbd>L</kbd></span></div>
+      <div><span>확대 / 축소 / 원래 크기</span><span><kbd>+</kbd><kbd>-</kbd><kbd>0</kbd></span></div>
+      <div><span>커서 위치 기준 확대 / 축소</span><span><kbd>Ctrl</kbd><kbd>휠</kbd></span></div>
+      <div><span>영상 2개 나란히 보기 켜기 / 끄기</span><span><kbd>Ctrl</kbd><kbd>D</kbd></span></div>
     </div>
     <p class="sub" style="margin-top:22px">마우스로는 영상 더블클릭이 전체 화면, 휠이 볼륨, 드래그가 창 이동, 우클릭이 메뉴입니다.</p>
   </div>
@@ -280,7 +295,7 @@
 <footer>
   <div class="wrap">
     <span>NoeulPlayer 1.1.0 · <a href="https://github.com/kei-soft/keisoft/tree/main/noeulplayer" style="color:inherit">GitHub에서 설치 파일 보기</a></span>
-    <span>일반판은 재생 엔진으로 LibVLC(LGPL)를 사용합니다. WPF · .NET 10으로 만들었습니다.</span>
+    <span>일반판은 VideoLAN의 LibVLC·LibVLCSharp(LGPL-2.1)를, 두 판 모두 .NET 10·WPF(MIT)를 사용합니다. 라이선스 문서는 설치 폴더의 Licenses 폴더에 들어 있습니다.</span>
   </div>
 </footer>
 
