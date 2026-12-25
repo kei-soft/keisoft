@@ -53,6 +53,7 @@
   .get span { color: var(--bar-muted); font-size: 15px; }
   .btn { display: inline-block; padding: 13px 24px; border-radius: 6px; background: var(--primary); color: var(--on); font-weight: 700; text-decoration: none; }
   .btn:hover { filter: brightness(1.12); }
+  .src { color: #FFB27A; font-weight: 700; }
   .hero .btn { background: #FFB27A; color: #14213D; }
   /* 앱의 방 탭처럼, 화면이 막대에서 이어져 나옵니다. */
   .stage { background: linear-gradient(var(--bar) 55%, var(--bg) 0); }
@@ -143,6 +144,7 @@
     <p>대화하던 방에서 Codex나 Claude에게 코딩을 맡기세요. 팀원 모두가 진행 과정을 보고, AI의 질문에 답하고, 바뀐 파일을 검토한 뒤 반영합니다.</p>
     <div class="get">
       <a class="btn" href="Collivon-Setup.msi" download>Windows용 내려받기</a>
+      <a class="src" href="https://github.com/kei-soft/Collivon-v2" rel="noopener">GitHub에서 소스 보기</a>
       <span>v2.0.0 · 78MB · Windows 10/11 64비트 · Docker Desktop 필요</span>
     </div>
   </div>
@@ -239,14 +241,14 @@
       <tbody>
         <tr><th><a href="Collivon-Setup.msi" download>Collivon-Setup.msi</a></th><td>Windows 앱 v2.0.0, 78MB</td></tr>
         <tr><th><a href="Collivon-Team-Server.zip" download>Collivon-Team-Server.zip</a></th><td>여러 PC와 휴대폰이 접속하는 팀 서버, 18MB. ASP.NET Core 10 Runtime과 PostgreSQL이 필요합니다</td></tr>
-        <tr id="source"><th><a href="Collivon-2.0.0-source.zip" download>Collivon-2.0.0-source.zip</a></th><td>이 버전의 전체 소스 코드, 7MB</td></tr>
+        <tr id="source"><th><a href="Collivon-2.0.0-source.zip" download>Collivon-2.0.0-source.zip</a></th><td>이 버전의 전체 소스 코드, 7MB. 최신 소스는 <a href="https://github.com/kei-soft/Collivon-v2" rel="noopener">GitHub</a>에 있습니다</td></tr>
       </tbody>
     </table></div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  <p>Collivon은 <a href="https://github.com/useatrium/atrium" rel="noopener">useatrium/atrium</a>을 .NET과 WPF로 옮기고 수정한 프로그램이며, GNU AGPL v3.0 이상으로 배포합니다. 원본 프로젝트와 제휴하거나 보증받은 관계가 아닙니다.</p>
+  <p>Collivon은 <a href="https://github.com/useatrium/atrium" rel="noopener">useatrium/atrium</a>을 .NET과 WPF로 옮기고 수정한 프로그램이며, GNU AGPL v3.0 이상으로 배포합니다. 소스는 <a href="https://github.com/kei-soft/Collivon-v2" rel="noopener">GitHub</a>에 공개되어 있습니다. 원본 프로젝트와 제휴하거나 보증받은 관계가 아닙니다.</p>
   <p>화면 속 이름과 작업 내용은 예시입니다.</p>
   <p><a href="/sw/">케이소프트의 다른 프로그램 보기</a></p>
 </div></footer>

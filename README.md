@@ -23,7 +23,7 @@
 | **PdfMate** | PDF를 서버에 올리지 않고 내 PC에서만 합치고, 페이지를 회전·이동·삭제하고, 구간별·1장씩 나눠 저장하는 프로그램 (다크 모드, 설치 없이 실행) · [소스](https://github.com/kei-soft/pdfmate) | [소개](https://keisoft.kr/pdfmate/) | [PdfMate.exe](https://keisoft.kr/pdfmate/PdfMate.exe) |
 | **Chargewick** | 블루투스 마우스·키보드·헤드셋·이어폰의 배터리 잔량을 트레이 링 아이콘과 카드로 보여 주고, 기준 아래로 떨어지면 알려 주는 프로그램 (7일 기록·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/chargewick/) | [Chargewick.exe](https://keisoft.kr/chargewick/Chargewick.exe) |
 | **PicStudio** | 화면 캡처(영역·창·스크롤)·이미지 편집·GIF/MP4 녹화·글자 추출(OCR)·화면 고정(Pin)을 하나로 묶은 올인원 프로그램 (색상 추출·눈금자·돋보기 등 도구 포함, 설치 없이 실행) | [소개](https://keisoft.kr/picstudio/) | [PicStudio.exe](https://keisoft.kr/picstudio/PicStudio.exe) |
-| **Collivon** | 팀 대화방에서 Codex·Claude에게 코딩을 맡기고, 진행 과정과 바뀐 파일을 팀이 함께 보고 검토하는 AI 협업 프로그램 (Docker Desktop 필요) · [소스](https://keisoft.kr/collivon/Collivon-2.0.0-source.zip) | [소개](https://keisoft.kr/collivon/) | [Collivon-Setup.msi](https://keisoft.kr/collivon/Collivon-Setup.msi) |
+| **Collivon** | 팀 대화방에서 Codex·Claude에게 코딩을 맡기고, 진행 과정과 바뀐 파일을 팀이 함께 보고 검토하는 AI 협업 프로그램 (Docker Desktop 필요) · [소스](https://github.com/kei-soft/Collivon-v2) | [소개](https://keisoft.kr/collivon/) | [Collivon-Setup.msi](https://keisoft.kr/collivon/Collivon-Setup.msi) |
 
 모두 Windows 10/11용입니다. 설치 파일에 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다.
 
