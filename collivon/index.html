@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collivon | 팀이 함께 보는 AI 코딩 작업 공간</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="팀 대화와 AI 코딩 작업을 한 화면에서 함께 보는 Windows 프로그램입니다. Codex나 Claude에게 일을 맡기면 팀원 모두가 과정을 보고, 질문에 답하고, 바뀐 파일을 검토한 뒤 반영합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="케이소프트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Collivon | 팀이 함께 보는 AI 코딩 작업 공간">
+<meta property="og:description" content="팀 대화와 AI 코딩 작업을 한 화면에서 함께 보는 Windows 프로그램입니다. 과정을 같이 보고, 바뀐 파일을 검토한 뒤 반영합니다.">
+<meta property="og:url" content="https://keisoft.kr/collivon/">
+<meta property="og:image" content="https://keisoft.kr/collivon/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Collivon 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collivon | 팀이 함께 보는 AI 코딩 작업 공간">
+<meta name="twitter:description" content="팀 대화와 AI 코딩 작업을 한 화면에서 함께 보는 Windows 프로그램입니다. 과정을 같이 보고, 바뀐 파일을 검토한 뒤 반영합니다.">
+<meta name="twitter:image" content="https://keisoft.kr/collivon/og.jpg">
+<style>
+  /* Collivon 앱의 작업 테마와 다크 테마 색을 그대로 씁니다. */
+  :root {
+    --bar: #14213D; --bar-ink: #fff; --bar-muted: #D5DEEE;
+    --bg: #E4EAF2; --surface: #fff; --soft: #F1F4F9; --ink: #14213D; --muted: #4E5B75; --line: #CDD6E4;
+    --primary: #1E4FB8; --on: #fff; --wait: #A33D0B; --ask: #FFEBDC; --ask-ink: #14213D;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bar: #111A28; --bar-muted: #B4C2D3;
+      --bg: #1E2A3A; --surface: #162030; --soft: #1E2A3A; --ink: #DCE5F0; --muted: #A3B4C8; --line: #33445A;
+      --primary: #8FBCFF; --on: #162030; --wait: #FFB0A1; --ask: #3B3322; --ask-ink: #F4E9D4;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.7; word-break: keep-all; overflow-wrap: break-word;
+         font-family: "Pretendard", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  a { color: var(--primary); }
+  img { max-width: 100%; height: auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }
+
+  .hero { background: var(--bar); color: var(--bar-ink); padding: 40px 0 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .hero h1 { max-width: 15em; margin: 44px 0 16px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.25; letter-spacing: -.02em; }
+  .hero p { max-width: 38em; margin: 0; color: var(--bar-muted); font-size: 18px; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 30px 0 48px; }
+  .get span { color: var(--bar-muted); font-size: 15px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 6px; background: var(--primary); color: var(--on); font-weight: 700; text-decoration: none; }
+  .btn:hover { filter: brightness(1.12); }
+  .hero .btn { background: #FFB27A; color: #14213D; }
+  /* 앱의 방 탭처럼, 화면이 막대에서 이어져 나옵니다. */
+  .stage { background: linear-gradient(var(--bar) 55%, var(--bg) 0); }
+  .stage img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+
+  section.wrap { padding-top: 84px; }
+  h2 { margin: 0 0 10px; font-size: clamp(25px, 3.2vw, 34px); line-height: 1.35; letter-spacing: -.01em; }
+  .lead { max-width: 40em; margin: 0 0 30px; color: var(--muted); }
+  h3 { margin: 0 0 6px; font-size: 19px; }
+
+  /* 앱에 나오는 작업 단계 */
+  .track { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+  .track li { position: relative; padding: 38px 24px 0 0; }
+  .track li::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); }
+  .track li:not(:last-child)::after { content: ""; position: absolute; left: 22px; right: 0; top: 10px; height: 2px; background: var(--primary); }
+  .track li:last-child::before { background: var(--bg); border: 6px solid var(--wait); }
+  .track li:last-child h3 { color: var(--wait); }
+  .track p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .pair { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: center; }
+  .pair + .pair { margin-top: 64px; }
+  .pair.flip { grid-template-columns: 1fr 1.55fr; }
+  .pair.flip figure { order: 2; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .pair p { margin: 0; color: var(--muted); }
+
+  .phone { background: var(--bar); color: var(--bar-ink); margin-top: 84px; padding: 64px 0 0; overflow: hidden; }
+  .phone .wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .phone p { color: var(--bar-muted); max-width: 32em; }
+  .phone a { color: #FFB27A; }
+  .phones { display: flex; gap: 20px; align-items: flex-start; }
+  .phones img { display: block; width: 230px; border: 1px solid #4E5B75; border-bottom: 0; border-radius: 18px 18px 0 0; }
+  .phones img:first-child { margin-top: 44px; }
+
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .themes figcaption { margin-top: 8px; font-weight: 700; }
+
+  .install { margin: 0; padding: 0; list-style: none; counter-reset: n; background: var(--surface); border-radius: 8px; }
+  .install li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 4px 14px; padding: 24px 28px; }
+  .install li + li { border-top: 1px solid var(--line); }
+  .install li::before { content: counter(n); font-size: 22px; font-weight: 700; line-height: 1.5; color: var(--primary); }
+  .install p { margin: 0; color: var(--muted); }
+  .cmd { display: flex; gap: 10px; align-items: stretch; margin-top: 12px; }
+  .cmd code { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 6px; background: var(--soft); color: var(--ink); overflow-x: auto; white-space: nowrap; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 15px; }
+  .cmd button { flex: none; min-width: 72px; padding: 0 16px; border: 1.5px solid var(--primary); border-radius: 6px; background: transparent; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
+  .note { margin: 18px 0 0; padding: 16px 20px; border-radius: 8px; background: var(--ask); color: var(--ask-ink); font-size: 16px; }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 8px; font-size: 16px; }
+  th, td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th { font-weight: 700; }
+  tbody th { width: 34%; }
+  td { color: var(--muted); }
+
+  footer { margin-top: 84px; padding: 36px 0 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 900px) {
+    .pair, .pair.flip, .phone .wrap { grid-template-columns: 1fr; gap: 24px; }
+    .pair.flip figure { order: 0; }
+    .themes { grid-template-columns: repeat(2, 1fr); }
+    .phones { justify-content: center; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    section.wrap { padding-top: 64px; }
+    .track { grid-template-columns: 1fr; }
+    .track li { padding: 0 0 26px 40px; }
+    .track li:not(:last-child)::after { left: 10px; right: auto; top: 22px; bottom: 0; width: 2px; height: auto; }
+    .phones img { width: calc(50% - 10px); }
+    .install li { padding: 20px 18px; grid-template-columns: 24px minmax(0,1fr); }
+    .cmd { flex-direction: column; }
+    .cmd button { min-height: 44px; }
+    th, td { padding: 12px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="images/icon.svg" alt="" width="40" height="40">Collivon</div>
+    <h1>AI에게 맡긴 일을 팀이 함께 봅니다</h1>
+    <p>대화하던 방에서 Codex나 Claude에게 코딩을 맡기세요. 팀원 모두가 진행 과정을 보고, AI의 질문에 답하고, 바뀐 파일을 검토한 뒤 반영합니다.</p>
+    <div class="get">
+      <a class="btn" href="Collivon-Setup.msi" download>Windows용 내려받기</a>
+      <span>v2.0.0 · 78MB · Windows 10/11 64비트 · Docker Desktop 필요</span>
+    </div>
+  </div>
+</header>
+<div class="stage"><div class="wrap">
+  <img src="images/review.png" width="1600" height="949" alt="Collivon 화면. 가운데에 AI가 바꾼 코드와 작업 단계, 오른쪽에 팀 대화가 있다">
+</div></div>
+
+<main>
+  <section class="wrap">
+    <h2>맡기고, 지켜보고, 검토합니다</h2>
+    <p class="lead">AI가 지금 무엇을 하는지 방에 있는 모두에게 같은 단계로 보입니다. 바뀐 내용은 팀이 확인하기 전에는 반영되지 않습니다.</p>
+    <ol class="track">
+      <li><h3>준비</h3><p>공유 파일의 사본으로 분리된 작업 공간을 엽니다.</p></li>
+      <li><h3>작업</h3><p>AI가 파일을 고칩니다. 도중에 지시를 더하거나 멈출 수 있습니다.</p></li>
+      <li><h3>검증</h3><p>지원하는 언어는 Docker에서 빌드와 테스트를 따로 돌려 봅니다.</p></li>
+      <li><h3>팀 검토</h3><p>바뀐 줄을 비교해 보고 반영하거나 돌려보냅니다.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="pair">
+      <figure><img src="images/question.png" width="1600" height="949" loading="lazy" alt="AI가 질문하고 답을 기다리는 화면"></figure>
+      <div>
+        <h2>AI가 물으면 바로 답합니다</h2>
+        <p>실행 제어권은 한 명이 갖습니다. 제어권을 가진 사람이 AI의 질문에 답하고, 다른 팀원은 지시를 제안하거나 제어권을 요청합니다.</p>
+      </div>
+    </div>
+    <div class="pair flip">
+      <figure><img src="images/chat.png" width="1600" height="949" loading="lazy" alt="대화를 크게 보는 화면"></figure>
+      <div>
+        <h2>평소에는 팀 메신저입니다</h2>
+        <p>공개 채널과 비공개 방, DM, 답글, 멘션, 파일 첨부, 통합 검색을 씁니다. 방마다 공동 문서와 작업 보드가 따로 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="phone">
+    <div class="wrap">
+      <div>
+        <h2>자리를 비워도 휴대폰으로 이어집니다</h2>
+        <p>휴대폰에 앱을 설치하지 않습니다. 브라우저로 팀 서버에 접속해 대화하고, AI 작업을 시작하거나 멈추고, 질문에 답합니다.</p>
+        <p>휴대폰과 다른 PC에서 접속하려면 <a href="#download">팀 서버</a>를 따로 띄워야 합니다.</p>
+      </div>
+      <div class="phones">
+        <img src="images/phone-chat.png" width="585" height="1200" loading="lazy" alt="휴대폰 대화 화면">
+        <img src="images/phone-ai.png" width="585" height="1200" loading="lazy" alt="휴대폰 AI 작업 화면">
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>테마 네 가지</h2>
+    <p class="lead">내 이름을 눌러 고릅니다. PC와 휴대폰에 따로 저장됩니다.</p>
+    <div class="themes">
+      <figure><img src="images/theme-work.png" width="1000" height="593" loading="lazy" alt="작업 테마"><figcaption>작업</figcaption></figure>
+      <figure><img src="images/theme-document.png" width="1000" height="593" loading="lazy" alt="문서 테마"><figcaption>문서</figcaption></figure>
+      <figure><img src="images/theme-messenger.png" width="1000" height="593" loading="lazy" alt="메신저 테마"><figcaption>메신저</figcaption></figure>
+      <figure><img src="images/theme-dark.png" width="1000" height="593" loading="lazy" alt="다크 테마"><figcaption>다크</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>설치하기</h2>
+    <p class="lead">대화와 문서를 저장할 데이터베이스가 Docker에서 돌아갑니다. <a href="https://www.docker.com/products/docker-desktop/" rel="noopener">Docker Desktop</a>을 먼저 설치하세요. .NET은 설치 파일에 들어 있습니다.</p>
+    <ol class="install">
+      <li><div><h3>Collivon을 설치합니다</h3><p><a href="Collivon-Setup.msi" download>Collivon-Setup.msi</a>를 내려받아 실행합니다.</p></div></li>
+      <li><div><h3>데이터베이스를 한 번만 준비합니다</h3><p>Docker Desktop을 켜고 PowerShell에 아래 명령을 붙여 넣습니다.</p>
+        <div class="cmd"><code id="setup">powershell -ExecutionPolicy Bypass -File "$env:ProgramFiles\Collivon\Setup-Postgres.ps1"</code><button type="button" id="copy">복사</button></div></div></li>
+      <li><div><h3>시작 메뉴에서 Collivon을 엽니다</h3><p>아이디와 비밀번호를 정해 가입합니다. 첫 사용자가 관리자입니다.</p></div></li>
+    </ol>
+    <p class="note">코드 서명이 없어서 설치할 때 Windows가 “알 수 없는 게시자” 경고를 띄울 수 있습니다. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 됩니다.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>기능마다 필요한 준비</h2>
+    <p class="lead">대화, 공동 문서, 작업 보드는 설치만 하면 씁니다. 아래 기능은 준비가 더 필요합니다.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>쓰려는 기능</th><th>더 필요한 것</th></tr></thead>
+      <tbody>
+        <tr><th>파일 첨부</th><td>설치 폴더의 <code>Setup-MinIO.ps1</code>을 한 번 실행</td></tr>
+        <tr><th>개인 작업 화면<br><code>Collivon.exe --personal</code></th><td>PC에 설치하고 로그인한 Codex 또는 Claude Code CLI. Docker는 없어도 됩니다</td></tr>
+        <tr><th>팀 방의 AI<br><code>@Codex</code> <code>@Claude</code></th><td>WSL Ubuntu의 K3s에 설치한 Centaur와 모델 인증. 설정이 복잡한 편이며 설치 폴더의 TEAM.md에 순서가 있습니다</td></tr>
+        <tr><th>여러 PC와 휴대폰 접속</th><td>팀 서버와 HTTPS 주소. 서버를 인터넷에 직접 열지 말고 VPN 안에서 쓰는 방법을 권합니다</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">AI에게 일을 맡기면 확인창에 표시된 파일과 대화가 선택한 AI 제공자에게 전송되고, 요금은 그 제공자의 계정에 청구됩니다. 대화와 문서는 서버 데이터베이스에 암호화하지 않은 상태로 저장됩니다.</p>
+  </section>
+
+  <section class="wrap" id="download">
+    <h2>내려받기</h2>
+    <p class="lead">대부분은 설치 파일 하나면 됩니다.</p>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th><a href="Collivon-Setup.msi" download>Collivon-Setup.msi</a></th><td>Windows 앱 v2.0.0, 78MB</td></tr>
+        <tr><th><a href="Collivon-Team-Server.zip" download>Collivon-Team-Server.zip</a></th><td>여러 PC와 휴대폰이 접속하는 팀 서버, 18MB. ASP.NET Core 10 Runtime과 PostgreSQL이 필요합니다</td></tr>
+        <tr id="source"><th><a href="Collivon-2.0.0-source.zip" download>Collivon-2.0.0-source.zip</a></th><td>이 버전의 전체 소스 코드, 7MB</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Collivon은 <a href="https://github.com/useatrium/atrium" rel="noopener">useatrium/atrium</a>을 .NET과 WPF로 옮기고 수정한 프로그램이며, GNU AGPL v3.0 이상으로 배포합니다. 원본 프로젝트와 제휴하거나 보증받은 관계가 아닙니다.</p>
+  <p>화면 속 이름과 작업 내용은 예시입니다.</p>
+  <p><a href="/sw/">케이소프트의 다른 프로그램 보기</a></p>
+</div></footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var button = this, code = document.getElementById('setup');
+    function done(text) { button.textContent = text; setTimeout(function () { button.textContent = '복사'; }, 1800); }
+    function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('선택됨'); }
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { done('복사됨'); }, select); else select();
+  });
+</script>
+</body>
+</html>
