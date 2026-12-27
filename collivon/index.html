@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="collivon"></script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
 <title>Collivon | 팀이 함께 보는 AI 코딩 작업 공간</title>
@@ -258,9 +259,10 @@
 <script>
   document.getElementById('copy').addEventListener('click', function () {
     var button = this, code = document.getElementById('setup');
-    function done(text) { button.textContent = text; setTimeout(function () { button.textContent = '복사'; }, 1800); }
-    function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('선택됨'); }
-    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { done('복사됨'); }, select); else select();
+    function T(k, e) { return window.siteLang && siteLang() === 'en' ? e : k; }
+  function done(text) { button.textContent = text; setTimeout(function () { button.textContent = T('복사', 'Copy'); }, 1800); }
+    function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(T('선택됨', 'Selected')); }
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { done(T('복사됨', 'Copied')); }, select); else select();
   });
 </script>
 </body>

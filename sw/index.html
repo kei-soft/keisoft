@@ -239,7 +239,7 @@
                 <iconify-icon icon="solar:programming-bold" style="font-size:18px;color:white;"></iconify-icon>
             </div>
             <div class="leading-tight">
-                <div class="font-bold text-white text-sm">케이소프트</div>
+                <div class="font-bold text-white text-sm" data-ko="케이소프트" data-en="KEISOFT">케이소프트</div>
                 <div class="text-[9px] tracking-[.15em] text-zinc-500">KEISOFT</div>
             </div>
         </a>
@@ -654,7 +654,6 @@
         </article>
         </div>
         <p id="sw-empty" class="hidden text-center text-zinc-500 py-16" data-ko="검색 결과가 없습니다." data-en="No programs found.">검색 결과가 없습니다.</p>
-        <p id="en-note" class="hidden text-center text-xs text-zinc-600 mt-8" data-ko="※ 각 프로그램 소개 페이지는 한국어로 제공됩니다." data-en="Note: each program&#x27;s detail page is in Korean.">※ 각 프로그램 소개 페이지는 한국어로 제공됩니다.</p>
     </div>
 </section>
 
@@ -676,7 +675,10 @@
     var PH = { ko: "프로그램 검색 (이름·기능)", en: "Search programs" };
 
     function pickLang() {
+        var q = /[?&]lang=(ko|en)\b/.exec(location.search);
+        if (q) { try { localStorage.setItem('lang', q[1]); } catch (_) {} return q[1]; }
         try { var s = localStorage.getItem('lang'); if (s === 'ko' || s === 'en') return s; } catch (_) {}
+        if (/bot|crawl|spider|slurp|mediapartners|yeti/i.test(navigator.userAgent)) return 'ko';
         var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
         return l.toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
     }
@@ -688,8 +690,6 @@
         document.querySelector('meta[name="description"]').setAttribute('content', DESC[lang]);
         document.getElementById('lang-btn').textContent = lang === 'ko' ? 'EN' : '한국어';
         document.getElementById('sw-search').placeholder = PH[lang];
-        /* 영어일 때만 "상세 페이지는 한국어" 안내 표시 */
-        document.getElementById('en-note').classList.toggle('hidden', lang === 'ko');
     }
 
     var lang = pickLang();
