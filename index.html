@@ -274,7 +274,7 @@
 
         <!-- PC 메뉴 -->
 
-        <div class="hidden md:flex items-center gap-1">
+        <div class="hidden lg:flex items-center gap-1">
 
             <a href="#about"
                class="px-3.5 py-2 text-sm text-zinc-400
@@ -306,6 +306,12 @@
                 개발 SW
             </a>
 
+            <a href="game/"
+               class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">
+                게임
+            </a>
+
             <a href="guide/"
                class="px-3.5 py-2 text-sm text-zinc-400
                       hover:text-white transition">
@@ -330,7 +336,7 @@
 
         <button
             onclick="toggleMenu()"
-            class="md:hidden ml-1 w-8 h-8
+            class="lg:hidden ml-1 w-8 h-8
                    flex items-center justify-center">
 
             <iconify-icon
@@ -395,6 +401,12 @@
        href="sw/" target="_blank" rel="noopener"
        class="text-2xl text-zinc-300">
         개발 SW
+    </a>
+
+    <a onclick="toggleMenu()"
+       href="game/"
+       class="text-2xl text-zinc-300">
+        게임
     </a>
 
     <a onclick="toggleMenu()"
