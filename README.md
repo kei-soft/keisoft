@@ -25,6 +25,7 @@
 | **PicStudio** | 화면 캡처(영역·창·스크롤)·이미지 편집·GIF/MP4 녹화·글자 추출(OCR)·화면 고정(Pin)을 하나로 묶은 올인원 프로그램 (색상 추출·눈금자·돋보기 등 도구 포함, 설치 없이 실행) | [소개](https://keisoft.kr/picstudio/) | [PicStudio.exe](https://keisoft.kr/picstudio/PicStudio.exe) |
 | **Collivon** | 팀 대화방에서 Codex·Claude에게 코딩을 맡기고, 진행 과정과 바뀐 파일을 팀이 함께 보고 검토하는 AI 협업 프로그램 (Docker Desktop 필요) · [소스](https://github.com/kei-soft/Collivon-v2) | [소개](https://keisoft.kr/collivon/) | [Collivon-Setup.msi](https://keisoft.kr/collivon/Collivon-Setup.msi) |
 | **Runeplot** | 맵·이벤트·데이터베이스를 편집해 2D RPG를 만들고 바로 실행·배포하는 게임 제작 프로그램 (설치 없이 실행) | [소개](https://keisoft.kr/runeplot/) | [Runeplot.exe](https://keisoft.kr/runeplot/Runeplot.exe) |
+| **DriveAtlas** | 외장하드·USB·폴더의 파일 목록을 저장해 두고, 뽑아 둔 뒤에도 어느 드라이브에 있는지 찾는 오프라인 드라이브 카탈로그 (초성 검색·다크 모드, 설치 없이 실행) | [소개](https://keisoft.kr/driveatlas/) | [DriveAtlas.exe](https://keisoft.kr/driveatlas/DriveAtlas.exe) |
 
 모두 Windows 10/11용입니다. 설치 파일에 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다.
 
@@ -50,6 +51,7 @@ chargewick/       Chargewick 소개 페이지 + 실행 파일(.exe, 설치 불�
 picstudio/        PicStudio 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 collivon/         Collivon 소개 페이지 + 설치 파일, 팀 서버(.zip), 소스(.zip)
 runeplot/         Runeplot 소개 페이지 + 실행 파일(.exe, 설치 불필요)
+driveatlas/       DriveAtlas 소개 페이지 + 실행 파일(.exe, 설치 불필요)
 CNAME             사용자 지정 도메인 (keisoft.kr)
 ```
 
