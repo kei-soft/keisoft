@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>영타로 친 한글, 다시 치지 않고 되돌리는 법 | 케이소프트</title>
+<meta name="description" content="dkssudgktpdy를 안녕하세요로 바꾸는 변환기와 변환 원리, 되돌릴 때 글자가 달라지는 경우를 정리했습니다.">
+<link rel="canonical" href="https://keisoft.kr/guide/hangul-typo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="케이소프트">
+<meta property="og:title" content="영타로 친 한글, 다시 치지 않고 되돌리는 법">
+<meta property="og:description" content="dkssudgktpdy를 안녕하세요로 바꾸는 변환기와 변환 원리, 되돌릴 때 글자가 달라지는 경우를 정리했습니다.">
+<meta property="og:url" content="https://keisoft.kr/guide/hangul-typo/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1c2230;font:17px/1.8 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#1d4ed8;text-underline-offset:3px}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.w{max-width:740px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid #dfe4ee}
+.top .w{display:flex;gap:22px;align-items:center;min-height:60px;font-size:15px}
+.top a{color:#3d475c;text-decoration:none;padding:8px 0}.top a:hover{color:#1d4ed8}
+.top a:first-child{color:#1c2230;font-weight:700;margin-right:auto}
+h1{font-size:clamp(28px,5.4vw,40px);line-height:1.3;letter-spacing:-.025em;margin:56px 0 14px}
+h2{font-size:25px;line-height:1.4;letter-spacing:-.015em;margin:56px 0 12px}
+h3{font-size:18px;margin:28px 0 4px}
+p{margin:0 0 16px}ul,ol{margin:0 0 18px;padding-left:22px}li{margin:7px 0}
+.date{color:#5b6579;font-size:15px;margin-bottom:30px}
+.scroll{overflow-x:auto;margin:20px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #dfe4ee;vertical-align:top}
+th{border-bottom:2px solid #1c2230;white-space:nowrap}
+.note{color:#5b6579;font-size:15px}
+code,pre{font-family:Consolas,'D2Coding',monospace;font-size:.93em}
+code{background:#eef2fa;padding:2px 6px;border-radius:4px}
+pre{background:#eef2fa;padding:16px 18px;overflow-x:auto;line-height:1.6}
+.app{background:#eef2fa;padding:22px 24px;margin:56px 0 0}.app p:last-child{margin:0}
+.list{list-style:none;padding:0;margin:36px 0 0}.list li{border-top:1px solid #dfe4ee;padding:24px 0;margin:0}
+.list a{font-size:21px;font-weight:700;line-height:1.45;color:#1c2230;text-decoration:none}.list a:hover{color:#1d4ed8;text-decoration:underline}
+.list p{margin:6px 0 0;color:#3d475c}
+.tool{background:#12294f;color:#fff;padding:24px;margin:0 0 34px}
+.tool label{display:block;font-weight:600;margin-bottom:8px}
+.tool textarea{width:100%;min-height:92px;font:inherit;font-size:19px;padding:12px 14px;border:0;border-radius:4px;color:#1c2230;background:#fff;resize:vertical}
+.tool output{display:block;min-height:46px;font-size:23px;font-weight:700;line-height:1.5;margin:6px 0 14px;white-space:pre-wrap}
+.tool .t2{margin-top:18px}.tool button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:#fff;color:#12294f;cursor:pointer}
+.tool button:hover{background:#dbe6fb}.tool small{display:block;color:#cbd8f0;font-size:14.5px;margin-top:12px}
+footer{border-top:1px solid #dfe4ee;margin-top:64px;padding:24px 0 48px;color:#5b6579;font-size:14.5px}footer a{color:inherit;margin-left:14px}
+</style>
+</head>
+<body>
+<header class="top"><nav class="w"><a href="/">케이소프트</a><a href="/guide/">가이드</a><a href="/sw/">개발 SW</a></nav></header>
+<main class="w">
+<h1>영타로 친 한글, 다시 치지 않고 되돌리는 법</h1>
+<p class="date">2026년 12월 28일</p>
+<div class="tool">
+<label for="i">잘못 친 글을 붙여 넣으세요</label>
+<textarea id="i" spellcheck="false" autocapitalize="off">dkssudgktpdy</textarea>
+<label class="t2" for="o" id="d">한글로 바꾼 결과</label>
+<output id="o" for="i">안녕하세요</output>
+<button type="button" id="c">결과 복사</button>
+<small>변환은 이 브라우저 안에서만 이루어지며, 입력한 글을 서버로 보내지 않습니다.</small>
+</div>
+<script>
+const KEY={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const PAIR={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ','ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+const SPLIT={},REV={};for(const k in PAIR)SPLIT[PAIR[k]]=[...k];for(const k in KEY)REV[KEY[k]]=k;
+function toKo(s){
+  let out='',c='',v='',t='';
+  const flush=()=>{out+=c&&v?String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28+JONG.indexOf(t)):c+v;c=v=t='';};
+  for(const ch of s){
+    const j=KEY[ch]||KEY[ch.toLowerCase()];
+    if(!j){flush();out+=ch;continue;}
+    if(JUNG.includes(j)){
+      if(t){const p=SPLIT[t],last=p?p[1]:t;t=p?p[0]:'';flush();c=last;v=j;}
+      else if(v){if(PAIR[v+j])v=PAIR[v+j];else{flush();v=j;}}
+      else v=j;
+    }else{
+      if(c&&v){if(!t&&JONG.includes(j))t=j;else if(t&&PAIR[t+j])t=PAIR[t+j];else{flush();c=j;}}
+      else{flush();c=j;}
+    }
+  }
+  flush();return out;
+}
+function toEn(s){
+  let o='';const put=j=>{for(const x of(SPLIT[j]||[j]))o+=REV[x]||x;};
+  for(const ch of s){const n=ch.charCodeAt(0)-0xAC00;
+    if(n>=0&&n<11172){put(CHO[Math.floor(n/588)]);put(JUNG[Math.floor(n%588/28)]);if(n%28)put(JONG[n%28]);}
+    else if(REV[ch]||SPLIT[ch])put(ch);else o+=ch;}
+  return o;
+}
+(function(){
+  const i=document.getElementById('i'),o=document.getElementById('o'),d=document.getElementById('d'),c=document.getElementById('c');
+  function run(){const s=i.value,en=/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(s);o.textContent=en?toEn(s):toKo(s);d.textContent=en?'영문으로 바꾼 결과':'한글로 바꾼 결과';c.textContent='결과 복사';}
+  i.addEventListener('input',run);run();
+  c.addEventListener('click',function(){
+    const fail=function(){const r=document.createRange();r.selectNodeContents(o);const g=getSelection();g.removeAllRanges();g.addRange(r);c.textContent='선택했습니다. Ctrl+C로 복사하세요';};
+    if(navigator.clipboard)navigator.clipboard.writeText(o.textContent).then(function(){c.textContent='복사했습니다';},fail);else fail();
+  });
+})();
+</script>
+<p>한/영 상태를 확인하지 않고 한 문장을 다 친 뒤에야 화면을 보는 일이 있습니다. 이때 글을 지울 필요는 없습니다. 누른 키의 순서가 그대로 남아 있으므로, 같은 키를 한글 자판으로 다시 읽으면 원래 문장이 나옵니다.</p>
+<p>위 칸에 글을 넣으면 바로 바뀝니다. 한글이나 낱자가 하나라도 들어 있으면 영문으로, 없으면 한글로 바꿉니다.</p>
+
+<h2>자주 보는 오타</h2>
+<div class="scroll"><table>
+<tr><th>치려던 말</th><th>화면에 나온 글</th></tr>
+<tr><td>안녕하세요</td><td><code>dkssudgktpdy</code></td></tr>
+<tr><td>감사합니다</td><td><code>rkatkgkqslek</code></td></tr>
+<tr><td>없습니다</td><td><code>djqttmqslek</code></td></tr>
+<tr><td>확인</td><td><code>ghkrdls</code></td></tr>
+<tr><td>비밀번호</td><td><code>qlalfqjsgh</code></td></tr>
+<tr><td>네이버</td><td><code>spdlqj</code></td></tr>
+<tr><td>hello</td><td><code>ㅗ디ㅣㅐ</code></td></tr>
+<tr><td>google</td><td><code>해ㅐ힏</code></td></tr>
+<tr><td>youtube</td><td><code>ㅛㅐㅕ셔ㅠㄷ</code></td></tr>
+<tr><td>github</td><td><code>햐소ㅕㅠ</code></td></tr>
+</table></div>
+
+<h2>어떻게 되돌리나</h2>
+<p>표준 두벌식 자판은 키 하나에 낱자 하나가 대응합니다. <code>d</code>는 ㅇ, <code>k</code>는 ㅏ, <code>s</code>는 ㄴ입니다. 그래서 <code>dks</code>는 ㅇ, ㅏ, ㄴ이 되고 이것을 모으면 "안"입니다.</p>
+<p>어려운 부분은 글자의 경계입니다. 두벌식은 첫소리와 받침에 같은 키를 쓰기 때문에, 자음이 앞 글자의 받침인지 다음 글자의 첫소리인지는 그다음 키를 봐야 알 수 있습니다.</p>
+<ol>
+<li>모음 뒤에 자음이 오면 일단 받침으로 붙입니다. <code>dks</code>는 "안"입니다.</li>
+<li>그 뒤에 모음이 오면 받침을 떼어 다음 글자의 첫소리로 옮깁니다. <code>dksk</code>는 "아나"입니다.</li>
+<li>겹받침 뒤에 모음이 오면 뒤쪽 자음만 옮깁니다. "읽" 다음에 ㅓ를 치면 "일거"가 됩니다. "읽어"라고 쓰려면 ㅇ을 함께 쳐야 하며, 이때는 <code>dlfrdj</code>입니다.</li>
+<li>ㅗ와 ㅏ처럼 합쳐지는 모음이 이어지면 ㅘ로 묶습니다.</li>
+</ol>
+<p>이 규칙대로 만든 위 변환기로 현대 한글 11,172자를 모두 영타로 바꿨다가 되돌려 보았고, 전부 원래 글자로 돌아왔습니다.</p>
+
+<h2>완전히 되돌아오지 않는 경우</h2>
+<h3>영문 대문자는 사라질 수 있습니다</h3>
+<p>한글 자판에서 Shift가 의미 있는 키는 Q, W, E, R, T, O, P 일곱 개뿐입니다. 나머지 키는 Shift를 눌러도 같은 낱자가 나옵니다. <code>HELLO</code>를 한글 상태로 치면 <code>ㅗ띠ㅣㅒ</code>가 되고, 이것을 되돌리면 <code>hEllO</code>입니다. E와 O만 대문자로 남습니다. 약어나 제품명은 변환한 뒤 대소문자를 확인하세요.</p>
+<h3>한글과 영문이 섞인 문장</h3>
+<p><code>안녕하세요 gksrmf</code>처럼 앞부분이 맞게 입력된 글은 전체를 바꾸면 오히려 망가집니다. 틀린 단어만 골라서 바꾸세요.</p>
+<h3>세벌식 자판으로 친 글</h3>
+<p>세벌식은 키 배치가 달라 이 변환기로는 맞지 않습니다.</p>
+
+<h2>변환 뒤에도 입력 상태는 그대로입니다</h2>
+<p>붙여 넣기로 글을 고쳐도 한/영 상태는 바뀌지 않아, 이어서 치면 같은 오타가 또 납니다. 글을 고친 다음에는 한/영 키를 한 번 누르세요. Windows에서는 작업 표시줄 오른쪽의 "가" 또는 "A" 표시로 지금 상태를 볼 수 있습니다.</p>
+
+<div class="app"><p><b>글을 치던 자리에서 바로 고치려면</b></p><p><a href="/hanengfix/">HanEngFix</a>는 한/영 키를 두 번 누르면 커서 앞 단어를 바꾸고 입력 상태도 맞춰 주는 Windows 프로그램입니다. 앞부분이 정상인 문장은 뒤의 틀린 단어만 바꿉니다. 케이소프트가 만들었으며 설치 없이 실행합니다.</p></div>
+</main>
+<footer><div class="w">© 2026 KEISOFT <a href="/guide/">가이드 목록</a><a href="/privacy/">개인정보처리방침</a></div></footer>
+</body>
+</html>
