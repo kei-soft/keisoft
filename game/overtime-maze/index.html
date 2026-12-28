@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>야근 미로</title>
+<meta name="description" content="야근 중인 회사에서 층마다 흩어진 결재 서류를 모으며 추적 방식이 다른 상사들을 피하는 병맛 도트 미로 게임. 커피를 마시면 거꾸로 상사를 쫓아가 결재를 받아냅니다. 설치 없이 브라우저에서 바로 합니다.">
+<link rel="canonical" href="https://keisoft.kr/game/overtime-maze/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website"><meta property="og:url" content="https://keisoft.kr/game/overtime-maze/">
+<meta property="og:title" content="야근 미로"><meta property="og:description" content="야근 중인 회사에서 층마다 흩어진 결재 서류를 모으며 추적 방식이 다른 상사들을 피하는 병맛 도트 미로 게임. 커피를 마시면 거꾸로 상사를 쫓아가 결재를 받아냅니다. 설치 없이 브라우저에서 바로 합니다.">
+<meta property="og:image" content="https://keisoft.kr/game/overtime-maze/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="야근 미로(Overtime Maze)는 밤샘 야근 중인 회사 건물을 층마다 오르며 결재 서류를 모으고, 추적 방식이 서로 다른 상사들을 피하는 병맛 도트 미로 게임입니다. 커피를 마시면 잠깐 상사를 거꾸로 쫓아가 결재를 받아낼 수 있고, 층 사이 자판기에서 업그레이드를 사며 짧은 대화로 이야기가 이어집니다. 키보드와 휴대폰 터치로 하는 레트로 픽셀 아케이드 미로 추격 게임이며 한국어, 영어, 일본어를 지원합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{color-scheme:dark;--bg:#12131c;--panel:#1d2030;--ink:#f2efe4;--dim:#a9a7b8;--acc:#ffcf3f;--red:#ff5a5a;--blue:#69a7ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  font:14px/1.5 Galmuri11,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Noto Sans KR",sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#hud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:6px 10px;background:var(--panel);border-bottom:2px solid #000;font-size:13px}
+#hud b{color:var(--acc);font-weight:normal}
+#hFloor{color:var(--blue);flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hLives{color:var(--red);letter-spacing:1px}
+#hCoffee{width:64px;height:8px;background:#000;border:1px solid #555;display:none}
+#hCoffee i{display:block;height:100%;width:0;background:#c8864a}
+#hud button{font:inherit;color:var(--ink);background:#2c3046;border:1px solid #000;border-bottom-width:3px;min-width:44px;min-height:34px;padding:2px 8px;cursor:pointer}
+#stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(#202436,#0c0d14)}
+#cv{image-rendering:pixelated;image-rendering:crisp-edges;display:block;box-shadow:0 0 0 3px #000,0 10px 30px #000a}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:92%;text-align:center;pointer-events:none}
+#toast div{background:#000c;border:2px solid var(--acc);padding:5px 10px;margin-bottom:4px;animation:pop .25s}
+#chat{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:92%;pointer-events:none}
+#chat div{background:#fffbe9;color:#222;border:2px solid #000;padding:3px 9px;border-radius:2px;font-size:13px;animation:pop .25s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#dlg{position:absolute;left:8px;right:8px;bottom:8px;max-width:640px;margin:auto;display:flex;gap:10px;align-items:flex-start;
+  background:#0d0f1aee;border:3px solid #fff;box-shadow:0 0 0 3px #000;padding:10px;cursor:pointer;min-height:96px}
+#dlg[hidden],#menu[hidden]{display:none}
+#face{width:72px;height:72px;image-rendering:pixelated;background:#2b3050;border:2px solid #000;flex:none}
+#dlg .t{flex:1}
+#dName{color:var(--acc);display:block;min-height:1.2em}
+#dText{margin:2px 0 0;font-size:15px;line-height:1.6;white-space:pre-wrap}
+#dNext{position:absolute;right:10px;bottom:4px;font-size:11px;color:var(--dim);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#menu{touch-action:pan-y;position:absolute;inset:0;display:flex;background:#0b0c14d9;overflow:auto;padding:12px}
+.box{margin:auto;background:var(--panel);border:3px solid #fff;box-shadow:0 0 0 3px #000,0 16px 40px #000;padding:18px 18px 14px;width:min(440px,100%);text-align:center}
+.box h1{font-size:34px;line-height:1.1;margin:4px 0 4px;color:var(--acc);text-shadow:3px 3px 0 #b33a2a,6px 6px 0 #000;letter-spacing:2px}
+.box h2{font-size:20px;margin:2px 0 8px;color:var(--acc)}
+.box p{margin:6px 0;color:var(--dim);font-size:13px}
+.box .sub{color:var(--ink);font-size:14px}
+.btn{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:#33395a;border:2px solid #000;border-bottom-width:5px;margin:8px 0;min-height:46px;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:#4a5384;outline:2px solid var(--acc)}
+.btn.main{background:#b7432f}.btn.main:hover{background:#d4553c}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.row .btn{width:auto;flex:1;min-width:72px;font-size:14px;margin:0}
+.btn.sel{background:var(--acc);color:#222}
+.lab{font-size:12px;color:var(--dim);margin-top:10px}
+.shop{display:grid;gap:6px;text-align:left;margin:10px 0}
+.item{display:flex;align-items:center;gap:8px;background:#141726;border:2px solid #000;padding:6px 8px}
+.item .n{flex:1}.item .n small{display:block;color:var(--dim);font-size:12px}
+.item .btn{width:auto;margin:0;min-height:40px;font-size:13px;padding:0 10px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;margin:10px 0;font-size:14px}
+.stats span:nth-child(even){color:var(--acc);text-align:right}
+#pad{display:none;justify-content:center;padding:8px 0 10px;background:var(--panel);border-top:2px solid #000}
+#pad .g{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,50px);gap:6px}
+#pad button{font:inherit;font-size:20px;color:var(--ink);background:#33395a;border:2px solid #000;border-bottom-width:5px;touch-action:none}
+#pad button.on{background:#4a5384}
+#pad .u{grid-column:2;grid-row:1}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
+@media (pointer:coarse){#pad{display:flex}}
+@media (max-height:560px) and (pointer:coarse){#pad{position:absolute;bottom:0;right:0;background:none;border:0;opacity:.75}}
+@media (prefers-reduced-motion:reduce){#toast div,#chat div{animation:none}#dNext{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <span id="hFloor"></span>
+    <span><span id="lScore"></span> <b id="hScore">0</b></span>
+    <span><span id="lDocs"></span> <b id="hDocs">0</b></span>
+    <span id="hClock">23:00</span>
+    <span id="hLives"></span>
+    <span id="hCoffee"><i></i></span>
+    <button id="bSound" aria-label="sound">♪</button>
+    <button id="bPause" aria-label="pause">II</button>
+  </header>
+  <main id="stage">
+    <canvas id="cv" width="304" height="336"></canvas>
+    <div id="toast"></div>
+    <div id="chat"></div>
+    <div id="dlg" hidden><canvas id="face" width="16" height="16"></canvas><div class="t"><b id="dName"></b><p id="dText"></p></div><span id="dNext"></span></div>
+    <div id="menu" hidden></div>
+  </main>
+  <div id="pad"><div class="g">
+    <button class="u" data-d="0" aria-label="up">▲</button><button class="l" data-d="1" aria-label="left">◀</button>
+    <button class="d" data-d="2" aria-label="down">▼</button><button class="r" data-d="3" aria-label="right">▶</button>
+  </div></div>
+</div>
+<script>
+{
+// ===== 야근 미로 · 게임 규칙 (화면과 분리된 순수 로직) =====
+const CORE = (() => {
+  const W = 19, H = 21;
+  const MID = [
+    "####.### # ###.####",
+    "####.#       #.####",
+    "####.# ##-## #.####",
+    "    .  #HHH#  .    ",
+    "####.# ##### #.####",
+    "####.#       #.####",
+    "####.# ##### #.####"
+  ];
+  const TOP = {
+    A: ["###################", "#........#........#", "#o##.###.#.###.##o#", "#.................#", "#.##.#.#####.#.##.#", "#....#...#...#....#"],
+    B: ["###################", "#o...............o#", "#.###.##.#.##.###.#", "#.....#.....#.....#", "#.##..#.....#..##.#", "#.....#.....#.....#"],
+    C: ["###################", "#o..#.........#..o#", "#.#.#.###.###.#.#.#", "#.#...#.....#...#.#", "#.###.#.#.#.#.###.#", "#.................#"],
+    D: ["###################", "#o.......#.......o#", "#.##.###.#.###.##.#", "#.##.#.......#.##.#", "#....#...#...#....#", "####.#...#...#.####"]
+  };
+  const BOT = {
+    A: ["#........#........#", "#.##.###.#.###.##.#", "#o.#.....P.....#.o#", "##.#.#.#####.#.#.##", "#....#...#...#....#", "#.######.#.######.#", "#.................#", "###################"],
+    B: ["#........#........#", "#.###.##.#.##.###.#", "#o..#....P....#..o#", "#.#.#.###.###.#.#.#", "#...#.........#...#", "#.###.###.###.###.#", "#.................#", "###################"],
+    C: ["#....#...#...#....#", "#.##.#.#.#.#.#.##.#", "#o.......P.......o#", "#.##.###.#.###.##.#", "#....#...#...#....#", "####.#.#####.#.####", "####...........####", "###################"]
+  };
+  const BOSS = {
+    park: { speed: 4.2, ai: 'direct', corner: [1, 1] },
+    choi: { speed: 4.3, ai: 'ahead', corner: [17, 1] },
+    jung: { speed: 4.0, ai: 'mood', corner: [1, 19] },
+    han: { speed: 4.1, ai: 'guard', corner: [17, 19] },
+    ceo: { speed: 3.6, ai: 'ceo', corner: [9, 1] }
+  };
+  const FLOORS = [
+    { top: 'A', bot: 'A', bosses: ['park'], fright: 7, brk: 6, chase: 18 },
+    { top: 'B', bot: 'B', bosses: ['choi', 'park'], fright: 6.5, brk: 5, chase: 20 },
+    { top: 'C', bot: 'C', bosses: ['jung', 'park', 'choi'], fright: 6, brk: 5, chase: 20 },
+    { top: 'D', bot: 'A', bosses: ['han', 'park', 'choi', 'jung'], fright: 6, brk: 6, chase: 18 },
+    { top: 'B', bot: 'C', bosses: ['ceo', 'park', 'choi', 'jung', 'han'], fright: 6, brk: 6, chase: 18 }
+  ];
+  const DIRS = [[0, -1], [-1, 0], [0, 1], [1, 0]]; // 위 왼 아래 오른
+  const ANNUAL_POS = [9, 11];
+
+  function rows(f) { const F = FLOORS[f]; return TOP[F.top].concat(MID, BOT[F.bot]); }
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const wrapX = x => ((x % W) + W) % W;
+
+  function newRun() {
+    return { floor: 0, score: 0, lives: 3, annual: 0, annualFloors: [], upg: { shoes: 0, shot: 0, buds: 0, notes: 0 },
+      stats: { catches: 0, deaths: 0, coffee: 0, docs: 0, time: 0 }, secrets: [], easy: false };
+  }
+
+  function createFloor(run, seed) {
+    const f = run.floor, F = FLOORS[f], R = rows(f);
+    if (!run.secrets) run.secrets = [];
+    const cells = [], docs = new Set(), coffee = new Set(), home = [];
+    let start = null, door = null;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let c = (R[y] || '')[x] || '#';
+      const i = y * W + x;
+      if (c === '.') docs.add(i);
+      else if (c === 'o') coffee.add(i);
+      else if (c === 'P') start = [x, y];
+      else if (c === 'H') home.push([x, y]);
+      else if (c === '-') door = [x, y];
+      cells.push(c === '#' || c === '-' || c === 'H' ? c : ' ');
+    }
+    const G = { f, F, run, cells, docs, coffee, home, start, door, docsTotal: docs.size, collected: 0,
+      rnd: rng(seed == null ? (Date.now() & 0xffffff) : seed), time: 0, mode: 'break', modeT: F.brk,
+      frightT: 0, frightMax: 0, chain: 0, buffT: 0, ceoT: 11, annual: 'none', annualT: 0, ev: [],
+      cleared: false, dead: null, wantDir: -1, lastDir: 2, float: [], spots: [...coffee], refillT: 30 };
+    G.player = { x: start[0], y: start[1], dx: 0, dy: 0, t: 0 };
+    G.bosses = F.bosses.map((id, k) => ({ id, k, def: BOSS[id], x: 0, y: 0, dx: 0, dy: 0, t: 0, st: 'home',
+      fr: false, rev: false, release: 0, wait: 0, lastTile: -1, idleT: 0, near: false }));
+    resetPositions(G);
+    return G;
+  }
+
+  function resetPositions(G) {
+    const p = G.player; p.x = G.start[0]; p.y = G.start[1]; p.dx = p.dy = 0; p.t = 0;
+    G.wantDir = -1; G.lastDir = 2;
+    G.bosses.forEach((b, k) => {
+      const h = G.home[k % G.home.length];
+      b.x = h[0]; b.y = h[1]; b.dx = b.dy = 0; b.t = 0; b.st = 'home'; b.fr = false; b.rev = false;
+      b.release = G.time + (k === 0 ? 0.4 : 0.4 + k * 2.4); b.idleT = 0;
+    });
+    G.frightT = 0; G.chain = 0; G.buffT = 0; G.ceoT = 11;
+    G.mode = 'break'; G.modeT = Math.min(G.F.brk, 4);
+    G.dead = null;
+  }
+
+  const cell = (G, x, y) => (y < 0 || y >= H) ? '#' : G.cells[y * W + wrapX(x)];
+  const walkP = (G, x, y) => cell(G, x, y) === ' ';
+  function walkB(G, b, x, y) {
+    const c = cell(G, x, y);
+    if (c === '#') return false;
+    if (c === '-' || c === 'H') return b.st !== 'active';
+    return true;
+  }
+
+  function distMap(G, tx, ty, pass) {
+    const d = new Int16Array(W * H).fill(-1), q = new Int16Array(W * H * 2);
+    if (!pass(tx, ty)) { const n = nearest(G, tx, ty, pass); tx = n[0]; ty = n[1]; }
+    let h = 0, tl = 0; d[ty * W + tx] = 0; q[tl++] = tx; q[tl++] = ty;
+    while (h < tl) {
+      const x = q[h++], y = q[h++], dv = d[y * W + x];
+      for (const [ddx, ddy] of DIRS) {
+        const nx = wrapX(x + ddx), ny = y + ddy;
+        if (ny < 0 || ny >= H || d[ny * W + nx] >= 0 || !pass(nx, ny)) continue;
+        d[ny * W + nx] = dv + 1; q[tl++] = nx; q[tl++] = ny;
+      }
+    }
+    return d;
+  }
+  function nearest(G, tx, ty, pass) {
+    tx = Math.max(0, Math.min(W - 1, tx)); ty = Math.max(0, Math.min(H - 1, ty));
+    if (pass(tx, ty)) return [tx, ty];
+    for (let r = 1; r < 22; r++) {
+      let best = null, bd = 1e9;
+      for (let y = ty - r; y <= ty + r; y++) for (let x = tx - r; x <= tx + r; x++) {
+        if (x < 0 || y < 0 || x >= W || y >= H || !pass(x, y)) continue;
+        const dd = Math.abs(x - tx) + Math.abs(y - ty);
+        if (dd < bd) { bd = dd; best = [x, y]; }
+      }
+      if (best) return best;
+    }
+    return [G.start[0], G.start[1]];
+  }
+
+  function ppos(e) { return [e.x + e.dx * e.t, e.y + e.dy * e.t]; }
+  function ptile(G) { const p = G.player; return p.t > 0.5 ? [wrapX(p.x + p.dx), p.y + p.dy] : [p.x, p.y]; }
+
+  // ---------- 플레이어 ----------
+  function setDir(G, d) {
+    G.wantDir = d;
+    const p = G.player, [dx, dy] = DIRS[d];
+    if ((p.dx || p.dy) && dx === -p.dx && dy === -p.dy) { // 즉시 뒤돌기
+      p.x = wrapX(p.x + p.dx); p.y += p.dy; p.t = 1 - p.t; p.dx = dx; p.dy = dy; G.lastDir = d;
+    }
+  }
+  function playerDecide(G) {
+    const p = G.player;
+    if (G.wantDir >= 0) {
+      const [dx, dy] = DIRS[G.wantDir];
+      if (walkP(G, p.x + dx, p.y + dy)) { p.dx = dx; p.dy = dy; G.lastDir = G.wantDir; return; }
+    }
+    if ((p.dx || p.dy) && walkP(G, p.x + p.dx, p.y + p.dy)) return;
+    p.dx = p.dy = 0;
+  }
+  function playerArrive(G) {
+    const p = G.player, i = p.y * W + p.x, run = G.run;
+    if (G.docs.delete(i)) {
+      run.score += 10; G.collected++; run.stats.docs++; G.ev.push({ t: 'doc' });
+      if (G.annual === 'none' && G.collected >= Math.ceil(G.docsTotal * 0.6)) {
+        G.annual = 'shown'; G.annualT = 12; G.ev.push({ t: 'annualShow' });
+      }
+      if (G.docs.size === 0) { G.cleared = true; G.ev.push({ t: 'clear' }); }
+    }
+    if (G.coffee.delete(i)) {
+      run.score += 50; run.stats.coffee++;
+      G.frightMax = G.F.fright + 1.5 * run.upg.shot; G.frightT = G.frightMax; G.chain = 0;
+      G.bosses.forEach(b => { if (b.st === 'active' || b.st === 'exit') { b.fr = true; if (b.st === 'active') flip(b); } });
+      G.ev.push({ t: 'coffee' });
+    }
+    if (G.annual === 'shown' && p.x === ANNUAL_POS[0] && p.y === ANNUAL_POS[1]) {
+      G.annual = 'taken'; run.annual++; run.annualFloors.push(G.f); run.score += 500;
+      G.float.push({ x: p.x, y: p.y, txt: '+500', t: 1.2 });
+      G.ev.push({ t: 'annualGet', n: run.annual });
+    }
+  }
+  function flip(b) {
+    if (b.dx || b.dy) { b.x = wrapX(b.x + b.dx); b.y += b.dy; b.t = 1 - b.t; b.dx = -b.dx; b.dy = -b.dy; }
+  }
+
+  function moveEnt(G, e, dist, decide, arrive) {
+    let guard = 0;
+    while (dist > 0 && guard++ < 8) {
+      if (!e.dx && !e.dy) { decide(); if (!e.dx && !e.dy) return; }
+      const rem = 1 - e.t;
+      if (dist < rem) { e.t += dist; return; }
+      dist -= rem; e.x = wrapX(e.x + e.dx); e.y += e.dy; e.t = 0;
+      if (arrive) arrive();
+      decide();
+    }
+  }
+
+  // ---------- 상사 ----------
+  function bossSpeed(G, b) {
+    const fm = 1 + 0.02 * G.f;
+    if (b.st === 'return') return 9;
+    if (b.st === 'exit') return 3.2;
+    if (b.fr) return 2.7 * fm;
+    let s = b.def.speed * fm * (G.run.upg.buds ? 0.94 : 1);
+    if (G.buffT > 0 && b.id !== 'ceo') s *= 1.15;
+    if (b.id === 'jung' && b.near) s *= 1.15;
+    if (G.docs.size <= 20) s *= 0.9; // 막판엔 상사들도 지친다
+    if (b.y === 9 && (b.x <= 3 || b.x >= 15)) s *= 0.55;
+    if (G.run.easy) s *= 0.9;
+    return s;
+  }
+  function bossTarget(G, b) {
+    const [px, py] = ptile(G);
+    if (b.st === 'exit') return [G.door[0], G.door[1] - 1];
+    if (b.st === 'return') return G.home[1] || G.home[0];
+    if (G.mode === 'break') return b.def.corner;
+    switch (b.def.ai) {
+      case 'ahead': { const [dx, dy] = DIRS[G.lastDir]; return [px + dx * 4, py + dy * 4]; }
+      case 'guard': {
+        let best = null, bd = 1e9;
+        for (const i of G.docs) { const x = i % W, y = (i / W) | 0, d = Math.abs(x - px) + Math.abs(y - py); if (d < bd) { bd = d; best = [x, y]; } }
+        if (!best || bd <= 1 || G.docs.size <= 20) return [px, py];
+        return best;
+      }
+      default: return [px, py];
+    }
+  }
+  function bossDecide(G, b) {
+    const opts = [];
+    for (let k = 0; k < 4; k++) {
+      const [dx, dy] = DIRS[k], nx = wrapX(b.x + dx), ny = b.y + dy;
+      if (walkB(G, b, nx, ny)) opts.push({ dx, dy, nx, ny });
+    }
+    if (!opts.length) { b.dx = b.dy = 0; return; }
+    let cand = opts.filter(o => !(o.dx === -b.dx && o.dy === -b.dy && (b.dx || b.dy)));
+    if (!cand.length || b.rev) { cand = opts; b.rev = false; }
+    let pick = null;
+    const pass = (x, y) => walkB(G, b, x, y);
+    if (b.fr && b.st === 'active') {
+      const [px, py] = ptile(G);
+      const d = distMap(G, px, py, pass);
+      if (G.rnd() < 0.25) pick = cand[(G.rnd() * cand.length) | 0];
+      else { let bv = -2; for (const o of cand) { const v = d[o.ny * W + o.nx]; if (v > bv) { bv = v; pick = o; } } }
+    } else if (b.st === 'active' && G.mode === 'chase' && b.def.ai === 'mood' && !b.near) {
+      pick = cand[(G.rnd() * cand.length) | 0];
+    } else {
+      const [tx, ty] = bossTarget(G, b);
+      const d = distMap(G, wrapX(Math.round(tx)), Math.round(ty), pass);
+      let bv = 1e9;
+      for (const o of cand) { let v = d[o.ny * W + o.nx]; if (v < 0) v = 999; if (v < bv) { bv = v; pick = o; } }
+    }
+    b.dx = pick.dx; b.dy = pick.dy;
+  }
+  function bossArrive(G, b) {
+    if (b.st === 'exit' && b.x === G.door[0] && b.y === G.door[1] - 1) { b.st = 'active'; }
+    else if (b.st === 'return' && cell(G, b.x, b.y) === 'H') { b.st = 'home'; b.dx = b.dy = 0; b.t = 0; b.release = G.time + 1.2; b.fr = false; }
+  }
+
+  function near(ax, ay, bx, by) {
+    let dx = Math.abs(ax - bx); dx = Math.min(dx, W - dx);
+    return dx < 0.62 && Math.abs(ay - by) < 0.62;
+  }
+
+  // ---------- 한 프레임 ----------
+  function step(G, dt) {
+    if (G.cleared || G.dead) return;
+    const run = G.run;
+    G.time += dt; run.stats.time += dt;
+    // 모드 주기 (믹스커피 타임 ↔ 추적)
+    if (G.frightT <= 0) {
+      G.modeT -= dt;
+      if (G.modeT <= 0) {
+        G.mode = G.mode === 'break' ? 'chase' : 'break';
+        G.modeT = G.mode === 'break' ? G.F.brk : G.F.chase;
+        G.bosses.forEach(b => { if (b.st === 'active') b.rev = true; });
+        G.ev.push({ t: G.mode });
+      }
+    }
+    if (G.frightT > 0) {
+      G.frightT -= dt;
+      if (G.frightT <= 0) { G.frightT = 0; G.bosses.forEach(b => b.fr = false); G.ev.push({ t: 'frightEnd' }); }
+    }
+    if (G.buffT > 0) G.buffT -= dt;
+    if (G.bosses.some(b => b.id === 'ceo' && b.st === 'active' && !b.fr)) {
+      G.ceoT -= dt;
+      if (G.ceoT <= 0) { G.ceoT = 13; G.buffT = 4; G.ev.push({ t: 'ceoBuff' }); }
+    }
+    if (G.coffee.size === 0 && G.frightT <= 0) {
+      G.refillT -= dt;
+      if (G.refillT <= 0) {
+        G.refillT = 30;
+        const p0 = G.player, far = G.spots.filter(i => Math.abs(i % W - p0.x) + Math.abs(((i / W) | 0) - p0.y) > 4);
+        const list = far.length ? far : G.spots;
+        G.coffee.add(list[(G.rnd() * list.length) | 0]); G.ev.push({ t: 'refill' });
+      }
+    }
+    if (G.annual === 'shown') { G.annualT -= dt; if (G.annualT <= 0) { G.annual = 'gone'; G.ev.push({ t: 'annualGone' }); } }
+    for (const fl of G.float) fl.t -= dt;
+    G.float = G.float.filter(fl => fl.t > 0);
+
+    // 플레이어 이동
+    const p = G.player;
+    const ps = 5.0 * (1 + 0.07 * run.upg.shoes) * (G.frightT > 0 ? 1.05 : 1);
+    moveEnt(G, p, ps * dt, () => playerDecide(G), () => playerArrive(G));
+    if (G.cleared) return;
+    if (G.annual === 'shown') { // 연차 신청서 위에 서 있을 때도 줍기
+      const [ax, ay] = ppos(p);
+      if (Math.abs(ax - ANNUAL_POS[0]) < 0.5 && Math.abs(ay - ANNUAL_POS[1]) < 0.5) playerArrive(G);
+    }
+
+    // 정과장 거리 판정용
+    let dP = null;
+    const [px, py] = ptile(G);
+    for (const b of G.bosses) {
+      if (b.st === 'home') {
+        if (G.time >= b.release) { b.st = 'exit'; b.fr = false; }
+        else continue;
+      }
+      if (b.def.ai === 'mood' && b.st === 'active') {
+        if (!dP) dP = distMap(G, px, py, (x, y) => walkB(G, { st: 'active' }, x, y));
+        const v = dP[b.y * W + b.x];
+        b.near = v >= 0 && v <= 7;
+      }
+      const before = b.y * W + b.x;
+      moveEnt(G, b, bossSpeed(G, b) * dt, () => bossDecide(G, b), () => bossArrive(G, b));
+      const now = b.y * W + b.x;
+      if (now !== before) { b.idleT = 0; } else b.idleT += dt;
+    }
+
+    // 충돌
+    const [qx, qy] = ppos(p);
+    for (const b of G.bosses) {
+      if (b.st !== 'active' && b.st !== 'exit') continue;
+      const [bx, by] = ppos(b);
+      if (!near(qx, qy, bx, by)) continue;
+      if (b.fr) {
+        const pts = 200 * Math.pow(2, Math.min(G.chain, 3)); G.chain++;
+        run.score += pts; run.stats.catches++;
+        b.fr = false; b.st = 'return'; b.rev = true;
+        G.float.push({ x: bx, y: by, txt: '+' + pts, t: 1.2 });
+        const first = !run.secrets.includes(b.id);
+        if (first) run.secrets.push(b.id);
+        G.ev.push({ t: 'catch', id: b.id, pts, first });
+      } else {
+        G.dead = { id: b.id, t: 0 };
+        G.ev.push({ t: 'death', id: b.id });
+        return;
+      }
+    }
+  }
+
+  function afterDeath(G) {
+    G.run.lives--; G.run.stats.deaths++;
+    if (G.run.lives <= 0) return 'over';
+    resetPositions(G); return 'ok';
+  }
+  function finishFloor(G) { const bonus = G.run.lives * 300; G.run.score += bonus; return bonus; }
+
+  return { W, H, FLOORS, BOSS, DIRS, ANNUAL_POS, newRun, createFloor, step, setDir, afterDeath, finishFloor,
+    resetPositions, ppos, cell, walkP, rows, distMap };
+})();
+// ===== 글자와 이야기 (한국어 · English · 日本語) =====
+const TXT = {
+  ko: {
+    title: '야근 미로', sub: '(주)영원상사 퇴근 대작전', start: '새로 시작', cont: '이어하기', sound: '소리', on: '켬', off: '끔',
+    how: '방향키·WASD 또는 화면을 밀어서 움직여요. 서류를 다 모으면 다음 층으로. 커피를 마시면 잠깐 상사를 쫓아가 결재를 받아낼 수 있어요.',
+    floor: ['3층 총무팀', '5층 영업팀', '7층 개발팀', '9층 기획팀', '12층 대표실'],
+    hudScore: '야근수당', hudDocs: '서류', hudLives: '멘탈',
+    ready: '준비!', go: '시작!', next: '탭 / Space', pause: '일시정지', resume: '계속', toTitle: '타이틀로',
+    coffee: '카페인 각성! 상사를 쫓아가 결재를 받아내세요!', caught: '결재 완료!', frightEnd: '카페인이 떨어졌다…',
+    brk: '믹스커피 타임! 상사들이 탕비실 쪽으로 갑니다', chase: '상사들이 다시 순찰을 시작했다',
+    ceoBuff: '대표님: "급한 건이야!" 상사들이 바빠 보이려고 빨라집니다',
+    annualShow: '어딘가에서 연차 신청서가 반짝입니다! (회의실 아래)', annualGet: '연차 신청서 획득', annualGone: '연차 신청서가 다시 서랍 속으로…', refill: '문 반장: "탕비실에 커피 한 잔 더 놔뒀네!"',
+    clear: '층 클리어!', bonus: '남은 멘탈 수당',
+    shop: '탕비실 자판기', shopSub: '야근수당으로 하나씩 사세요', buy: '구매', bought: '최대', next2: '다음 층으로', money: '보유',
+    items: {
+      shoes: ['쿠션 깔창', '이동 속도 +7%'], shot: ['샷 추가', '커피 효과 +1.5초'], vita: ['비타민 음료', '멘탈 +1 (최대 5)'],
+      buds: ['노이즈 캔슬링 이어폰', '상사 속도 -6%'], notes: ['포스트잇 지도', '남은 서류 10장 이하면 반짝']
+    },
+    over: '멘탈이 바닥났다', overSub: '오늘도 퇴근 실패.', retry: '이 층 다시', restart: '처음부터',
+    stats: ['야근수당', '연차 신청서', '상사 속마음', '받아 낸 결재', '멘탈 붕괴', '플레이 시간'],
+    secret: '속마음을 들었다', hint2: '커피를 마시고 상사를 처음 붙잡으면 속마음을 털어놓는다는데…', diff: '난이도', normal: '보통', easy: '여유 (멘탈 +2, 상사 조금 느림)',
+    end1: 'END 1 — 영원상사의 아침', end2: 'END 2 — 연차는 서류로 쟁취한다',
+    hint: '층마다 숨은 연차 신청서 5장을 모두 모으면 다른 결말이 있다는 소문이…', thanks: '플레이해 주셔서 감사합니다',
+    names: { go: '고야근 사원', moon: '문 반장 (경비실)', park: '박팀장', choi: '최부장', jung: '정과장', han: '한상무', ceo: '대표님', nar: '' },
+    quip: {
+      park: ['어디 가? 이것 좀 해놓고 가.', '잠깐 얘기 좀 할까? 30분만.', '내일 아침까지면 되지?'],
+      choi: ['실적 얘기 좀 하자!', '봐, 내가 앞에 있었지? 이게 영업이야.', '회식 날짜 잡자. 오늘 어때?'],
+      jung: ['회의 잡을게요. 지금요.', '그거 제 PC에선 됐는데요?', '잠깐 화면 공유 좀…'],
+      han: ['양식이 바뀌었어. 처음부터.', '결재란이 하나 모자라네.', '글꼴이 왜 이래?'],
+      ceo: ['다들 모여. 짧게 회의하자.', '내가 젊었을 땐 말이야…', '이번 주말에 워크숍 어때?']
+    },
+    secret_: {
+      park: '사실 나도 20년째 칼퇴를 못 해 봤어… 딸 학예회도 세 번이나 놓쳤지.',
+      choi: '실적 1등 액자 말이야… 집에는 걸 데가 없어서 회사에 걸어 둔 거야.',
+      jung: '회의를 자꾸 잡는 건… 혼자 야근하기가 무서워서예요.',
+      han: '글자 크기라도 내 마음대로 정하고 싶었어. 다른 건 다 위에서 정하니까.',
+      ceo: '다들 퇴근하면… 이 큰 건물에 나 혼자 남는 게 싫었네.'
+    },
+    chat: {
+      park: ['누가 내 결재판 가져갔어?', '고 사원 자리 불 아직 켜져 있지?', '나도 집에 가고 싶다…'],
+      choi: ['이 층 실적 누가 챙기나!', '발로 뛰어! 발로!', '앞길은 내가 막는다!'],
+      jung: ['빌드 언제 끝나지…', '그냥 산책 중이에요.', '오, 저기 사람 있다.'],
+      han: ['그 서류 건드리지 마.', '여백이 1mm 틀렸어.', '기안은 지켜야 해.'],
+      ceo: ['다들 열정이 좋아!', '내가 보고 있다고!', '회의실 비었나?']
+    }
+  },
+  en: {
+    title: 'Overtime Maze', sub: 'Eternal Trading Co. — Operation Go Home', start: 'New game', cont: 'Continue', sound: 'Sound', on: 'On', off: 'Off',
+    how: 'Move with arrow keys, WASD or swipes. Collect every document to reach the next floor. Coffee lets you chase the bosses for their signatures.',
+    floor: ['3F General Affairs', '5F Sales', '7F Development', '9F Planning', '12F CEO Office'],
+    hudScore: 'Overtime pay', hudDocs: 'Docs', hudLives: 'Mental',
+    ready: 'Ready!', go: 'Go!', next: 'Tap / Space', pause: 'Paused', resume: 'Resume', toTitle: 'Title',
+    coffee: 'Caffeine rush! Chase the bosses for signatures!', caught: 'Signed!', frightEnd: 'The caffeine wore off…',
+    brk: 'Coffee break! The bosses wander to the pantry', chase: 'The bosses are patrolling again',
+    ceoBuff: 'CEO: "This is urgent!" The bosses speed up to look busy',
+    annualShow: 'A leave request is glowing somewhere! (below the meeting room)', annualGet: 'Leave request found', annualGone: 'The leave request slipped back into a drawer…', refill: 'Sgt. Moon: "Left you another coffee in the pantry!"',
+    clear: 'Floor clear!', bonus: 'Mental-left bonus',
+    shop: 'Pantry Vending Machine', shopSub: 'Spend your overtime pay, one at a time', buy: 'Buy', bought: 'Max', next2: 'Next floor', money: 'Wallet',
+    items: {
+      shoes: ['Cushion insoles', 'Move speed +7%'], shot: ['Extra shot', 'Coffee lasts +1.5s'], vita: ['Vitamin drink', 'Mental +1 (max 5)'],
+      buds: ['Noise-cancelling earbuds', 'Bosses 6% slower'], notes: ['Sticky-note map', 'Last 10 documents glow']
+    },
+    over: 'Your mental hit zero', overSub: 'Another night without going home.', retry: 'Retry floor', restart: 'From the start',
+    stats: ['Overtime pay', 'Leave requests', 'Bosses\' secrets', 'Signatures won', 'Breakdowns', 'Play time'],
+    secret: 'Heard a secret', hint2: 'They say a boss spills a secret the first time you catch them on coffee…', diff: 'Difficulty', normal: 'Normal', easy: 'Relaxed (+2 mental, slower bosses)',
+    end1: 'END 1 — Morning at Eternal Trading', end2: 'END 2 — Leave Is Won With Paperwork',
+    hint: 'Rumor says that finding all 5 hidden leave requests leads to another ending…', thanks: 'Thanks for playing',
+    names: { go: 'Go Ya-geun (Staff)', moon: 'Sgt. Moon (Security)', park: 'Team Lead Park', choi: 'Director Choi', jung: 'Manager Jung', han: 'Executive Han', ceo: 'The CEO', nar: '' },
+    quip: {
+      park: ['Going somewhere? Finish this first.', 'Got a minute? Just thirty of them.', 'Tomorrow morning is fine, right?'],
+      choi: ['Let\'s talk numbers!', 'See? I got there first. That\'s sales.', 'Team dinner. Tonight?'],
+      jung: ['I\'ll book a meeting. Right now.', 'Works on my PC, though?', 'Can I share my screen real quick…'],
+      han: ['The template changed. Start over.', 'You\'re missing a signature box.', 'What is this font?'],
+      ceo: ['Everyone gather. Quick meeting.', 'Back when I was young…', 'How about a workshop this weekend?']
+    },
+    secret_: {
+      park: 'Truth is, I haven\'t left on time in twenty years… I\'ve missed three of my daughter\'s school plays.',
+      choi: 'That top-seller frame… there\'s no wall for it at home, so it hangs here.',
+      jung: 'I keep booking meetings because… working late alone scares me.',
+      han: 'I wanted to decide at least the font size. Everything else is decided above me.',
+      ceo: 'When everyone goes home… I hate being alone in this huge building.'
+    },
+    chat: {
+      park: ['Who took my clipboard?', 'Go\'s desk light is still on, right?', 'I want to go home too…'],
+      choi: ['Who\'s hitting the numbers on this floor!', 'Use your feet! Your feet!', 'I\'ll block your path!'],
+      jung: ['When will this build finish…', 'Just taking a walk.', 'Oh, someone\'s over there.'],
+      han: ['Don\'t touch that document.', 'The margin is off by 1 mm.', 'Procedure must be guarded.'],
+      ceo: ['Love the passion, everyone!', 'I\'m watching, you know!', 'Is the meeting room free?']
+    }
+  },
+  ja: {
+    title: '残業迷路', sub: '永遠商事 定時退社大作戦', start: 'はじめから', cont: 'つづきから', sound: 'サウンド', on: 'ON', off: 'OFF',
+    how: '矢印キー・WASD・スワイプで移動。書類を全部集めると次の階へ。コーヒーを飲むと少しの間、上司を追いかけてハンコをもらえます。',
+    floor: ['3階 総務チーム', '5階 営業チーム', '7階 開発チーム', '9階 企画チーム', '12階 社長室'],
+    hudScore: '残業代', hudDocs: '書類', hudLives: 'メンタル',
+    ready: '準備!', go: 'スタート!', next: 'タップ / Space', pause: '一時停止', resume: 'つづける', toTitle: 'タイトルへ',
+    coffee: 'カフェイン覚醒!上司を追いかけてハンコをもらえ!', caught: '決裁完了!', frightEnd: 'カフェインが切れた…',
+    brk: 'ミックスコーヒータイム!上司たちが給湯室へ向かう', chase: '上司たちが見回りを再開した',
+    ceoBuff: '社長「急ぎの件だ!」上司たちが忙しそうに速くなる',
+    annualShow: 'どこかで休暇届が光っている!(会議室の下)', annualGet: '休暇届ゲット', annualGone: '休暇届は引き出しの奥へ…', refill: 'ムン班長「給湯室にコーヒーをもう一杯置いといたぞ!」',
+    clear: 'フロアクリア!', bonus: '残りメンタル手当',
+    shop: '給湯室の自販機', shopSub: '残業代でひとつずつ買おう', buy: '購入', bought: '最大', next2: '次の階へ', money: '所持',
+    items: {
+      shoes: ['クッション中敷き', '移動速度 +7%'], shot: ['ショット追加', 'コーヒー効果 +1.5秒'], vita: ['ビタミンドリンク', 'メンタル +1 (最大5)'],
+      buds: ['ノイキャンイヤホン', '上司の速度 -6%'], notes: ['付箋マップ', '残り10枚以下の書類が光る']
+    },
+    over: 'メンタルが尽きた', overSub: '今日も退社できなかった。', retry: 'この階から', restart: 'はじめから',
+    stats: ['残業代', '休暇届', '上司の本音', 'もらったハンコ', 'メンタル崩壊', 'プレイ時間'],
+    secret: '本音を聞いた', hint2: 'コーヒーを飲んで上司を初めてつかまえると、本音をもらすらしい…', diff: '難易度', normal: 'ふつう', easy: 'ゆったり (メンタル+2・上司すこし遅い)',
+    end1: 'END 1 — 永遠商事の朝', end2: 'END 2 — 休暇は書類で勝ち取る',
+    hint: '各階に隠れた休暇届を5枚集めると、別の結末があるという噂が…', thanks: 'プレイしてくれてありがとう',
+    names: { go: 'コ・ヤグン (社員)', moon: 'ムン班長 (警備室)', park: 'パク・チーム長', choi: 'チェ部長', jung: 'チョン課長', han: 'ハン常務', ceo: '社長', nar: '' },
+    quip: {
+      park: ['どこ行くの?これやってから帰って。', 'ちょっと話そうか。30分だけ。', '明日の朝まででいいよね?'],
+      choi: ['数字の話をしよう!', 'ほら、先回りしてただろ?それが営業だ。', '飲み会の日程決めよう。今日は?'],
+      jung: ['会議入れますね。今から。', 'それ、僕のPCでは動きましたけど?', 'ちょっと画面共有を…'],
+      han: ['様式が変わった。最初から。', '決裁欄がひとつ足りないね。', 'このフォントは何だ?'],
+      ceo: ['みんな集まって。短く会議しよう。', '私が若いころはね…', '今週末、研修合宿どう?']
+    },
+    secret_: {
+      park: '実はね、私も20年、定時で帰ったことがないんだ…娘の学芸会も3回見逃した。',
+      choi: '営業1位の額な…家には飾る場所がないから、会社に掛けてるんだ。',
+      jung: '会議をすぐ入れるのは…ひとりで残業するのが怖いからです。',
+      han: 'せめて文字サイズくらいは自分で決めたかった。ほかは全部上が決めるからな。',
+      ceo: 'みんなが帰ると…この大きなビルに私ひとりになるのが嫌でね。'
+    },
+    chat: {
+      park: ['誰か私のバインダー知らない?', 'コくんの席、まだ明かりついてるよね?', '私も帰りたい…'],
+      choi: ['この階の数字は誰が見るんだ!', '足で稼げ!足で!', '行く手は私がふさぐ!'],
+      jung: ['ビルドいつ終わるんだろ…', 'ただの散歩です。', 'お、あそこに人がいる。'],
+      han: ['その書類に触るな。', '余白が1mmずれている。', '起案は守らねばならん。'],
+      ceo: ['みんな情熱的でいいね!', '見てるからね!', '会議室あいてる?']
+    }
+  }
+};
+
+// [말하는 사람, 대사]
+const STORY = {
+  ko: {
+    pro: [
+      ['nar', '금요일 밤 11시. (주)영원상사 12층 빌딩에 아직 불이 켜진 층이 다섯 개 있다.'],
+      ['go', '내일 아침 9시가 감사인데… 결재 서류가 왜 층마다 흩어져 있는 거지?'],
+      ['moon', '어이, 고 사원. 경비실 문 반장이야. 상사들이 아직 아무도 안 갔어.'],
+      ['moon', '마주치면 끝이야. "이것 좀 해놓고 가"가 시작되거든. 멘탈이 남아날 리가 없지.'],
+      ['moon', '탕비실 커피를 마시면 눈이 돌 거야. 그땐 거꾸로 자네가 쫓아가서 결재를 받아내.'],
+      ['moon', '붙잡힌 상사들은 가끔 속마음도 털어놓더군. 다들 집에 가고 싶은 건 똑같거든.'],
+      ['moon', '아, 그리고 층마다 누가 숨겨 둔 연차 신청서가 있다는 소문이 있어. 반짝일 때 잡게.'],
+      ['go', '서류 다 모으고, 퇴근 도장 받고, 집에 간다. 오늘은 반드시.']
+    ],
+    intro: [
+      [['nar', '3층 총무팀. 형광등 하나가 깜빡인다.'], ['park', '어? 고 사원, 가방 들었네? 퇴근하는 거 아니지?'], ['park', '나는 칼퇴하는 사람을 보면 몸이 먼저 움직여. 20년 차 반사신경이야.'], ['moon', '박팀장은 곧장 자네만 보고 달려와. 꾀는 없는데 끈질기지. 모퉁이를 이용해.']],
+      [['nar', '5층 영업팀. 벽에 "실적은 인격이다"라는 액자가 걸려 있다.'], ['choi', '자네가 갈 길에는 내가 먼저 가 있지. 그게 영업이야!'], ['park', '(헉헉) 부장님, 저도 왔습니다! 계단으로요!'], ['moon', '최부장은 자네가 가는 방향 앞쪽을 노려. 정면으로 마주치면 방향을 확 꺾어.']],
+      [['nar', '7층 개발팀. 모니터 불빛만 남은 어두운 사무실. 어디선가 빌드가 돌아간다.'], ['jung', '아, 그 서류요? 제 PC에서는 결재됐는데요.'], ['jung', '저는 멀리 있으면 그냥 산책해요. 근데 가까이 오면… 갑자기 회의 잡아요.'], ['moon', '정과장은 기분파야. 멀 땐 아무 데나 돌다가, 가까워지면 빨라져서 달려들어.']],
+      [['nar', '9층 기획팀. 화이트보드에 "최종_진짜최종_v7"이라고 적혀 있다.'], ['han', '서류는 함부로 줍는 게 아니야. 기안부터 다시 올려.'], ['han', '자네가 노리는 서류는 내가 먼저 지키고 있지. 그게 기획이야.'], ['moon', '한상무는 자네 근처 서류를 지키러 가. 서류 사이로 파고들지 말고 멀리 돌아서 가.']],
+      [['nar', '12층 대표실. 금색 명패가 달빛에 번쩍인다.'], ['ceo', '다들 아직 있네? 좋아, 좋아. 그럼 회의 딱 하나만 하고 가지.'], ['ceo', '내가 보면 다들 열심히 하더라고. 그게 리더십이야.'], ['moon', '대표님이 "급한 건이야!" 하면 다른 상사들이 바빠 보이려고 빨라져. 커피를 아껴 둬.'], ['go', '마지막 층이다. 이것만 모으면 퇴근 도장이다.']]
+    ],
+    clear: [
+      [['park', '헉, 헉… 내 메신저 상태는 "회의 중"으로 해 둬.'], ['park', '서류? 대표님이 층마다 나눠 두라고 하셨어. 이유는… 나도 몰라.'], ['go', '3층 서류 확보. 엘리베이터는 점검 중이니까 계단이다.']],
+      [['choi', '좋아, 오늘은 자네가 실적 1등이야. 다음 분기엔 앞길을 더 잘 막아 주지.'], ['go', '실적 1등을 해도 퇴근은 안 시켜 주는구나.']],
+      [['jung', '회의록은 제가 안 쓸게요. 그럼 이만, 배포하러 갑니다.'], ['go', '이 시간에 배포를?! …나는 못 들은 거다.'], ['moon', '…나도 예전엔 7층에서 일했지. 금요일 밤 배포로 주말을 몇 번 잃었는지 몰라. 그래서 경비실로 옮겼어.'], ['go', '반장님… 그래서 이렇게 도와주시는 거군요.']],
+      [['han', '…글자 크기가 11인지 10.5인지는 다음에 따지지.'], ['han', '서류를 나눠 둔 이유? 대표님 말씀으론 "동선 최적화"라더군. 무슨 동선인지는 나도 모르네.'], ['moon', '고 사원, 이제 꼭대기야. 대표님이 아직 안 가셨어. 다들 대표님 눈치 보느라 못 간 거야.'], ['go', '…그럼 대표님만 가시면 다 퇴근하는 거 아냐?']],
+      []
+    ],
+    epi: {
+      park: '박팀장은 다음 주 수요일, 20년 만에 처음 6시에 퇴근해 딸의 학예회에 갔다.',
+      choi: '최부장의 액자는 "실적은 인격이다"에서 "퇴근도 실력이다"로 바뀌었다.',
+      jung: '정과장은 회의 대신 "오늘 같이 저녁 먹을 사람?"이라는 메시지를 보내기 시작했다.',
+      han: '한상무는 기안 양식을 한 장으로 줄였다. 글자 크기는 여전히 11이다.',
+      ceo: '대표님은 금요일 오후 5시가 되면 직접 층마다 불을 끄고 다닌다. 마지막엔 경비실에 들러 문 반장과 커피를 마신다.',
+      none: '상사들의 속마음은 아무도 듣지 못했다. 영원상사의 불은 오늘 밤에도 켜져 있다.'
+    },
+    end1: [
+      ['nar', '마지막 서류가 바인더에 들어갔다. 고 사원은 대표실 문을 두드린다.'],
+      ['ceo', '오, 다 모았어? 수고했어. 근데 감사는 다음 주야.'],
+      ['go', '……네?'],
+      ['ceo', '서류를 층마다 나눠 둔 건 내 아이디어였어. 사내 걷기 챌린지! 오늘 만 보는 걸었지?'],
+      ['nar', '창밖이 밝아 온다. 벽시계는 08:59.'],
+      ['moon', '고 사원, 출근 시간이네. 커피 한 잔 줄까?'],
+      ['go', '…아메리카노. 제일 진하게요.']
+    ],
+    end2: [
+      ['nar', '마지막 서류 위에, 고 사원은 종이 다섯 장을 더 올린다.'],
+      ['ceo', '이건 또 뭐야?'],
+      ['go', '연차 신청서입니다. 층마다 상사분들 결재는 이미 받아 왔습니다.'],
+      ['park', '(헉헉) 커피 마신 고 사원한테… 다들 도장을 찍어 버렸습니다…'],
+      ['ceo', '…자네, 서류 하나는 정말 잘 모으는군. 좋아. 쾅!'],
+      ['nar', '월요일 아침. 고 사원은 바닷가에 있다. 휴대폰이 울린다. "박팀장: 고 사원 혹시 그 파일…"'],
+      ['go', '비행기 모드, 켬.'],
+      ['moon', '(엽서) 고 사원, 경비실은 조용하네. 푹 쉬고 와.']
+    ]
+  },
+  en: {
+    pro: [
+      ['nar', 'Friday, 11 PM. Five floors of the Eternal Trading Co. tower still have their lights on.'],
+      ['go', 'The audit is at 9 AM tomorrow… so why are the documents scattered across every floor?'],
+      ['moon', 'Hey, Go. Sgt. Moon from security. None of the bosses have gone home yet.'],
+      ['moon', 'If one catches you, it\'s over. "Just finish this before you go." Your mental won\'t survive it.'],
+      ['moon', 'Drink the pantry coffee and you\'ll get that look in your eyes. Then YOU chase THEM for signatures.'],
+      ['moon', 'Bosses you catch sometimes spill what\'s really on their minds. Everyone wants to go home, you know.'],
+      ['moon', 'Oh, and rumor says someone hid a leave request on every floor. Grab it while it glows.'],
+      ['go', 'Collect the documents, get the go-home stamp, go home. Tonight, for sure.']
+    ],
+    intro: [
+      [['nar', '3F General Affairs. One fluorescent light flickers.'], ['park', 'Huh? Go, you\'ve got your bag. You\'re not leaving, are you?'], ['park', 'When I see someone leaving on time, my body moves first. Twenty years of reflexes.'], ['moon', 'Park runs straight at you. No tricks, just stubborn. Use the corners.']],
+      [['nar', '5F Sales. A frame on the wall reads "Your numbers are your character."'], ['choi', 'Wherever you\'re heading, I\'m already there. That\'s sales!'], ['park', '(panting) Director, I made it too! Took the stairs!'], ['moon', 'Choi aims for the spot ahead of you. If you meet head-on, turn sharply.']],
+      [['nar', '7F Development. Only monitor glow lights the room. Somewhere, a build is running.'], ['jung', 'Oh, that document? It got approved on my PC.'], ['jung', 'When you\'re far, I just take a walk. But if you get close… I book a meeting.'], ['moon', 'Jung is moody. Wanders when you\'re far, then speeds up and pounces when you\'re close.']],
+      [['nar', '9F Planning. The whiteboard says "FINAL_reallyFINAL_v7."'], ['han', 'You don\'t just pick up documents. Draft a proposal first.'], ['han', 'The documents you want? I\'m guarding them already. That\'s planning.'], ['moon', 'Han guards the documents near you. Don\'t dive between them; go the long way around.']],
+      [['nar', '12F CEO Office. A gold nameplate gleams in the moonlight.'], ['ceo', 'Everyone\'s still here? Good, good. Then just one quick meeting before you go.'], ['ceo', 'Whenever I\'m around, everyone works so hard. That\'s leadership.'], ['moon', 'When the CEO yells "This is urgent!", the others speed up to look busy. Save your coffee.'], ['go', 'Last floor. Collect these and the go-home stamp is mine.']]
+    ],
+    clear: [
+      [['park', 'Huff, huff… set my messenger status to "In a meeting."'], ['park', 'The documents? The CEO told us to split them across the floors. Why… I don\'t know either.'], ['go', '3F documents secured. The elevator\'s under maintenance, so: stairs.']],
+      [['choi', 'Fine, you\'re top seller tonight. Next quarter I\'ll block you better.'], ['go', 'Even top seller doesn\'t get to go home.']],
+      [['jung', 'I\'m not writing the minutes. Anyway, off to deploy.'], ['go', 'Deploying at this hour?! …I didn\'t hear that.'], ['moon', '…I used to work on 7F, you know. Lost more weekends to Friday-night deploys than I can count. So I moved to security.'], ['go', 'Sergeant… so that\'s why you\'re helping me.']],
+      [['han', '…We\'ll argue about 11pt versus 10.5pt next time.'], ['han', 'Why the papers were split up? The CEO called it "flow optimization." Whose flow, I couldn\'t tell you.'], ['moon', 'Go, this is the top. The CEO hasn\'t left. Nobody leaves before the CEO.'], ['go', '…So if the CEO leaves, everyone gets to go home?']],
+      []
+    ],
+    epi: {
+      park: 'Next Wednesday, for the first time in twenty years, Park left at six and made it to the school play.',
+      choi: 'Choi\'s frame changed from "Your numbers are your character" to "Going home is a skill, too."',
+      jung: 'Instead of meetings, Jung started sending "Anyone want dinner together tonight?"',
+      han: 'Han cut the proposal template down to one page. The font size is still 11.',
+      ceo: 'Every Friday at 5 PM, the CEO now turns off the lights floor by floor, then stops by security for a coffee with Sgt. Moon.',
+      none: 'No one ever heard what the bosses really felt. The lights at Eternal Trading are on again tonight.'
+    },
+    end1: [
+      ['nar', 'The last document slides into the binder. Go knocks on the CEO\'s door.'],
+      ['ceo', 'Oh, you got them all? Good work. But the audit is next week.'],
+      ['go', '……Pardon?'],
+      ['ceo', 'Scattering the papers across the floors was my idea. Office step challenge! You hit ten thousand steps tonight, right?'],
+      ['nar', 'The sky outside grows bright. The wall clock reads 08:59.'],
+      ['moon', 'Go, it\'s time to clock in. Want a coffee?'],
+      ['go', '…Americano. The strongest one.']
+    ],
+    end2: [
+      ['nar', 'On top of the last document, Go places five more sheets.'],
+      ['ceo', 'And what\'s this?'],
+      ['go', 'Leave requests, sir. Every boss on every floor has already signed.'],
+      ['park', '(panting) Go had coffee… and we all just… stamped them…'],
+      ['ceo', '…You really are good at collecting paperwork. Fine. STAMP!'],
+      ['nar', 'Monday morning. Go is at the beach. The phone buzzes: "Park: Go, about that file…"'],
+      ['go', 'Airplane mode. On.'],
+      ['moon', '(postcard) Go, security is quiet. Rest well.']
+    ]
+  },
+  ja: {
+    pro: [
+      ['nar', '金曜の夜11時。永遠商事の12階建てビルには、まだ明かりのついた階が5つある。'],
+      ['go', '明日の朝9時から監査なのに…どうして決裁書類が各階に散らばってるんだ?'],
+      ['moon', 'おい、コくん。警備室のムン班長だ。上司はまだ誰も帰ってないぞ。'],
+      ['moon', '見つかったら終わりだ。「これやってから帰って」が始まる。メンタルがもつわけない。'],
+      ['moon', '給湯室のコーヒーを飲めば目の色が変わる。そのときは逆に君が追いかけてハンコをもらえ。'],
+      ['moon', 'つかまった上司は、ときどき本音をもらすらしい。みんな帰りたいのは同じなのさ。'],
+      ['moon', 'それと、各階に誰かが隠した休暇届があるという噂だ。光ったらつかめ。'],
+      ['go', '書類を全部集めて、退社ハンコをもらって、帰る。今日こそ絶対に。']
+    ],
+    intro: [
+      [['nar', '3階 総務チーム。蛍光灯がひとつ点滅している。'], ['park', 'あれ?コくん、カバン持ってるね?帰るんじゃないよね?'], ['park', '定時で帰る人を見ると体が先に動くんだ。20年目の反射神経さ。'], ['moon', 'パク・チーム長はまっすぐ君だけを追ってくる。策はないがしつこい。角を使え。']],
+      [['nar', '5階 営業チーム。壁に「数字は人格だ」という額が掛かっている。'], ['choi', '君の行く先には、私が先に待っている。それが営業だ!'], ['park', '(ぜえぜえ)部長、私も来ました!階段で!'], ['moon', 'チェ部長は君の進む先を狙う。正面で鉢合わせたら、急に曲がれ。']],
+      [['nar', '7階 開発チーム。モニターの光だけの暗いオフィス。どこかでビルドが回っている。'], ['jung', 'あ、その書類ですか?僕のPCでは決裁されてましたけど。'], ['jung', '遠いときはただ散歩してます。でも近づくと…急に会議入れます。'], ['moon', 'チョン課長は気分屋だ。遠いとふらふら、近いと速くなって飛びかかる。']],
+      [['nar', '9階 企画チーム。ホワイトボードに「最終_本当に最終_v7」と書いてある。'], ['han', '書類は勝手に拾うものではない。起案からやり直しだ。'], ['han', '君が狙う書類は、私が先に守っている。それが企画だ。'], ['moon', 'ハン常務は君の近くの書類を守りに行く。書類の間に飛び込まず、遠回りしろ。']],
+      [['nar', '12階 社長室。金色のネームプレートが月明かりに光る。'], ['ceo', 'みんなまだいるのか?いいね。じゃあ会議をひとつだけして帰ろう。'], ['ceo', '私が見ていると、みんな熱心に働くんだよ。それがリーダーシップだ。'], ['moon', '社長が「急ぎの件だ!」と叫ぶと、他の上司が忙しそうに速くなる。コーヒーは温存しろ。'], ['go', '最後の階だ。これを集めれば退社ハンコだ。']]
+    ],
+    clear: [
+      [['park', 'はあ、はあ…私のメッセンジャーは「会議中」にしといて。'], ['park', '書類?社長が各階に分けて置けとおっしゃってね。理由は…私も知らない。'], ['go', '3階の書類確保。エレベーターは点検中だから階段だ。']],
+      [['choi', 'よし、今日は君が営業成績1位だ。来期はもっとうまく行く手をふさいでやる。'], ['go', '成績1位でも帰らせてはくれないのか。']],
+      [['jung', '議事録は僕は書きませんよ。では、デプロイしてきます。'], ['go', 'この時間にデプロイ!?…聞かなかったことにしよう。'], ['moon', '…わしも昔は7階で働いていたんだ。金曜夜のデプロイで週末を何度なくしたことか。だから警備室に移ったのさ。'], ['go', '班長…だから助けてくれるんですね。']],
+      [['han', '…文字サイズが11か10.5かは、次に詰めよう。'], ['han', '書類を分けた理由?社長いわく「動線の最適化」だそうだ。何の動線かは知らん。'], ['moon', 'コくん、もう最上階だ。社長がまだ帰ってない。みんな社長に気をつかって帰れないんだ。'], ['go', '…じゃあ社長さえ帰れば、全員帰れるのでは?']],
+      []
+    ],
+    epi: {
+      park: '次の水曜日、パク・チーム長は20年ぶりに6時に退社し、娘の学芸会に間に合った。',
+      choi: 'チェ部長の額は「数字は人格だ」から「定時退社も実力だ」に変わった。',
+      jung: 'チョン課長は会議のかわりに「今夜いっしょに夕飯どう?」と送るようになった。',
+      han: 'ハン常務は起案の様式を1枚にした。文字サイズは今も11だ。',
+      ceo: '社長は金曜の午後5時になると、自分で各階の明かりを消して回る。最後は警備室でムン班長とコーヒーを飲む。',
+      none: '上司たちの本音は、誰も聞くことがなかった。永遠商事の明かりは今夜もついている。'
+    },
+    end1: [
+      ['nar', '最後の書類がバインダーに収まった。コくんは社長室のドアをノックする。'],
+      ['ceo', 'お、全部集めたのか?お疲れさま。でも監査は来週だよ。'],
+      ['go', '……え?'],
+      ['ceo', '書類を各階に分けて置いたのは私のアイデアだ。社内ウォーキングチャレンジ!今夜は1万歩いっただろう?'],
+      ['nar', '窓の外が明るくなってくる。壁の時計は08:59。'],
+      ['moon', 'コくん、出勤時間だな。コーヒー一杯どうだ?'],
+      ['go', '…アメリカーノ。いちばん濃いのを。']
+    ],
+    end2: [
+      ['nar', '最後の書類の上に、コくんはさらに5枚の紙をのせる。'],
+      ['ceo', 'これは何だ?'],
+      ['go', '休暇届です。各階の上司の決裁はもういただいてきました。'],
+      ['park', '(ぜえぜえ)コーヒーを飲んだコくんに…みんなハンコを押してしまいまして…'],
+      ['ceo', '…君は書類を集めるのだけは本当にうまいな。よし。ポン!'],
+      ['nar', '月曜の朝。コくんは海辺にいる。スマホが鳴る。「パク・チーム長:コくん、例のファイル…」'],
+      ['go', '機内モード、オン。'],
+      ['moon', '(絵はがき)コくん、警備室は静かだよ。ゆっくり休んでこい。']
+    ]
+  }
+};
+// ===== 화면 · 소리 · 입력 =====
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const TS = 16, CW = CORE.W * TS, CH_ = CORE.H * TS;
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('ym_' + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('ym_' + k, JSON.stringify(v)); } catch (e) { } },
+  del(k) { try { localStorage.removeItem('ym_' + k); } catch (e) { } }
+};
+let lang = store.get('lang');
+if (!TXT[lang]) { const n = (navigator.language || 'ko').slice(0, 2); lang = n === 'ja' ? 'ja' : n === 'ko' ? 'ko' : 'en'; }
+const tx = k => TXT[lang][k];
+const clone = o => JSON.parse(JSON.stringify(o));
+const pick = a => a[(Math.random() * a.length) | 0];
+
+// ---------- 도트 캐릭터 ----------
+const CHARS = {
+  go: { skin: '#f3c9a1', hair: '#1b1b24', style: 'messy', suit: '#eeeeee', shirt: '#eeeeee', tie: '#d23b3b', pants: '#2c3557', glasses: '', extra: 'bags', bg: '#30406a' },
+  park: { skin: '#e9b98e', hair: '#4a3020', style: 'side', suit: '#7a5230', shirt: '#f0ead8', tie: '#8b1d2c', pants: '#3a2a1c', glasses: 'square', extra: '', bg: '#5a4530' },
+  choi: { skin: '#eaa98a', hair: '#8a8a8a', style: 'bald', suit: '#27408b', shirt: '#ffffff', tie: '#e8262b', pants: '#1c2b5e', glasses: '', extra: 'mustache', bg: '#24356a' },
+  jung: { skin: '#f1c7a0', hair: '#3b2a1a', style: 'curly', suit: '#3a7d44', shirt: '#3a7d44', tie: '', pants: '#2d2d38', glasses: 'round', extra: 'phones', bg: '#1f4a2a' },
+  han: { skin: '#e6b48d', hair: '#b9bcc4', style: 'slick', suit: '#5b3a7a', shirt: '#f4f0ff', tie: '#e0b23a', pants: '#33224a', glasses: '', extra: '', bg: '#3f2a58' },
+  ceo: { skin: '#efc29a', hair: '#f4f4f4', style: 'slick', suit: '#1d1d22', shirt: '#ffffff', tie: '#f3c12b', pants: '#111111', glasses: 'sun', extra: 'pin', bg: '#5a4a1a' },
+  moon: { skin: '#e3b088', hair: '#2a2a2a', style: 'cap', suit: '#2b3f6e', shirt: '#9fb4d8', tie: '#1a2440', pants: '#1f2c4c', glasses: '', extra: 'mustache', bg: '#203050' }
+};
+const sprCache = new Map();
+function newCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function spr(id, dir, frame, v) {
+  const key = id + dir + frame + v;
+  let c = sprCache.get(key);
+  if (c) return c;
+  c = newCanvas(16, 16);
+  const g = c.getContext('2d');
+  if (dir === 3) { g.translate(16, 0); g.scale(-1, 1); dir = 1; }
+  if (v === 'paper') drawPaper(g, frame); else drawPerson(g, CHARS[id], dir, frame, v);
+  sprCache.set(key, c);
+  return c;
+}
+function drawPaper(g, fr) {
+  const P = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  P(4, 15, 8, 1, 'rgba(0,0,0,.35)');
+  P(4, 2, 8, 11, '#f7f3e3'); P(4, 2, 8, 1, '#ffffff'); P(11, 3, 1, 10, '#d8d2bd');
+  P(5, 6, 6, 1, '#9aa3b5'); P(5, 8, 5, 1, '#9aa3b5');
+  P(8, 9, 3, 3, '#e03030'); P(9, 10, 1, 1, '#f7f3e3');
+  P(6, 4, 1, 1, '#222'); P(9, 4, 1, 1, '#222');
+  P(5, 13, 2, fr ? 1 : 2, '#222'); P(9, 13, 2, fr ? 2 : 1, '#222');
+}
+function drawPerson(g, d, dir, fr, v) {
+  const P = (x, y, w, h, c) => { if (!c) return; g.fillStyle = c; g.fillRect(x, y, w, h); };
+  let { skin, hair, suit, shirt, tie, pants } = d;
+  const scared = v === 'scared' || v === 'blink';
+  if (scared) { suit = v === 'blink' ? '#f4f4ff' : '#4f6fe0'; pants = v === 'blink' ? '#ccccdd' : '#2f3f99'; skin = '#dfe3f2'; shirt = '#cfd8ff'; tie = d.tie ? '#9fb3ff' : ''; }
+  P(4, 15, 8, 1, 'rgba(0,0,0,.35)');
+  // 다리
+  P(5, 12, 2, fr ? 2 : 3, pants); P(9, 12, 2, fr ? 3 : 2, pants);
+  P(5, fr ? 13 : 14, 2, 1, '#151515'); P(9, fr ? 14 : 13, 2, 1, '#151515');
+  // 몸
+  P(4, 8, 8, 5, suit);
+  if (dir === 1) {
+    P(6, 9 + (fr ? 0 : 1), 2, 3, suit); P(6, 12 + (fr ? 0 : 1), 2, 1, skin); P(5, 9, 1, 3, 'rgba(0,0,0,.18)');
+    if (dir !== 0 && shirt !== suit) P(4, 8, 2, 1, shirt);
+    if (tie) P(4, 9, 1, 2, tie);
+  } else {
+    P(3, 8 + (fr ? 1 : 0), 1, 4, suit); P(12, 8 + (fr ? 0 : 1), 1, 4, suit);
+    P(3, 12 + (fr ? 1 : 0), 1, 1, skin); P(12, 12 + (fr ? 0 : 1), 1, 1, skin);
+    if (dir === 2) {
+      if (shirt !== suit) P(7, 8, 2, 1, shirt);
+      if (tie) { if (d.extra === 'bags') { P(7, 9, 2, 1, tie); P(8, 10, 2, 2, tie); } else P(7, 9, 2, 3, tie); }
+      if (d.extra === 'pin') P(10, 9, 1, 1, '#ffd34d');
+    }
+  }
+  if (d.extra === 'phones' && dir !== 0) { P(4, 7, 8, 1, '#222'); P(4, 7, 1, 2, '#e0443a'); P(11, 7, 1, 2, '#e0443a'); }
+  // 머리
+  P(4, 2, 8, 5, skin); P(5, 1, 6, 1, skin); P(5, 7, 6, 1, skin);
+  const lite = 'rgba(255,255,255,.25)';
+  if (dir === 0) { // 뒷모습
+    if (d.style === 'bald') { P(4, 4, 1, 3, hair); P(11, 4, 1, 3, hair); P(5, 5, 6, 2, hair); }
+    else if (d.style === 'cap') { P(4, 0, 8, 4, '#223a6b'); P(4, 4, 8, 3, hair); }
+    else if (d.style === 'curly') { P(3, 0, 10, 7, hair); P(5, 1, 1, 1, lite); P(9, 3, 1, 1, lite); }
+    else { P(4, 1, 8, 6, hair); P(5, 1, 5, 1, lite); }
+    return;
+  }
+  const side = dir === 1;
+  switch (d.style) {
+    case 'messy': P(4, 1, 8, 2, hair); P(5, 0, 2, 1, hair); P(9, 0, 1, 1, hair); P(11, 1, 1, 1, hair); P(3, 2, 1, 2, hair); P(4, 3, 1, 1, hair); P(11, 3, 1, 2, hair); P(12, 2, 1, 1, hair); break;
+    case 'side': P(4, 1, 8, 2, hair); P(4, 3, 1, 2, hair); P(11, 3, 1, 3, hair); P(6, 1, 1, 1, lite); break;
+    case 'bald': P(4, 4, 1, 2, hair); P(11, 4, 1, 2, hair); P(6, 2, 2, 1, 'rgba(255,255,255,.5)'); break;
+    case 'curly': P(3, 0, 10, 3, hair); P(3, 3, 2, 2, hair); P(11, 3, 2, 2, hair); P(5, 1, 1, 1, lite); P(8, 0, 1, 1, lite); P(10, 2, 1, 1, lite); break;
+    case 'slick': P(4, 1, 8, 2, hair); P(4, 3, 1, 2, hair); P(11, 3, 1, 2, hair); P(5, 1, 5, 1, lite); break;
+    case 'cap': P(4, 0, 8, 3, '#223a6b'); P(3, 3, side ? 6 : 10, 1, '#15254a'); P(7, 1, 2, 1, '#e0b23a'); break;
+  }
+  if (side) P(9, 2, 3, 5, d.style === 'bald' ? skin : (d.style === 'cap' ? hair : hair));
+  if (side && d.style === 'bald') P(11, 4, 1, 2, hair);
+  // 얼굴
+  const ex = side ? [5] : [6, 9];
+  if (scared) {
+    ex.forEach(x => { P(x, 3, 1, 2, '#ffffff'); P(x, 4, 1, 1, '#223'); });
+    if (side) { P(4, 6, 1, 1, '#335'); P(5, 7, 1, 1, '#335'); }
+    else { P(6, 6, 1, 1, '#335'); P(7, 7, 1, 1, '#335'); P(8, 6, 1, 1, '#335'); P(9, 7, 1, 1, '#335'); }
+    P(12, 1, 1, 2, '#9fd8ff'); P(12, 3, 1, 1, '#6fb8ef');
+    return;
+  }
+  const power = v === 'power';
+  const eyeC = power ? '#ff3030' : '#1a1a1a';
+  if (d.glasses === 'sun') { if (side) P(4, 4, 3, 2, '#0b0b0b'); else { P(5, 4, 6, 2, '#0b0b0b'); P(6, 4, 1, 1, '#777'); } }
+  else {
+    const tall = d.glasses || d.extra === 'bags' ? 1 : 2;
+    ex.forEach(x => P(x, 4, 1, tall, eyeC));
+    if (d.glasses) {
+      const gc = d.glasses === 'round' ? '#6b5a3a' : '#222';
+      if (side) { P(4, 3, 3, 1, gc); P(4, 5, 3, 1, gc); }
+      else { P(5, 3, 3, 1, gc); P(8, 3, 3, 1, gc); P(5, 5, 3, 1, gc); P(8, 5, 3, 1, gc); }
+    }
+    if (d.extra === 'bags') ex.forEach(x => P(x, 5, 1, 1, '#a27ab0'));
+  }
+  if (d.extra === 'mustache') { if (side) P(4, 6, 3, 1, hair); else P(6, 6, 4, 1, hair); }
+  else if (side) P(4, 6, 2, 1, '#b0645a'); else P(7, 6, 2, 1, '#b0645a');
+}
+
+// ---------- 층 테마와 미로 ----------
+const THEME = [
+  { wall: '#c9b78f', hi: '#e9dab3', lo: '#6f5f42', c1: '#3a3f52', c2: '#353a4b', acc: '#9fe28a' },
+  { wall: '#6f8fc7', hi: '#a3bdea', lo: '#2f4875', c1: '#1f2740', c2: '#1b2239', acc: '#ffd36b' },
+  { wall: '#3e4452', hi: '#646d82', lo: '#1b1e26', c1: '#14171d', c2: '#111419', acc: '#4dff8a' },
+  { wall: '#a68fc9', hi: '#cfbdec', lo: '#56437a', c1: '#2e2238', c2: '#2a1f33', acc: '#ff8fcf' },
+  { wall: '#8a5a36', hi: '#bf8955', lo: '#43280f', c1: '#4a1c22', c2: '#43191f', acc: '#ffd34d' }
+];
+let mazeCv = null, mazeFor = null;
+function hash(x, y, s) { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; }
+function buildMaze(G) {
+  mazeFor = G; mazeCv = newCanvas(CW, CH_);
+  const g = mazeCv.getContext('2d'), T = THEME[G.f];
+  const P = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const isW = (x, y) => CORE.cell(G, x, y) === '#';
+  for (let y = 0; y < CORE.H; y++) for (let x = 0; x < CORE.W; x++) {
+    const c = CORE.cell(G, x, y), X = x * TS, Y = y * TS, h = hash(x, y, G.f);
+    if (c === '#') {
+      const outer = x === 0 || y === 0 || x === CORE.W - 1 || y === CORE.H - 1;
+      if (y === 0) { // 밤 창문
+        P(X, Y, 16, 16, '#0a1024'); P(X, Y + 14, 16, 2, T.lo);
+        for (const wx of [2, 9]) { const lit = hash(x + wx, 1, G.f) % 3 === 0; P(X + wx, Y + 3, 5, 8, lit ? '#ffd86b' : '#18213d'); if (!lit && h % 5 === 0) P(X + wx + 2, Y + 4, 1, 1, '#ffffff'); }
+        continue;
+      }
+      if (outer) { P(X, Y, 16, 16, T.lo); P(X + 2, Y + 2, 12, 12, T.wall); P(X + 2, Y + 2, 12, 1, T.hi); continue; }
+      const l = isW(x - 1, y) ? 0 : 2, r = isW(x + 1, y) ? 0 : 2, t = isW(x, y - 1) ? 0 : 2, b = isW(x, y + 1) ? 0 : 3;
+      P(X, Y, 16, 16, T.lo);
+      P(X + l, Y + t, 16 - l - r, 16 - t - b, T.wall);
+      if (t) P(X + l, Y + t, 16 - l - r, 2, T.hi);
+      if (b) P(X + l, Y + 16 - b, 16 - l - r, 1, 'rgba(0,0,0,.35)');
+      if (b && t) {
+        const k = h % 6;
+        if (k === 0) { P(X + 4, Y + 4, 8, 6, '#14161d'); P(X + 5, Y + 5, 6, 4, T.acc); P(X + 6, Y + 6, 3, 1, '#ffffff88'); P(X + 7, Y + 10, 2, 2, '#14161d'); }
+        else if (k === 1) { P(X + 6, Y + 9, 4, 4, '#a0522d'); P(X + 5, Y + 5, 6, 4, '#3fa34d'); P(X + 7, Y + 3, 2, 2, '#56c463'); }
+        else if (k === 2) { P(X + 4, Y + 7, 7, 5, '#eeeeee'); P(X + 4, Y + 8, 7, 1, '#bbbbbb'); P(X + 4, Y + 10, 7, 1, '#bbbbbb'); }
+        else if (k === 3) { P(X + 9, Y + 7, 3, 4, '#ffffff'); P(X + 12, Y + 8, 1, 2, '#ffffff'); P(X + 9, Y + 7, 3, 1, '#6b3e26'); }
+      }
+    } else if (c === 'H') {
+      P(X, Y, 16, 16, '#6b4a2e'); for (let i = 3; i < 16; i += 4) P(X, Y + i, 16, 1, '#5a3d25');
+    } else {
+      const tunnel = y === 9 && (x <= 3 || x >= 15);
+      if (tunnel) { P(X, Y, 16, 16, '#151821'); for (let i = 1; i < 16; i += 3) P(X, Y + i, 16, 1, '#232a3c'); }
+      else { P(X, Y, 16, 16, (x + y) & 1 ? T.c1 : T.c2); if (h % 7 === 0) P(X + (h % 13), Y + (h % 11), 1, 1, 'rgba(255,255,255,.06)'); }
+      if (c === '-') { P(X, Y + 6, 16, 4, 'rgba(159,227,255,.55)'); P(X, Y + 6, 16, 1, '#dff6ff'); }
+    }
+  }
+}
+
+// ---------- 픽셀 숫자 ----------
+const FONT = { '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001', '5': '111100111001111', '6': '111100111101111', '7': '111001001001001', '8': '111101111101111', '9': '111101111001111', '+': '000010111010000' };
+function drawNum(s, x, y, col) {
+  x -= s.length * 2;
+  for (const pass of [1, 0]) {
+    let cx = x;
+    for (const ch of s) {
+      const b = FONT[ch]; if (b) for (let i = 0; i < 15; i++) if (b[i] === '1') { ctx.fillStyle = pass ? '#000' : col; ctx.fillRect(cx + (i % 3) + pass, y + ((i / 3) | 0) + pass, 1, 1); }
+      cx += 4;
+    }
+  }
+}
+
+// ---------- 소리 ----------
+const AU = {
+  ctx: null, master: null, on: store.get('snd') !== false,
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    try { const A = window.AudioContext || window.webkitAudioContext; this.ctx = new A(); this.master = this.ctx.createGain(); this.master.gain.value = this.on ? 0.5 : 0; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; }
+  },
+  set(on) { this.on = on; store.set('snd', on); if (this.master) this.master.gain.value = on ? 0.5 : 0; },
+  tone(f, d, type, v, f2, delay) {
+    const c = this.ctx; if (!c || !this.on) return;
+    const t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v || 0.1, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + d + 0.03);
+  }
+};
+let docAlt = false;
+const SFX = {
+  doc() { AU.tone(docAlt ? 660 : 523, 0.05, 'square', 0.05); docAlt = !docAlt; },
+  coffee() { [523, 659, 784, 1047].forEach((f, i) => AU.tone(f, 0.09, 'square', 0.09, 0, i * 0.06)); },
+  catch(n) { AU.tone(300, 0.28, 'sawtooth', 0.1, 900 + n * 250); },
+  death() { AU.tone(700, 1.0, 'square', 0.1, 80); AU.tone(350, 1.0, 'triangle', 0.1, 40); },
+  clear() { [523, 659, 784, 659, 784, 1047].forEach((f, i) => AU.tone(f, 0.13, 'square', 0.09, 0, i * 0.11)); },
+  annual() { [880, 1175, 1568, 2093].forEach((f, i) => AU.tone(f, 0.1, 'triangle', 0.12, 0, i * 0.07)); },
+  alarm() { [0, 0.16, 0.32].forEach((d, i) => AU.tone(i % 2 ? 660 : 880, 0.14, 'square', 0.07, 0, d)); },
+  tick() { AU.tone(1300, 0.018, 'square', 0.02); },
+  buy() { AU.tone(988, 0.08, 'square', 0.08); AU.tone(1319, 0.14, 'square', 0.08, 0, 0.08); },
+  brk() { AU.tone(392, 0.1, 'triangle', 0.08); AU.tone(523, 0.16, 'triangle', 0.08, 0, 0.1); },
+  go() { AU.tone(784, 0.1, 'square', 0.08); AU.tone(1047, 0.2, 'square', 0.08, 0, 0.1); }
+};
+const midi = n => 440 * Math.pow(2, (n - 69) / 12);
+const MUS = {
+  n: { lead: [69, 0, 72, 0, 71, 69, 67, 0, 69, 0, 64, 0, 67, 0, 69, 0, 72, 0, 74, 0, 72, 71, 69, 0, 67, 0, 71, 0, 69, 0, 0, 0],
+    bass: [45, 0, 57, 0, 45, 0, 57, 0, 43, 0, 55, 0, 43, 0, 55, 0, 41, 0, 53, 0, 41, 0, 53, 0, 40, 0, 52, 0, 44, 0, 52, 0], spb: 0.15 },
+  f: { lead: [76, 79, 81, 79, 76, 74, 72, 74, 76, 0, 72, 0, 74, 76, 79, 0, 81, 79, 76, 79, 81, 84, 81, 0, 79, 76, 74, 72, 74, 76, 72, 0],
+    bass: [48, 0, 60, 0, 48, 0, 60, 0, 43, 0, 55, 0, 43, 0, 55, 0, 45, 0, 57, 0, 45, 0, 57, 0, 43, 0, 55, 0, 47, 0, 55, 0], spb: 0.11 }
+};
+const BGM = {
+  timer: null, mode: 'n', step: 0, next: 0,
+  start(mode) {
+    this.mode = mode || 'n';
+    if (this.timer || !AU.ctx) return;
+    this.next = AU.ctx.currentTime + 0.05; this.step = 0;
+    this.timer = setInterval(() => this.tick(), 40);
+  },
+  stop() { clearInterval(this.timer); this.timer = null; },
+  tick() {
+    const c = AU.ctx; if (!c) return;
+    const m = MUS[this.mode];
+    while (this.next < c.currentTime + 0.12) {
+      const s = this.step % 32, d = this.next - c.currentTime;
+      if (m.lead[s]) AU.tone(midi(m.lead[s]), m.spb * 0.9, 'square', 0.03, 0, d);
+      if (m.bass[s]) AU.tone(midi(m.bass[s]), m.spb * 1.8, 'triangle', 0.06, 0, d);
+      this.next += m.spb; this.step++;
+    }
+  }
+};
+
+// ---------- 상태 ----------
+let run = null, G = null, scene = 'boot', sceneT = 0, paused = false, floorStart = null;
+let dq = null, chatT = 8, demoT = 0, lastQuip = '';
+const ITEMS = { shoes: { price: 400, max: 2 }, shot: { price: 350, max: 2 }, vita: { price: 500 }, buds: { price: 600, max: 1 }, notes: { price: 300, max: 1 } };
+
+function toast(msg, ms) {
+  const box = $('toast'), d = document.createElement('div');
+  d.textContent = msg; box.appendChild(d);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => d.remove(), ms || 2200);
+}
+function chat(msg, ms) {
+  const box = $('chat'); box.textContent = '';
+  const d = document.createElement('div'); d.textContent = msg; box.appendChild(d);
+  setTimeout(() => d.remove(), ms || 2600);
+}
+function clearToasts() { $('toast').textContent = ''; $('chat').textContent = ''; }
+
+// ---------- 대화 ----------
+function say(lines, done) {
+  if (!lines || !lines.length) { done(); return; }
+  dq = { lines, i: 0, done, shown: 0, full: '', lastTick: 0 };
+  scene = 'dialog'; $('dlg').hidden = false; $('dNext').textContent = '▶ ' + tx('next');
+  showLine();
+}
+function showLine() {
+  const [sp, text] = dq.lines[dq.i];
+  $('dName').textContent = TXT[lang].names[sp] || '';
+  const face = $('face');
+  if (sp === 'nar') face.style.visibility = 'hidden';
+  else {
+    face.style.visibility = 'visible';
+    const g = face.getContext('2d'); g.clearRect(0, 0, 16, 16); g.fillStyle = CHARS[sp].bg; g.fillRect(0, 0, 16, 16);
+    g.drawImage(spr(sp, 2, 0, 'n'), 0, 0);
+  }
+  $('dText').style.fontStyle = sp === 'nar' ? 'italic' : 'normal';
+  dq.full = text; dq.shown = 0; $('dText').textContent = '';
+}
+function advance() {
+  if (!dq) return;
+  if (dq.shown < dq.full.length) { dq.shown = dq.full.length; $('dText').textContent = dq.full; return; }
+  dq.i++;
+  if (dq.i >= dq.lines.length) { const d = dq.done; dq = null; $('dlg').hidden = true; d(); }
+  else showLine();
+}
+
+// ---------- 메뉴 ----------
+const menuEl = $('menu');
+function menu(html) { menuEl.innerHTML = html; menuEl.hidden = false; const b = menuEl.querySelector('.btn.main') || menuEl.querySelector('.btn'); if (b && !matchMedia('(pointer:coarse)').matches) b.focus(); }
+function closeMenu() { menuEl.hidden = true; menuEl.innerHTML = ''; }
+const btn = (act, label, cls, v) => `<button class="btn ${cls || ''}" data-act="${act}"${v != null ? ` data-v="${v}"` : ''}>${label}</button>`;
+function fmtTime(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+function showTitle() {
+  scene = 'title'; paused = false; BGM.stop(); clearToasts(); $('dlg').hidden = true; dq = null;
+  G = CORE.createFloor(CORE.newRun()); demoT = 0;
+  const save = store.get('save');
+  const L = TXT[lang];
+  menu(`<div class="box"><h1>${L.title}</h1><p class="sub">${L.sub}</p>
+    ${btn('new', L.start, 'main')}
+    ${save && save.run ? btn('cont', `${L.cont} · ${L.floor[save.run.floor]}`) : ''}
+    <div class="lab">Language</div><div class="row">${['ko', 'en', 'ja'].map(l => btn('lang', { ko: '한국어', en: 'English', ja: '日本語' }[l], l === lang ? 'sel' : '', l)).join('')}</div>
+    <div class="lab">${L.diff}</div><div class="row">${btn('easy', L.normal, store.get('easy') ? '' : 'sel', 0)}${btn('easy', L.easy, store.get('easy') ? 'sel' : '', 1)}</div>
+    <div class="lab">${L.sound}</div><div class="row">${btn('snd', L.on, AU.on ? 'sel' : '', 1)}${btn('snd', L.off, AU.on ? '' : 'sel', 0)}</div>
+    <p>${L.how}</p></div>`);
+  applyLang();
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = tx('title');
+  $('lScore').textContent = tx('hudScore'); $('lDocs').textContent = tx('hudDocs');
+}
+function showPause() {
+  if (scene !== 'play' && scene !== 'ready') return;
+  paused = true; BGM.stop();
+  menu(`<div class="box"><h2>${tx('pause')}</h2>${btn('resume', tx('resume'), 'main')}${btn('title', tx('toTitle'))}</div>`);
+}
+function showShop() {
+  scene = 'shop';
+  store.set('save', { run: Object.assign(clone(run), { floor: run.floor + 1 }) }); // 자판기에서 닫아도 다음 층부터 이어하기
+  const L = TXT[lang], u = run.upg;
+  const rows = Object.keys(ITEMS).map(k => {
+    const it = ITEMS[k], lvl = k === 'vita' ? 0 : u[k];
+    const maxed = k === 'vita' ? run.lives >= 5 : lvl >= it.max;
+    const can = !maxed && run.score >= it.price;
+    const lv = it.max > 1 ? ` (${lvl}/${it.max})` : '';
+    return `<div class="item"><div class="n">${L.items[k][0]}${lv}<small>${L.items[k][1]}</small></div>
+      <button class="btn" data-act="buy" data-v="${k}" ${can ? '' : 'disabled'}>${maxed ? L.bought : L.buy + ' ' + it.price}</button></div>`;
+  }).join('');
+  menu(`<div class="box"><h2>${L.shop}</h2><p>${L.shopSub}</p><p class="sub">${L.money}: <b style="color:var(--acc)">${run.score}</b> · ${L.hudLives} ${'♥'.repeat(run.lives)}</p>
+    <div class="shop">${rows}</div>${btn('next', L.next2, 'main')}</div>`);
+}
+function statsHtml() {
+  const L = TXT[lang], s = run.stats;
+  const v = [run.score, run.annual + ' / 5', (run.secrets || []).length + ' / 5', s.catches, s.deaths, fmtTime(s.time)];
+  return `<div class="stats">${L.stats.map((n, i) => `<span>${n}</span><span>${v[i]}</span>`).join('')}</div>`;
+}
+function showOver() {
+  scene = 'over'; BGM.stop();
+  const L = TXT[lang];
+  menu(`<div class="box"><h2>${L.over}</h2><p class="sub">${lastQuip}</p><p>${L.overSub}</p>${statsHtml()}
+    ${btn('retry', `${L.retry} · ${L.floor[run.floor]}`, 'main')}${btn('new', L.restart)}${btn('title', L.toTitle)}</div>`);
+}
+function showEnd(trueEnd) {
+  scene = 'end'; store.del('save');
+  const L = TXT[lang];
+  menu(`<div class="box"><h2>${trueEnd ? L.end2 : L.end1}</h2>${statsHtml()}
+    ${trueEnd ? `<p class="sub">${L.thanks}</p>` : `<p>${L.hint}</p>`}${(run.secrets || []).length < 5 ? `<p>${L.hint2}</p>` : ''}
+    ${btn('new', L.restart, 'main')}${btn('title', L.toTitle)}</div>`);
+}
+
+menuEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  AU.init();
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'new') { closeMenu(); startNew(); }
+  else if (a === 'cont') { const s = store.get('save'); if (!s || !s.run) { showTitle(); return; } closeMenu(); run = clone(s.run); beginFloor(); }
+  else if (a === 'lang') { lang = v; store.set('lang', v); showTitle(); }
+  else if (a === 'snd') { AU.set(v === '1'); showTitle(); }
+  else if (a === 'easy') { store.set('easy', v === '1'); showTitle(); }
+  else if (a === 'resume') { closeMenu(); paused = false; if (scene === 'play') BGM.start(G.frightT > 0 ? 'f' : 'n'); }
+  else if (a === 'title') { closeMenu(); showTitle(); }
+  else if (a === 'buy') {
+    const it = ITEMS[v]; if (run.score < it.price) return;
+    if (v === 'vita') { if (run.lives >= 5) return; run.lives++; } else { if (run.upg[v] >= it.max) return; run.upg[v]++; }
+    run.score -= it.price; SFX.buy(); showShop();
+  }
+  else if (a === 'next') { closeMenu(); run.floor++; beginFloor(); }
+  else if (a === 'retry') { closeMenu(); const st = run.stats; run = clone(floorStart); run.stats.deaths = st.deaths; run.stats.time = st.time; run.lives = Math.max(run.lives, 3); beginFloor(true); }
+});
+
+// ---------- 흐름 ----------
+function startNew() {
+  run = CORE.newRun(); store.del('save');
+  if (store.get('easy')) { run.easy = true; run.lives = 5; }
+  G = CORE.createFloor(run); buildMaze(G);
+  say(STORY[lang].pro, () => beginFloor());
+}
+function beginFloor(skipIntro) {
+  clearToasts();
+  G = CORE.createFloor(run); buildMaze(G);
+  floorStart = clone(run);
+  store.set('save', { run: floorStart });
+  chatT = 9;
+  if (skipIntro) readyGo(); else say(STORY[lang].intro[run.floor], readyGo);
+}
+function readyGo() {
+  scene = 'ready'; sceneT = 0; toast(tx('ready'), 1400);
+}
+function endGame() {
+  const trueEnd = run.annual >= 5, S = STORY[lang];
+  const heard = ['park', 'choi', 'jung', 'han', 'ceo'].filter(id => (run.secrets || []).includes(id));
+  const epi = heard.length ? heard.map(id => ['nar', S.epi[id]]) : [['nar', S.epi.none]];
+  say(S[trueEnd ? 'end2' : 'end1'].concat(epi), () => showEnd(trueEnd));
+}
+
+function handleEvents() {
+  const L = TXT[lang];
+  for (const e of G.ev) {
+    switch (e.t) {
+      case 'doc': SFX.doc(); break;
+      case 'coffee': SFX.coffee(); toast(L.coffee); BGM.stop(); BGM.start('f'); break;
+      case 'frightEnd': BGM.stop(); BGM.start('n'); break;
+      case 'catch': SFX.catch(G.chain); toast(`${L.caught} ${L.names[e.id]} +${e.pts}`, 1600);
+        if (e.first) { chat(`${L.names[e.id]}: "${L.secret_[e.id]}"`, 5200); toast(`${L.secret} (${run.secrets.length}/5)`, 2600); chatT = 12; }
+        break;
+      case 'break': SFX.brk(); toast(L.brk, 1800); break;
+      case 'ceoBuff': SFX.alarm(); toast(L.ceoBuff, 2600); break;
+      case 'annualShow': SFX.annual(); toast(L.annualShow, 3000); break;
+      case 'annualGet': SFX.annual(); toast(`${L.annualGet} (${e.n}/5)`, 2600); break;
+      case 'annualGone': toast(L.annualGone, 2200); break;
+      case 'refill': SFX.brk(); toast(L.refill, 2400); break;
+      case 'death': scene = 'death'; sceneT = 0; BGM.stop(); SFX.death(); lastQuip = `${L.names[e.id]}: "${pick(L.quip[e.id])}"`; chat(lastQuip); break;
+      case 'clear': scene = 'clearAnim'; sceneT = 0; BGM.stop(); SFX.clear(); toast(L.clear, 1800); break;
+    }
+  }
+  G.ev.length = 0;
+}
+
+function update(dt) {
+  if (scene === 'title') {
+    demoT -= dt;
+    if (demoT <= 0) { demoT = 0.6 + Math.random(); CORE.setDir(G, (Math.random() * 4) | 0); }
+    CORE.step(G, dt); G.ev.length = 0;
+    if (G.dead || G.cleared) { G = CORE.createFloor(CORE.newRun()); }
+    return;
+  }
+  if (scene === 'dialog' && dq) {
+    if (dq.shown < dq.full.length) {
+      dq.shown = Math.min(dq.full.length, dq.shown + dt * 38);
+      const n = dq.shown | 0; $('dText').textContent = dq.full.slice(0, n);
+      if (n - dq.lastTick >= 3) { dq.lastTick = n; SFX.tick(); }
+    }
+    return;
+  }
+  if (scene === 'ready') {
+    sceneT += dt;
+    if (sceneT >= 1.5) { scene = 'play'; toast(tx('go'), 900); SFX.go(); BGM.stop(); BGM.start('n'); }
+    return;
+  }
+  if (scene === 'play') {
+    CORE.step(G, dt); handleEvents();
+    if (scene === 'play') {
+      chatT -= dt;
+      if (chatT <= 0) {
+        chatT = 9 + Math.random() * 6;
+        const act = G.bosses.filter(b => b.st === 'active' && !b.fr);
+        if (act.length) { const b = pick(act); chat(`${TXT[lang].names[b.id]}: ${pick(TXT[lang].chat[b.id])}`); }
+      }
+    }
+    return;
+  }
+  if (scene === 'death') {
+    sceneT += dt;
+    if (sceneT >= 1.9) {
+      const r = CORE.afterDeath(G);
+      if (r === 'over') showOver(); else readyGo();
+    }
+    return;
+  }
+  if (scene === 'clearAnim') {
+    sceneT += dt;
+    if (sceneT >= 1.8) {
+      scene = 'after';
+      const bonus = CORE.finishFloor(G);
+      toast(`${tx('bonus')} +${bonus}`, 2200);
+      say(STORY[lang].clear[run.floor], () => { if (run.floor >= CORE.FLOORS.length - 1) endGame(); else showShop(); });
+    }
+  }
+}
+
+// ---------- 그리기 ----------
+function dirOf(e, fallback) { return e.dy < 0 ? 0 : e.dx < 0 ? 1 : e.dy > 0 ? 2 : e.dx > 0 ? 3 : fallback; }
+let lastPDir = 2;
+function render(now) {
+  ctx.imageSmoothingEnabled = false;
+  if (!G) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, CW, CH_); return; }
+  if (mazeFor !== G) buildMaze(G);
+  ctx.drawImage(mazeCv, 0, 0);
+  const T = THEME[G.f], blink = (now * 4 | 0) % 2;
+  const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  // 서류
+  const glow = run && run.upg.notes && G.docs.size <= 10 && scene !== 'title';
+  for (const i of G.docs) {
+    const X = (i % CORE.W) * TS, Y = ((i / CORE.W) | 0) * TS;
+    if (glow && blink) P(X + 4, Y + 3, 9, 10, 'rgba(255,211,77,.45)');
+    P(X + 6, Y + 5, 5, 6, '#f6f3e6'); P(X + 7, Y + 7, 3, 1, '#9aa3b5'); P(X + 7, Y + 9, 2, 1, '#9aa3b5');
+  }
+  // 커피
+  for (const i of G.coffee) {
+    const X = (i % CORE.W) * TS, Y = ((i / CORE.W) | 0) * TS, oy = Math.sin(now * 5) > 0 ? 0 : 1;
+    P(X + 5, Y + 6 + oy, 6, 7, '#f4f4f4'); P(X + 5, Y + 9 + oy, 6, 2, '#b5703f'); P(X + 4, Y + 5 + oy, 8, 2, '#5a3420');
+    P(X + 7 + ((now * 3 | 0) % 2), Y + 1 + oy, 1, 3, 'rgba(230,230,230,.7)');
+  }
+  // 연차 신청서
+  if (G.annual === 'shown' && (G.annualT > 3 || blink)) {
+    const X = CORE.ANNUAL_POS[0] * TS, Y = CORE.ANNUAL_POS[1] * TS;
+    P(X + 2, Y + 1, 12, 14, 'rgba(255,228,138,.35)');
+    P(X + 4, Y + 3, 8, 10, '#ffe48a'); P(X + 5, Y + 5, 5, 1, '#b08a2a'); P(X + 8, Y + 8, 3, 3, '#e23030');
+    const sp = (now * 6 | 0) % 4; P(X + [1, 13, 13, 1][sp], Y + [1, 1, 13, 13][sp], 2, 2, '#ffffff');
+  }
+  // 상사
+  const fr = G.frightT;
+  for (const b of G.bosses) {
+    let [bx, by] = CORE.ppos(b);
+    let v = 'n';
+    if (b.st === 'return') v = 'paper';
+    else if (b.fr) v = fr < 1.8 && blink ? 'blink' : 'scared';
+    const moving = (b.dx || b.dy) && b.st !== 'home';
+    const frm = moving ? ((now * 8 | 0) % 2) : 0;
+    let oy = b.st === 'home' ? Math.round(Math.sin(now * 4 + b.k) * 1.5) : 0;
+    const d = b.st === 'home' ? 2 : dirOf(b, 2);
+    const X = Math.round(bx * TS), Y = Math.round(by * TS) - 2 + oy;
+    for (const ox of [0, -CW, CW]) {
+      const XX = X + ox; if (XX < -16 || XX > CW) continue;
+      ctx.drawImage(spr(b.id, d, frm, v), XX, Y);
+    }
+    if (b.st === 'active' && !b.fr && scene !== 'title') {
+      if (G.buffT > 0 && b.id !== 'ceo' && blink) { P(X + 7, Y - 7, 2, 4, '#ff3b3b'); P(X + 7, Y - 2, 2, 1, '#ff3b3b'); }
+      else if (G.mode === 'break') { P(X + 11, Y - 3, 4, 4, '#f4f4f4'); P(X + 11, Y - 2, 4, 1, '#b5703f'); P(X + 12, Y - 6, 1, 2, 'rgba(230,230,230,.7)'); }
+    }
+  }
+  // 플레이어
+  const p = G.player, [px, py] = CORE.ppos(p);
+  const pd = dirOf(p, lastPDir); lastPDir = pd;
+  const moving = p.dx || p.dy;
+  const pf = moving ? ((now * 9 | 0) % 2) : 0;
+  const PX = Math.round(px * TS), PY = Math.round(py * TS) - 2;
+  if (fr > 0) { ctx.globalAlpha = 0.35 + 0.2 * Math.sin(now * 12); P(PX - 1, PY + 1, 18, 16, '#ff8a3c'); ctx.globalAlpha = 1; }
+  if (scene === 'death') {
+    ctx.save(); ctx.translate(PX + 8, PY + 8); ctx.rotate(sceneT * 7); ctx.globalAlpha = Math.max(0, 1 - sceneT / 1.6);
+    ctx.drawImage(spr('go', 2, 0, 'n'), -8, -8); ctx.restore();
+  } else {
+    for (const ox of [0, -CW, CW]) { const XX = PX + ox; if (XX < -16 || XX > CW) continue; ctx.drawImage(spr('go', pd, pf, fr > 0 ? 'power' : 'n'), XX, PY); }
+  }
+  for (const f of G.float) drawNum(f.txt, Math.round(f.x * TS + 8), Math.round(f.y * TS - 6 - (1.2 - f.t) * 10), '#ffe066');
+  if (fr > 0) { ctx.fillStyle = 'rgba(255,140,40,.07)'; ctx.fillRect(0, 0, CW, CH_); }
+  if (scene === 'clearAnim' && blink) { ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, 0, CW, CH_); }
+  if (scene === 'title') { ctx.fillStyle = 'rgba(8,9,16,.45)'; ctx.fillRect(0, 0, CW, CH_); }
+  if (scene === 'ready') { const n = Math.ceil(1.5 - sceneT); P(CW / 2 - 14, 147, 28, 20, 'rgba(0,0,0,.6)'); drawNum(String(Math.max(1, n)), CW / 2 + 2, 154, '#ffcf3f'); }
+  hud();
+}
+
+const hudCache = {};
+function setTxt(id, s) { if (hudCache[id] !== s) { hudCache[id] = s; $(id).textContent = s; } }
+function hud() {
+  if (!run || scene === 'title' || scene === 'boot') {
+    setTxt('hFloor', tx('title')); setTxt('hScore', '0'); setTxt('hDocs', '-'); setTxt('hClock', '23:00'); setTxt('hLives', '');
+    $('hCoffee').style.display = 'none'; return;
+  }
+  setTxt('hFloor', TXT[lang].floor[G.f]);
+  setTxt('hScore', String(run.score));
+  setTxt('hDocs', String(G.docs.size));
+  const m = 23 * 60 + G.f * 95 + Math.floor(95 * G.collected / G.docsTotal);
+  setTxt('hClock', String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+  setTxt('hLives', '♥'.repeat(Math.max(0, run.lives)));
+  const c = $('hCoffee');
+  if (G.frightT > 0) { c.style.display = 'block'; c.firstChild.style.width = (100 * G.frightT / G.frightMax) + '%'; }
+  else c.style.display = 'none';
+}
+
+// ---------- 입력 ----------
+const KEYS = { ArrowUp: 0, KeyW: 0, ArrowLeft: 1, KeyA: 1, ArrowDown: 2, KeyS: 2, ArrowRight: 3, KeyD: 3 };
+function steer(d) {
+  if (scene === 'play') CORE.setDir(G, d);
+  else if (scene === 'ready') G.wantDir = d;
+}
+addEventListener('keydown', e => {
+  AU.init();
+  if (e.code in KEYS) { e.preventDefault(); steer(KEYS[e.code]); return; }
+  if (e.code === 'Space' || e.code === 'Enter') {
+    if (scene === 'dialog') { e.preventDefault(); advance(); }
+    else if (menuEl.hidden) e.preventDefault(); // 눌러 둔 위쪽 버튼이 Space로 다시 눌리지 않게
+    return;
+  }
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (paused && !menuEl.hidden) { closeMenu(); paused = false; if (scene === 'play') BGM.start(G.frightT > 0 ? 'f' : 'n'); }
+    else showPause();
+  }
+  if (e.code === 'KeyM') { AU.set(!AU.on); }
+});
+$('dlg').addEventListener('click', e => { e.stopPropagation(); AU.init(); advance(); });
+const stage = $('stage');
+let sw = null;
+stage.addEventListener('pointerdown', e => {
+  AU.init();
+  if (e.target.closest('#menu') || e.target.closest('#dlg')) return;
+  sw = { x: e.clientX, y: e.clientY, moved: false };
+});
+stage.addEventListener('pointermove', e => {
+  if (!sw) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+  steer(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 0 : 2));
+  sw = { x: e.clientX, y: e.clientY, moved: true };
+});
+addEventListener('pointerup', () => {
+  if (sw && !sw.moved && scene === 'dialog') advance();
+  sw = null;
+});
+document.querySelectorAll('#pad button').forEach(b => {
+  b.addEventListener('pointerdown', e => { e.preventDefault(); AU.init(); b.classList.add('on'); if (scene === 'dialog') advance(); else steer(+b.dataset.d); });
+  const off = () => b.classList.remove('on');
+  b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+});
+$('bSound').addEventListener('click', e => { e.currentTarget.blur(); AU.init(); AU.set(!AU.on); if (scene === 'title') showTitle(); });
+$('bPause').addEventListener('click', e => { e.currentTarget.blur(); if (paused) { closeMenu(); paused = false; if (scene === 'play') BGM.start(G.frightT > 0 ? 'f' : 'n'); } else showPause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) showPause(); });
+
+function fit() {
+  const r = stage.getBoundingClientRect();
+  let s = Math.min((r.width - 8) / CW, (r.height - 8) / CH_);
+  if (s >= 2) s = Math.floor(s * 2) / 2;
+  s = Math.max(0.5, s);
+  cv.style.width = Math.round(CW * s) + 'px'; cv.style.height = Math.round(CH_ * s) + 'px';
+}
+addEventListener('resize', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+
+// ---------- 시작 ----------
+let last = performance.now(), acc = 0;
+function frame(nowMs) {
+  const dt = Math.min(0.1, Math.max(0, (nowMs - last) / 1000)); last = nowMs;
+  if (!paused) { acc += dt; let n = 0; while (acc >= 1 / 60 && n++ < 8) { update(1 / 60); acc -= 1 / 60; } if (n >= 8) acc = 0; }
+  render(nowMs / 1000);
+  requestAnimationFrame(frame);
+}
+function boot(data) {
+  if (data && data.save && !store.get('save')) store.set('save', data.save);
+  fit(); showTitle(); requestAnimationFrame(frame);
+}
+const hot = window.claude && window.claude.hot;
+if (hot) { hot.snapshot(() => ({ save: store.get('save') })); }
+hot && hot.ready ? hot.ready(boot) : boot((hot && hot.data) || {});
+window.__ym = { CORE, get G() { return G; }, get run() { return run; }, get scene() { return scene; }, get dq() { return dq; }, update, render, advance, steer, menuEl, jump(f) { closeMenu(); if (!run) run = CORE.newRun(); run.floor = f; beginFloor(true); } };
+
+}
+</script>
+</body>
+</html>
