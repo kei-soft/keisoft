@@ -1,6 +1,7 @@
 /* 한국어 페이지(/경로/)와 영어 페이지(/en/경로/)를 오가는 스크립트.
    영어 페이지는 tools/build-en.cjs 가 만든다. 영어 문구의 원본은 /i18n/en/페이지이름.js 이다.
    한국어 주소로 온 방문자: ?lang=en|ko > 저장된 선택 > 브라우저 언어 순으로 정하고, 영어면 /en/ 으로 보낸다.
+   이 파일을 고치면 각 페이지의 i18n.js?v=숫자 를 올려야 방문자가 바로 새 파일을 받는다.
    검색 로봇은 옮기지 않는다. /en/ 주소로 직접 온 방문자도 옮기지 않는다. */
 (function () {
   var root = document.documentElement, en = /^\/en\//.test(location.pathname);
