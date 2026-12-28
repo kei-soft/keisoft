@@ -230,43 +230,29 @@
         #mobile-menu.open {
             display: flex;
         }
-    </style>
+    
+/* 상단 메뉴: 게임·가이드 페이지와 같은 모양 */
+.top{padding:20px 16px 0}
+.top nav{display:flex;align-items:center;gap:2px;width:max-content;max-width:100%;margin:0 auto;padding:10px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.045);font-size:14px;line-height:1.4}
+.top a{color:#a1a1aa;text-decoration:none;padding:8px 13px;white-space:nowrap}.top a:hover,.top a[aria-current]{color:#fff}
+.top a.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;padding:0 10px 0 0}
+.top button{border:0;background:none;color:#e4e4e7;font:inherit;font-weight:600;min-height:36px;padding:0 6px 0 10px;cursor:pointer;white-space:nowrap}.top button:hover{color:#93c5fd}
+.brand svg{width:36px;height:36px;border-radius:11px;background:#2563eb;padding:9px}
+@media(max-width:520px){.top{padding:16px 10px 0}.top nav{padding:8px 10px;font-size:13px;gap:0}.top a{padding:8px 7px}.top a.brand{padding-right:4px;gap:6px}.top button{padding:0 4px 0 6px}.brand svg{width:32px;height:32px;padding:8px}}
+</style>
 </head>
 
 <body>
 
 <!-- HEADER -->
-<header class="fixed top-5 left-0 right-0 z-50 flex justify-center px-4">
-    <nav class="glass rounded-full px-4 py-2.5 flex items-center gap-2 shadow-2xl shadow-black/40">
-
-        <a href="../" class="flex items-center gap-2 mr-3">
-            <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center">
-                <iconify-icon icon="solar:programming-bold" style="font-size:18px;color:white;"></iconify-icon>
-            </div>
-            <div class="leading-tight">
-                <div class="font-bold text-white text-sm" data-ko="케이소프트" data-en="KEISOFT">케이소프트</div>
-                <div class="text-[9px] tracking-[.15em] text-zinc-500">KEISOFT</div>
-            </div>
-        </a>
-
-        <!-- 언어 전환 -->
-        <button data-lang-btn type="button" aria-label="Language"
-                class="px-3 py-2 text-sm text-zinc-300 hover:text-white transition">EN</button>
-
-        <a href="../#contact" class="ml-1 px-5 py-2 bg-blue-600 rounded-full text-sm font-semibold text-white btn">
-            <span data-ko="개발 문의" data-en="Contact">개발 문의</span>
-        </a>
-
-    </nav>
-</header>
+<header class="top"><nav><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 17h6"/></svg>케이소프트</a><a href="/game/">게임</a><a href="/guide/">가이드</a><a href="/sw/" aria-current="page">개발 SW</a><button type="button" data-lang-btn aria-label="View in English">EN</button></nav></header>
 
 <main>
 
-<section class="pt-36 pb-10">
+<section class="pt-16 pb-10">
     <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
         <h1 class="text-4xl md:text-5xl font-bold" data-ko="개발 SW" data-en="Software">개발 SW</h1>
         <p class="text-zinc-500 mt-4" data-ko="케이소프트가 만든 Windows 프로그램" data-en="Windows programs built by KEISOFT">케이소프트가 만든 Windows 프로그램</p>
-        <img src="og.jpg" alt="ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption" width="1200" height="630" class="mx-auto mt-8 w-full max-w-2xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50">
     </div>
 </section>
 
@@ -275,7 +261,7 @@
         <!-- 프로그램 검색 -->
         <div class="relative max-w-md mx-auto mb-10">
             <iconify-icon icon="solar:magnifer-linear" class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" style="font-size:18px;"></iconify-icon>
-            <input id="sw-search" type="search" autocomplete="off" aria-label="Search"
+            <input id="sw-search" type="search" autocomplete="off" placeholder="프로그램 검색 (이름·기능)" aria-label="프로그램 검색"
                    class="w-full bg-white/[.04] border border-white/10 rounded-full pl-11 pr-5 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500 transition">
         </div>
         <div id="sw-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
