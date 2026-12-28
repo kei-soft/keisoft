@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>칠 년 늦은 아침</title>
+<meta name="description" content="AI 도시 관리자 '이음'이 모든 것을 정해 주는 2052년의 도시에서, 칠 년 만에 깨어난 주인공이 시민 점수와 추천으로 움직이는 세상에 적응해 가는 도트 RPG. 싸우거나 대화로 설득하는 턴제 전투와 네 가지 결말이 있습니다. 설치 없이 브라우저에서 바로 합니다.">
+<link rel="canonical" href="https://keisoft.kr/game/seven-years-late/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website"><meta property="og:url" content="https://keisoft.kr/game/seven-years-late/">
+<meta property="og:title" content="칠 년 늦은 아침"><meta property="og:description" content="AI 도시 관리자 '이음'이 모든 것을 정해 주는 2052년의 도시에서, 칠 년 만에 깨어난 주인공이 시민 점수와 추천으로 움직이는 세상에 적응해 가는 도트 RPG. 싸우거나 대화로 설득하는 턴제 전투와 네 가지 결말이 있습니다. 설치 없이 브라우저에서 바로 합니다.">
+<meta property="og:image" content="https://keisoft.kr/game/seven-years-late/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="칠 년 늦은 아침은 인공지능 도시 관리자 '이음'이 모든 것을 정해 주는 2052년의 도시에서, 칠 년 만에 깨어난 주인공 서도하가 시민 점수와 추천으로 움직이는 세상에 적응해 가는 1시간 분량의 도트 RPG입니다. 동생 하린과의 재회, 오프라인으로 사는 느린마을, 점수 브로커, 그리고 이음이 칠 년 동안 기다린 질문의 진실을 따라가며 탐험, 대화, 턴제 전투(싸우거나 대화로 설득하기)를 하고, 선택에 따라 네 가지 결말이 나옵니다. 키보드와 휴대폰 터치로 할 수 있고 모든 그림과 소리는 코드로 만들었습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{color-scheme:dark;--bg:#0e1018;--panel:#181b29;--ink:#eef0f4;--dim:#9aa0b5;--acc:#5fe3d0;--warn:#ffcf5a;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  font:14px/1.55 Galmuri11,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#hud{display:flex;align-items:center;gap:8px;padding:5px 8px;background:var(--panel);border-bottom:2px solid #000;font-size:12px;min-height:38px}
+#hud[hidden]{display:none}
+#hLoc{color:var(--acc);white-space:nowrap}
+#hQuest{flex:1;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hScore{color:var(--warn);white-space:nowrap}
+#hud button{font:inherit;color:var(--ink);background:#2a2f46;border:1px solid #000;border-bottom-width:3px;min-width:40px;min-height:30px;padding:0 8px;cursor:pointer}
+#stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#07080c}
+#cv{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
+#toast{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:92%;text-align:center;pointer-events:none;z-index:5}
+#toast div{background:#000d;border:2px solid var(--acc);padding:4px 10px;margin-bottom:4px;animation:pop .25s;font-size:13px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+#dlg{position:absolute;left:6px;right:6px;bottom:6px;max-width:660px;margin:auto;display:flex;gap:10px;align-items:flex-start;z-index:4;
+  background:#0b0d16f0;border:3px solid #dfe6ff;box-shadow:0 0 0 3px #000;padding:9px 10px 14px;cursor:pointer;min-height:92px}
+#dlg[hidden],#list[hidden],#menu[hidden],#bui[hidden],#card[hidden]{display:none}
+#face{width:64px;height:64px;image-rendering:pixelated;background:#222842;border:2px solid #000;flex:none}
+#face[hidden]{display:none}
+#dlg .t{flex:1}
+#dName{color:var(--acc);display:block;min-height:1.2em;font-size:13px}
+#dText{margin:1px 0 0;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+#dNext{position:absolute;right:9px;bottom:2px;font-size:11px;color:var(--dim);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#list{position:absolute;z-index:9;right:8px;bottom:132px;min-width:180px;max-width:min(92%,420px);max-height:70%;overflow:auto;touch-action:pan-y;
+  background:#121528f4;border:3px solid #dfe6ff;box-shadow:0 0 0 3px #000;padding:6px}
+#list.title{left:50%;right:auto;bottom:5%;transform:translateX(-50%);width:min(92%,360px)}
+#list.center{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(92%,400px)}
+#list .lt{color:var(--acc);font-size:13px;padding:2px 6px 6px;border-bottom:1px solid #333a5a;margin-bottom:4px;white-space:pre-wrap}
+#list .it{display:flex;gap:8px;align-items:center;padding:7px 8px;min-height:38px;cursor:pointer;border:2px solid transparent}
+#list .it .l{flex:1}
+#list .it small{display:block;color:var(--dim);font-size:11px;line-height:1.35}
+#list .it .r{color:var(--warn);font-size:12px;white-space:nowrap}
+#list .it.on{background:#2c3460;border-color:var(--acc)}
+#list .it.off{opacity:.42}
+#menu{position:absolute;inset:0;z-index:7;display:flex;background:#06070ce6;overflow:auto;padding:12px;touch-action:pan-y}
+.box{margin:3% auto auto;background:var(--panel);border:3px solid #dfe6ff;box-shadow:0 0 0 3px #000,0 16px 40px #000;padding:16px;width:min(460px,100%);text-align:center}
+.box h1{font-size:30px;line-height:1.15;margin:6px 0 2px;color:#fff;text-shadow:3px 3px 0 #1c7f73,6px 6px 0 #000;letter-spacing:1px}
+.box h2{font-size:18px;margin:2px 0 8px;color:var(--acc)}
+.box p{margin:6px 0;color:var(--dim);font-size:13px;white-space:pre-wrap;word-break:keep-all}
+.box .sub{color:var(--ink)}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;text-align:left;margin:8px 0;font-size:13px}
+.stats b{color:var(--acc);font-weight:normal}
+#card{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;text-align:center;padding:20px;cursor:pointer}
+#card .k{color:var(--acc);font-size:13px;letter-spacing:3px}
+#card .h{font-size:26px;margin:8px 0;color:#fff}
+#card .s{color:var(--dim);font-size:14px;max-width:520px;white-space:pre-wrap;word-break:keep-all;line-height:1.8}
+#bui{position:absolute;left:6px;right:6px;bottom:6px;max-width:660px;margin:auto;z-index:3;display:flex;gap:6px;align-items:stretch}
+#bparty{flex:1;display:grid;gap:4px;background:#0b0d16f0;border:3px solid #dfe6ff;box-shadow:0 0 0 3px #000;padding:6px 8px}
+.pm{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;font-size:12px;padding:1px 3px;border:1px solid transparent}
+.pm.on{border-color:var(--acc);background:#1d2340}
+.pm.dead{opacity:.45}
+.bar{height:7px;background:#000;border:1px solid #444;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5be37a}
+.bar.ep i{background:#58a8ff}
+.pm span{font-size:10px;color:var(--dim)}
+#bmsg{position:absolute;left:6px;right:6px;top:6px;max-width:660px;margin:auto;z-index:3;background:#0b0d16e8;border:2px solid #dfe6ff;padding:5px 10px;font-size:14px;min-height:34px}
+#bmsg[hidden]{display:none}
+#pad{display:none;justify-content:space-between;align-items:center;padding:6px 14px 8px;background:var(--panel);border-top:2px solid #000}
+#pad .g{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,44px);gap:3px}
+#pad button{font:inherit;font-size:18px;color:var(--ink);background:#2f3550;border:2px solid #000;border-bottom-width:4px;touch-action:none;padding:0}
+#pad button.on{background:#4b5690}
+#pad .u{grid-column:2;grid-row:1}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:3}#pad .r{grid-column:3;grid-row:2}
+#pad .ab{display:flex;gap:12px;align-items:center}
+#pad .ab button{width:62px;height:62px;border-radius:50%;font-size:16px}
+#pad .ab .a{background:#1d7f73}
+@media (pointer:coarse){#pad{display:flex}}
+@media (max-height:600px) and (pointer:coarse){#pad{position:absolute;left:0;right:0;bottom:0;background:none;border:0;opacity:.6;pointer-events:none}#pad button{pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){#toast div{animation:none}#dNext{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud" hidden>
+    <span id="hLoc"></span>
+    <span id="hQuest"></span>
+    <span id="hScore"></span>
+    <button id="bSound" aria-label="소리">♪</button>
+    <button id="bMenu" aria-label="메뉴">☰</button>
+  </header>
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div id="fade"></div>
+    <div id="toast"></div>
+    <div id="bmsg" hidden></div>
+    <div id="bui" hidden><div id="bparty"></div></div>
+    <div id="dlg" hidden><canvas id="face" width="16" height="16"></canvas><div class="t"><b id="dName"></b><p id="dText"></p></div><span id="dNext">▼</span></div>
+    <div id="list" hidden></div>
+    <div id="menu" hidden></div>
+    <div id="card" hidden></div>
+  </main>
+  <div id="pad">
+    <div class="g">
+      <button class="u" data-d="2" aria-label="위">▲</button><button class="l" data-d="3" aria-label="왼쪽">◀</button>
+      <button class="d" data-d="0" aria-label="아래">▼</button><button class="r" data-d="1" aria-label="오른쪽">▶</button>
+    </div>
+    <div class="ab"><button class="b" data-k="b" aria-label="취소">B</button><button class="a" data-k="a" aria-label="확인">A</button></div>
+  </div>
+</div>
+<script>
+{
+// ===== 그림: 모든 도트는 코드로 찍는다 =====
+const TS = 16;
+const mkc = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0); };
+
+// ---------- 타일 ----------
+// walk: 지나갈 수 있음, act: 조사 가능
+const TILES = {
+  '.': { walk: 1 }, ',': { walk: 1 }, '=': { walk: 1 }, 'u': { walk: 1 }, 'f': { walk: 1 }, 'e': { walk: 1 }, 'P': { walk: 1 },
+  'r': { walk: 1 }, '~': { walk: 1 }, 'D': { walk: 1 }, 'd': { walk: 1 }, 'E': { walk: 1 }, '_': { walk: 1 },
+  '#': {}, '^': {}, 'G': {}, 'T': {}, 'F': {}, 'B': {}, 'L': {}, 'h': {}, 'v': {}, 'w': {}, 'W': {}, 'K': {},
+  'b': {}, 't': {}, 'c': {}, 's': {}, 'm': { act: 1 }, 'S': { act: 1 }, 'k': { act: 1 }, 'p': {}, 'C': {}, 'x': { act: 1 },
+  'R': {}, 'o': { act: 1 }, 'Z': {}, 'y': {}, 'n': {}, 'q': { act: 1 }, 'X': {}, 'H': {}, 'g': {}, 'a': {}, 'j': { act: 1 }
+};
+const tileCache = new Map();
+function tileImg(ch, v, fr, map) {
+  const key = ch + v + fr + (map && map.style || '');
+  let c = tileCache.get(key);
+  if (c) return c;
+  c = mkc(TS, TS);
+  drawTile(c.getContext('2d'), ch, v, fr, map ? map.style : '');
+  tileCache.set(key, c);
+  return c;
+}
+function drawTile(g, ch, v, fr, style) {
+  const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const speck = (base, a, b, n) => { R(0, 0, 16, 16, base); for (let i = 0; i < n; i++) { const hh = hash(v * 31 + i, i * 7 + v); R(hh % 16, (hh >> 5) % 16, 1, 1, i % 2 ? a : b); } };
+  const floorOf = () => style === 'in' ? 'f' : style === 'metal' ? 'e' : style === 'station' ? 'P' : style === 'village' ? 'u' : '.';
+  const base = c => drawTile(g, c, v, fr, style);
+  switch (ch) {
+    case '.': speck('#b4b2ab', '#a5a39c', '#c2c0b8', 10); R(0, 15, 16, 1, '#9c9a93'); R(15, 0, 1, 16, '#9c9a93'); break;
+    case ',': speck('#6b9c57', '#5d8a4b', '#7fb267', 14); if (v % 3 === 0) { R(4, 6, 1, 2, '#4f7a3f'); R(11, 10, 1, 2, '#4f7a3f'); } break;
+    case '=': R(0, 0, 16, 16, '#4a4c55'); R(0, 0, 16, 1, '#3e4048'); if (v % 2) R(6, 7, 4, 2, '#d8d36a'); break;
+    case 'u': speck('#8c7150', '#7a6244', '#9c805c', 12); break;
+    case 'f': R(0, 0, 16, 16, '#cdbb98'); R(0, 7, 16, 1, '#b8a682'); R(0, 15, 16, 1, '#b8a682'); R((v % 4) * 4, 0, 1, 7, '#b8a682'); R(((v + 2) % 4) * 4, 8, 1, 7, '#b8a682'); break;
+    case 'e': R(0, 0, 16, 16, '#6f7685'); R(0, 0, 16, 1, '#7d8494'); R(0, 0, 1, 16, '#7d8494'); R(15, 0, 1, 16, '#5d6372'); R(0, 15, 16, 1, '#5d6372'); R(7, 7, 2, 2, '#636a79'); break;
+    case 'P': speck('#7e7b75', '#6f6c66', '#8b8882', 12); if (v % 5 === 0) { R(3, 4, 5, 1, '#5e5b56'); R(7, 5, 1, 4, '#5e5b56'); } break;
+    case '~': base('e'); R(0, 6, 16, 2, '#2b2f3a'); R(0, 7, 16, 1, '#e0a63b'); if (v % 2) R(5, 6, 2, 2, '#55e0c8'); break;
+    case '_': R(0, 0, 16, 16, '#c9c2b2'); R(0, 0, 16, 3, '#e3d36a'); R(0, 3, 16, 1, '#2b2b2b'); break; // 승강장 끝
+    case 'r': speck('#5b554e', '#4d4842', '#6a645c', 10); R(0, 3, 16, 2, '#7b5b3c'); R(0, 11, 16, 2, '#7b5b3c'); R(3, 0, 2, 16, '#9aa0a8'); R(11, 0, 2, 16, '#9aa0a8'); break;
+    case '#': R(0, 0, 16, 16, '#d6cfc0'); R(0, 0, 16, 1, '#e6e0d3'); R(0, 15, 16, 1, '#a9a294');
+      if (v % 2 === 0) { R(3, 3, 10, 8, '#2f3c52'); R(4, 4, 8, 6, '#5d7ea6'); R(4, 4, 3, 2, '#9fc3e6'); R(8, 4, 1, 6, '#2f3c52'); } else { R(0, 7, 16, 1, '#c3bcad'); } break;
+    case '^': if (style === 'village') { R(0, 0, 16, 16, '#b8743e'); for (let x = 0; x < 16; x += 8) R(x, 0, 4, 16, '#d8a05a'); R(0, 0, 16, 1, '#e8c07a'); R(0, 15, 16, 1, '#7a4a2a'); break; }
+      R(0, 0, 16, 16, '#566074'); for (let y = 2; y < 16; y += 4) R(0, y, 16, 1, '#465062'); R(0, 0, 16, 1, '#6c778d'); if (v % 4 === 1) { R(9, 4, 4, 4, '#3a4252'); R(10, 5, 2, 1, '#7e8aa3'); } break;
+    case 'G': R(0, 0, 16, 16, '#2d4663'); R(0, 0, 16, 1, '#3f6187'); for (let y = 2; y < 16; y += 5) for (let x = 2; x < 16; x += 5) R(x, y, 3, 3, (hash(v, x + y) % 3) ? '#4c78a3' : '#9fd8f0'); break;
+    case 'D': R(0, 0, 16, 16, '#d6cfc0'); R(2, 1, 12, 15, '#3b4150'); R(3, 2, 10, 14, '#566078'); R(7, 2, 2, 14, '#3b4150'); R(5, 9, 1, 2, '#e0c06a'); R(10, 9, 1, 2, '#e0c06a'); R(2, 0, 12, 1, '#55e0c8'); break;
+    case 'd': base(floorOf()); R(2, 10, 12, 5, '#7a3f3f'); R(3, 11, 10, 3, '#9a5252'); R(2, 15, 12, 1, '#5b2d2d'); break;
+    case 'E': R(0, 0, 16, 16, '#3a3f4c'); R(1, 1, 14, 15, '#8a93a6'); R(7, 1, 2, 15, '#3a3f4c'); R(6, 0, 4, 1, '#55e0c8'); break;
+    case 'T': base(style === 'village' ? 'u' : ','); R(3, 11, 10, 3, 'rgba(0,0,0,.25)'); R(7, 9, 2, 5, '#6b4a2e'); R(2, 2, 12, 9, '#3f7a3a'); R(3, 1, 10, 2, '#4f8c46'); R(4, 3, 4, 3, '#5ea353'); R(10, 6, 3, 3, '#33662f'); break;
+    case 'F': R(0, 0, 16, 16, '#8a6b4a'); R(0, 0, 16, 2, '#a5835e'); R(1, 2, 14, 13, '#5d4630');
+      for (let i = 0; i < 6; i++) { const hh = hash(v + i, i * 3); R(2 + (hh % 11), 3 + ((hh >> 4) % 9), 2, 2, ['#ff7a9a', '#ffd34d', '#ffffff', '#b58cff'][i % 4]); R(2 + (hh % 11), 5 + ((hh >> 4) % 9), 1, 2, '#3f7a3a'); } break;
+    case 'B': base('.'); R(1, 7, 14, 3, '#8a5a36'); R(1, 6, 14, 1, '#a8714a'); R(2, 10, 2, 4, '#3a3a40'); R(12, 10, 2, 4, '#3a3a40'); R(1, 2, 14, 3, '#8a5a36'); break;
+    case 'L': base('.'); R(7, 3, 2, 12, '#3a3d48'); R(5, 1, 6, 3, '#3a3d48'); R(6, 3, 4, 1, '#fff2b0'); R(6, 14, 4, 2, '#2a2c34'); break;
+    case 'h': base('.'); R(7, 9, 2, 6, '#3a3d48'); R(1, 1, 14, 9, fr ? '#1d6f8a' : '#1a5a72'); R(2, 2, 12, 7, fr ? '#5fe3d0' : '#47c4e0'); R(3, 3, 6, 1, '#ffffff'); R(3, 5, 9, 1, '#e7fbff'); R(3, 7, 4, 1, '#ffd34d'); break;
+    case 'v': R(0, 0, 16, 16, '#9a9890'); R(1, 1, 14, 14, '#c9c6bd'); R(2, 2, 12, 12, fr ? '#4f9fd6' : '#5aaee0'); R(4 + fr, 5, 3, 1, '#d8f1ff'); R(9 - fr, 10, 3, 1, '#d8f1ff'); if (v % 4 === 0) { R(7, 6, 2, 4, '#e8f6ff'); } break;
+    case 'w': R(0, 0, 16, 16, fr ? '#2f6ea0' : '#2a6596'); R((v * 3 + fr * 4) % 12, 5, 4, 1, '#7fb6e0'); R((v * 5 + fr * 3) % 12, 11, 3, 1, '#7fb6e0'); break;
+    case 'W': R(0, 0, 16, 16, '#7f7c8e'); R(0, 0, 16, 10, '#9894a8'); R(0, 10, 16, 1, '#5f5c6c'); R(0, 15, 16, 1, '#5f5c6c'); if (v % 5 === 0) { R(4, 3, 8, 5, '#c4d8e8'); R(4, 3, 8, 1, '#5f5c6c'); } break;
+    case 'K': R(0, 0, 16, 16, '#3a3c46'); R(0, 0, 16, 1, '#4a4d59'); R(0, 8, 16, 1, '#30323b'); R((v % 3) * 5, 0, 1, 8, '#30323b'); R(((v + 1) % 3) * 5 + 2, 8, 1, 8, '#30323b'); if (style === 'metal' && v % 4 === 0) R(5, 3, 6, 2, '#55e0c8'); break;
+    case 'H': R(0, 0, 16, 16, '#a3784a'); for (let x = 0; x < 16; x += 4) R(x, 0, 1, 16, '#8a6238'); R(0, 0, 16, 2, '#c49a64'); break;
+    case 'g': R(0, 0, 16, 16, '#7f7c8e'); R(1, 2, 14, 12, '#3d5872'); R(2, 3, 5, 3, '#9fd8f0'); R(1, 8, 14, 1, '#7f7c8e'); break;
+    case 'b': base(floorOf()); R(1, 2, 14, 13, '#e8e8f0'); R(1, 2, 14, 4, '#ffffff'); R(1, 7, 14, 8, '#7fa0d0'); R(1, 7, 14, 1, '#5d7fb0'); R(0, 2, 1, 13, '#7a5a3a'); R(15, 2, 1, 13, '#7a5a3a'); break;
+    case 't': base(floorOf()); R(1, 4, 14, 8, '#8a6040'); R(1, 4, 14, 2, '#a87a52'); R(2, 12, 2, 3, '#5a3f2a'); R(12, 12, 2, 3, '#5a3f2a'); if (v % 2) { R(4, 5, 3, 2, '#ffffff'); R(9, 5, 2, 2, '#55e0c8'); } break;
+    case 'a': base(floorOf()); R(4, 4, 8, 3, '#4a5a7a'); R(4, 7, 8, 4, '#3a4868'); R(4, 11, 1, 4, '#2a2f3a'); R(11, 11, 1, 4, '#2a2f3a'); break;
+    case 'c': base(floorOf()); R(0, 3, 16, 10, '#5a6478'); R(0, 3, 16, 3, '#dfe3ea'); R(0, 13, 16, 2, 'rgba(0,0,0,.25)'); break;
+    case 's': base(floorOf()); R(1, 1, 14, 14, '#6a4c34'); R(2, 2, 12, 3, '#3a2a1e'); R(2, 7, 12, 3, '#3a2a1e'); R(2, 12, 12, 2, '#3a2a1e');
+      for (let i = 0; i < 9; i++) R(2 + i * 1.4 | 0, i < 5 ? 2 : 7, 1, 3, ['#d05050', '#4a8ad0', '#e0c050', '#50a060'][hash(v, i) % 4]); break;
+    case 'm': base(floorOf()); R(3, 1, 10, 14, '#2b3040'); R(4, 2, 8, 7, fr ? '#1f8a7c' : '#24a090'); R(6, 4, 1, 1, '#eafffb'); R(9, 4, 1, 1, '#eafffb'); R(6, 6, 4, 1, '#eafffb'); R(5, 11, 6, 2, '#41475c'); break;
+    case 'S': base(floorOf()); R(4, 1, 8, 14, '#203a6a'); R(5, 2, 6, 6, fr ? '#6fb8ff' : '#9fd0ff'); R(7, 4, 2, 2, '#ffffff'); R(5, 10, 6, 1, '#6fb8ff'); R(5, 12, 6, 1, '#6fb8ff'); break;
+    case 'k': base(floorOf()); R(2, 1, 12, 14, '#5a6a7a'); R(2, 1, 12, 1, '#7a8a9a'); R(7, 1, 1, 14, '#3a4a5a'); R(5, 7, 1, 2, '#c0c8d0'); R(9, 7, 1, 2, '#c0c8d0'); R(3, 3, 3, 1, '#3a4a5a'); R(10, 3, 3, 1, '#3a4a5a'); break;
+    case 'p': base(floorOf()); R(5, 10, 6, 5, '#b0603a'); R(5, 10, 6, 1, '#c87a52'); R(3, 3, 10, 7, '#3f8a46'); R(5, 1, 4, 3, '#4fa356'); R(9, 5, 3, 3, '#2f6a36'); break;
+    case 'C': R(0, 0, 16, 16, '#22252e'); R(1, 0, 14, 16, '#2f3340'); for (let y = 2; y < 15; y += 3) { R(2, y, 12, 2, '#1a1c22'); R(3, y, 1, 1, (hash(v, y + fr) % 3) ? '#5be37a' : '#ffcf5a'); R(5, y, 1, 1, (hash(v + 1, y) % 2) ? '#55e0c8' : '#1a1c22'); } break;
+    case 'x': base(floorOf()); R(4, 2, 8, 12, '#3a3f4c'); R(5, 3, 6, 10, '#20232c'); if (v === 9) { R(6, 4, 4, 4, '#5be37a'); } else { R(6, 8, 4, 4, '#ff6b6b'); } break;
+    case 'R': base(floorOf()); R(2, 6, 12, 8, '#6a655d'); R(4, 3, 7, 5, '#7d776d'); R(9, 8, 5, 4, '#5a554e'); R(3, 12, 4, 2, '#4a4640'); break;
+    case 'o': base(floorOf()); if (v === 9) { R(2, 6, 12, 8, '#6a4a2a'); R(3, 7, 10, 3, '#2a1a10'); R(2, 3, 12, 3, '#8a6a3a'); } else { R(2, 5, 12, 9, '#8a5a2a'); R(2, 5, 12, 3, '#a87038'); R(2, 8, 12, 1, '#5a3a1a'); R(7, 8, 2, 3, '#ffd34d'); } break;
+    case 'Z': base('.'); R(0, 4, 16, 6, '#e0c040'); for (let x = 0; x < 16; x += 4) R(x, 4, 2, 6, '#2a2a2a'); R(1, 10, 2, 6, '#555'); R(13, 10, 2, 6, '#555'); break;
+    case 'j': base(floorOf()); R(1, 4, 14, 10, '#3a3f4c'); R(1, 4, 14, 2, '#5a6070'); for (let i = 0; i < 3; i++) R(3 + i * 4, 8, 2, 6, '#8a93a6'); R(2, 6, 12, 1, '#ffcf5a'); break; // 개찰구
+    case 'y': base('u'); for (let i = 0; i < 4; i++) { R(2 + i * 4, 5, 1, 9, '#4f8a3f'); R(1 + i * 4, 4 + (i % 2) * 2, 3, 3, i % 2 ? '#e05a3a' : '#6fbf4f'); } break;
+    case 'n': base(floorOf()); R(7, 6, 2, 9, '#4a3a2a'); R(5, 2, 6, 5, '#3a2a1a'); R(6, 3, 4, 3, fr ? '#ffd36a' : '#ffb347'); break;
+    case 'q': base(floorOf()); R(3, 9, 10, 2, '#3a3a40'); R(2, 6, 5, 5, '#1a1a1e'); R(3, 7, 3, 3, '#6a6a70'); R(10, 6, 5, 5, '#1a1a1e'); R(11, 7, 3, 3, '#6a6a70'); R(7, 3, 2, 7, '#8a2a2a'); R(6, 2, 4, 2, '#2a2a2a'); R(12, 1, 3, 4, '#e0c040'); break;
+    case 'X': R(0, 0, 16, 16, '#050608'); break;
+    default: R(0, 0, 16, 16, '#f0f');
+  }
+}
+
+// ---------- 사람과 로봇 ----------
+const CH = {
+  doha: { skin: '#f0c8a0', hair: '#2a2330', hs: 'messy', top: '#5f7fa8', bot: '#2f3448', acc: 'band' },
+  harin: { skin: '#f3cfab', hair: '#1c1a22', hs: 'long', top: '#e8e8ee', bot: '#3a3f5a', acc: 'ring' },
+  kang: { skin: '#e8b890', hair: '#c9a24a', hs: 'slick', top: '#7a2a4a', bot: '#1a1a22', acc: 'ring2' },
+  jo: { skin: '#e9c09a', hair: '#8a8a92', hs: 'bun', top: '#ffffff', bot: '#4a4a5a', acc: 'glasses' },
+  go: { skin: '#d9a77c', hair: '#d8d8d8', hs: 'cap', top: '#3f6a8a', bot: '#3a3a3a', acc: 'beard', cap: '#2a4a6a' },
+  mio: { skin: '#f5d2b0', hair: '#5a3a22', hs: 'kid', top: '#ffcf5a', bot: '#3a6aa0', kid: 1 },
+  mom: { skin: '#f0c8a0', hair: '#6a3a2a', hs: 'bob', top: '#8ac0a0', bot: '#4a5a6a', acc: 'ring' },
+  bongsu: { skin: '#d9a77c', hair: '#ececec', hs: 'bald', top: '#8a7a5a', bot: '#4a4030', acc: 'beard' },
+  soonja: { skin: '#e8b890', hair: '#dcdcdc', hs: 'bun', top: '#c05a7a', bot: '#4a3a4a' },
+  minjae: { skin: '#f0c8a0', hair: '#3a2a20', hs: 'messy', top: '#4aa070', bot: '#2a2a3a', acc: 'ring' },
+  park: { skin: '#d9a77c', hair: '#bdbdbd', hs: 'side', top: '#6a5a8a', bot: '#3a3a4a', acc: 'glasses' },
+  lee: { skin: '#e8b890', hair: '#f0f0f0', hs: 'bob', top: '#e0a050', bot: '#5a4a3a' },
+  cit1: { skin: '#f0c8a0', hair: '#1a1a22', hs: 'side', top: '#9aa0b0', bot: '#3a3f5a', acc: 'ring' },
+  cit2: { skin: '#e8b890', hair: '#7a4a2a', hs: 'long', top: '#b07ac0', bot: '#2f3448', acc: 'ring' },
+  cit3: { skin: '#d9a77c', hair: '#2a2a2a', hs: 'bald', top: '#c0c4cc', bot: '#4a4f6a', acc: 'ring' },
+  cit4: { skin: '#f3cfab', hair: '#e0c070', hs: 'bob', top: '#5aa0c0', bot: '#3a3a4a', acc: 'ring' },
+  vil1: { skin: '#d9a77c', hair: '#3a2a20', hs: 'cap', top: '#7a6a4a', bot: '#4a4030', cap: '#6a4a2a' },
+  vil2: { skin: '#e8b890', hair: '#5a3a22', hs: 'long', top: '#a05a4a', bot: '#5a4a3a' },
+  vil3: { skin: '#f0c8a0', hair: '#1a1a22', hs: 'messy', top: '#5a7a5a', bot: '#3a3a2a' },
+  thug: { skin: '#e0b088', hair: '#1a1a1a', hs: 'bald', top: '#2a2a32', bot: '#1a1a22', acc: 'glasses' }
+};
+const sprCache = new Map();
+function spr(id, dir, fr) {
+  const key = id + '|' + dir + '|' + fr;
+  let c = sprCache.get(key);
+  if (c) return c;
+  c = mkc(16, 16);
+  const g = c.getContext('2d');
+  let d = dir;
+  if (d === 3) { g.translate(16, 0); g.scale(-1, 1); d = 1; }
+  if (CH[id]) drawPerson(g, CH[id], d, fr);
+  else drawThing(g, id, d, fr);
+  sprCache.set(key, c);
+  return c;
+}
+function drawPerson(g, P, d, fr) {
+  const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const k = P.kid ? 2 : 0;
+  R(4, 14, 8, 2, 'rgba(0,0,0,.28)');
+  // 다리
+  const l1 = fr === 1 ? 1 : 0, l2 = fr === 2 ? 1 : 0;
+  if (d === 1) { R(6, 11 + k / 2, 2, 3 - l1, P.bot); R(8, 11 + k / 2, 2, 3 - l2, P.bot); R(6, 14 - l1, 2, 1, '#222'); R(8, 14 - l2, 3, 1, '#222'); }
+  else { R(5, 11 + k / 2, 2, 3 - l1, P.bot); R(9, 11 + k / 2, 2, 3 - l2, P.bot); R(5, 14 - l1, 2, 1, '#222'); R(9, 14 - l2, 2, 1, '#222'); }
+  // 몸
+  R(4, 7 + k, 8, 5 - k / 2, P.top);
+  R(4, 7 + k, 8, 1, 'rgba(255,255,255,.18)');
+  if (d !== 1) { R(3, 8 + k, 1, 3, P.top); R(12, 8 + k, 1, 3, P.top); R(3, 11 + k / 2, 1, 1, P.skin); R(12, 11 + k / 2, 1, 1, P.skin); }
+  else { R(7, 8 + k, 2, 3, 'rgba(0,0,0,.18)'); R(8, 11, 1, 1, P.skin); }
+  // 머리
+  const hy = k;
+  R(4, 1 + hy, 8, 7, P.skin);
+  const H = P.hair;
+  switch (P.hs) {
+    case 'bald': R(4, 1 + hy, 8, 1, P.skin === '#d9a77c' ? '#c9976c' : '#d8a880'); if (d !== 2) { R(3, 3 + hy, 1, 3, H); R(12, 3 + hy, 1, 3, H); } else R(3, 2 + hy, 10, 4, H); break;
+    case 'long': R(3, 0 + hy, 10, 3, H); R(3, 3 + hy, 2, d === 2 ? 8 : 7, H); R(11, 3 + hy, 2, d === 2 ? 8 : 7, H); if (d === 2) R(4, 3 + hy, 8, 6, H); break;
+    case 'bun': R(4, 0 + hy, 8, 3, H); R(6, -1 + hy, 4, 2, H); R(3, 2 + hy, 1, 3, H); R(12, 2 + hy, 1, 3, H); if (d === 2) R(4, 3 + hy, 8, 4, H); break;
+    case 'bob': R(3, 0 + hy, 10, 3, H); R(3, 3 + hy, 2, 4, H); R(11, 3 + hy, 2, 4, H); if (d === 2) R(4, 3 + hy, 8, 4, H); break;
+    case 'slick': R(4, 0 + hy, 8, 2, H); R(4, 2 + hy, 2, 1, H); R(3, 1 + hy, 1, 3, H); R(12, 1 + hy, 1, 3, H); if (d === 2) R(4, 2 + hy, 8, 4, H); break;
+    case 'side': R(3, 0 + hy, 10, 2, H); R(3, 2 + hy, 6, 1, H); R(3, 2 + hy, 1, 3, H); R(12, 2 + hy, 1, 3, H); if (d === 2) R(4, 2 + hy, 8, 5, H); break;
+    case 'cap': R(3, 1 + hy, 10, 2, P.cap || '#333'); R(4, 0 + hy, 8, 1, P.cap || '#333'); if (d === 0) R(3, 3 + hy, 10, 1, '#222'); if (d === 1) R(10, 3 + hy, 4, 1, '#222'); R(3, 3 + hy, 1, 3, H); if (d === 2) R(4, 3 + hy, 8, 3, H); break;
+    case 'kid': R(3, 0 + hy, 10, 3, H); R(3, 3 + hy, 1, 2, H); R(12, 3 + hy, 1, 2, H); R(10, -1 + hy, 2, 1, H); if (d === 2) R(4, 3 + hy, 8, 4, H); break;
+    default: R(3, 0 + hy, 10, 3, H); R(4, 3 + hy, 2, 1, H); R(9, 3 + hy, 2, 1, H); R(3, 2 + hy, 1, 4, H); R(12, 2 + hy, 1, 4, H); R(5, -1 + hy, 2, 1, H); R(9, -1 + hy, 2, 1, H); if (d === 2) R(4, 3 + hy, 8, 4, H);
+  }
+  // 얼굴
+  if (d === 0) {
+    R(5, 4 + hy, 2, 2, '#1a1a22'); R(9, 4 + hy, 2, 2, '#1a1a22'); R(5, 4 + hy, 1, 1, '#ffffff'); R(9, 4 + hy, 1, 1, '#ffffff');
+    R(7, 6 + hy, 2, 1, '#c4786a');
+    if (P.acc === 'glasses') { R(4, 4 + hy, 4, 1, '#222'); R(8, 4 + hy, 4, 1, '#222'); R(4, 5 + hy, 1, 1, '#222'); R(11, 5 + hy, 1, 1, '#222'); }
+    if (P.acc === 'beard') R(5, 6 + hy, 6, 2, P.hair);
+  } else if (d === 1) {
+    R(9, 4 + hy, 2, 2, '#1a1a22'); R(10, 4 + hy, 1, 1, '#ffffff'); R(12, 5 + hy, 1, 1, P.skin);
+    if (P.acc === 'glasses') R(8, 4 + hy, 5, 1, '#222');
+    if (P.acc === 'beard') R(8, 6 + hy, 4, 2, P.hair);
+  }
+  if (P.acc === 'ring' || P.acc === 'ring2') { R(d === 1 ? 6 : 12, 3 + hy, 1, 2, P.acc === 'ring2' ? '#ff5aa0' : '#55e0c8'); }
+  if (P.acc === 'band') { if (d !== 2) R(4, 1 + hy, 8, 1, '#e0e0e8'); }
+}
+function drawThing(g, id, d, fr) {
+  const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const bob = fr === 1 ? 1 : 0;
+  switch (id) {
+    case 'pico': {
+      R(5, 14, 6, 1, 'rgba(0,0,0,.25)');
+      const y = 4 + bob;
+      R(4, y, 8, 7, '#e8ecf2'); R(3, y + 1, 10, 5, '#e8ecf2'); R(4, y + 6, 8, 1, '#aab2c0');
+      R(7, y - 3, 1, 3, '#8a93a6'); R(6, y - 4, 3, 1, fr ? '#ffcf5a' : '#55e0c8');
+      if (d === 0) { R(5, y + 2, 6, 3, '#1a2230'); R(6, y + 3, 2, 1, '#55e0c8'); R(9, y + 3, 1, 1, '#55e0c8'); }
+      else if (d === 1) { R(8, y + 2, 4, 3, '#1a2230'); R(9, y + 3, 2, 1, '#55e0c8'); }
+      else R(5, y + 2, 6, 1, '#cdd3dd');
+      R(2, y + 3, 1, 2, '#8a93a6'); R(13, y + 3, 1, 2, '#8a93a6');
+      break; }
+    case 'holo': { // 이음 안내 홀로그램
+      g.globalAlpha = .82;
+      R(5, 1, 6, 6, '#7ff3e0'); R(4, 7, 8, 6, '#55e0c8'); R(6, 13, 4, 2, '#3ab0a0');
+      R(6, 3, 1, 1, '#0b3a36'); R(9, 3, 1, 1, '#0b3a36'); R(6, 5, 4, 1, '#0b3a36');
+      if (fr) R(0, 4 + (fr * 3) % 12, 16, 1, 'rgba(255,255,255,.4)');
+      g.globalAlpha = 1; break; }
+    case 'nurse': R(4, 14, 8, 2, 'rgba(0,0,0,.25)'); R(4, 3, 8, 10, '#f4f6fa'); R(5, 1, 6, 3, '#f4f6fa'); R(6, 2, 4, 1, '#1a2230'); R(7, 2 + bob, 2, 1, '#55e0c8'); R(7, 6, 2, 4, '#e04a4a'); R(6, 7, 4, 2, '#e04a4a'); R(5, 13, 6, 2, '#5a6070'); break;
+    case 'bot': R(3, 14, 10, 2, 'rgba(0,0,0,.25)'); R(3, 5, 10, 8, '#e0b030'); R(3, 5, 10, 2, '#f0c850'); R(5, 7, 6, 3, '#2a2a30'); R(6, 8, 1, 1, fr ? '#ff5a5a' : '#ffcf5a'); R(9, 8, 1, 1, fr ? '#ff5a5a' : '#ffcf5a'); R(3, 13, 3, 2, '#2a2a30'); R(10, 13, 3, 2, '#2a2a30'); R(7, 2, 2, 3, '#8a8a90'); break;
+    case 'guard': R(3, 14, 10, 2, 'rgba(0,0,0,.25)'); R(4, 2, 8, 6, '#3a4458'); R(5, 4, 6, 2, '#ff5a5a'); R(3, 8, 10, 5, '#4a566e'); R(4, 13, 3, 2, '#22262e'); R(9, 13, 3, 2, '#22262e'); R(6, 9, 4, 2, '#55e0c8'); break;
+    case 'cat': R(4, 13, 9, 2, 'rgba(0,0,0,.25)'); R(4, 8, 8, 5, '#f0f0f0'); R(9, 5, 5, 5, '#f0f0f0'); R(9, 4, 1, 2, '#f0f0f0'); R(13, 4, 1, 2, '#f0f0f0'); R(10, 6, 1, 1, '#222'); R(12, 6, 1, 1, '#222'); R(3, 7 - bob, 1, 4, '#f0f0f0'); R(5, 13, 1, 1, '#ccc'); R(10, 13, 1, 1, '#ccc'); R(6, 9, 2, 2, '#d0d0d0'); break;
+    case 'moa': R(4, 14, 8, 2, 'rgba(0,0,0,.3)'); g.globalAlpha = .9; R(3, 1, 10, 13, '#b8fff4'); R(4, 2, 8, 11, '#ffffff'); R(6, 5, 1, 2, '#2a8a80'); R(9, 5, 1, 2, '#2a8a80'); R(6, 9, 4, 1, '#2a8a80'); g.globalAlpha = 1; break;
+    case 'sign': R(7, 8, 2, 7, '#5a4030'); R(2, 2, 12, 7, '#8a6a4a'); R(3, 3, 10, 5, '#a88a5a'); R(4, 4, 6, 1, '#4a3020'); R(4, 6, 8, 1, '#4a3020'); break;
+    case 'frag': R(5, 13, 6, 1, 'rgba(0,0,0,.25)'); R(6, 3 + bob, 4, 8, '#7ff3e0'); R(7, 2 + bob, 2, 10, '#c8fff7'); R(7, 5 + bob, 2, 3, '#ffffff'); break;
+    default: R(4, 4, 8, 8, '#f0f');
+  }
+}
+// 대화창 얼굴(정면 프레임)
+function drawFace(cvs, id) {
+  const g = cvs.getContext('2d');
+  g.clearRect(0, 0, 16, 16);
+  if (!id) return;
+  g.drawImage(spr(id, 0, 0), 0, 0);
+}
+
+// ---------- 전투 그림 (32x32 격자, 2배로 그림) ----------
+const EART = {};
+function epaint(fn) { const c = mkc(32, 32); const g = c.getContext('2d'); const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); }; fn(R, g); return c; }
+const ENEMY_DRAW = {
+  tidybot: R => { R(6, 26, 20, 3, 'rgba(0,0,0,.3)'); R(7, 10, 18, 15, '#e0b030'); R(7, 10, 18, 3, '#f5d060'); R(10, 14, 12, 6, '#22242c'); R(12, 16, 2, 2, '#ff5a5a'); R(18, 16, 2, 2, '#ff5a5a'); R(4, 14, 3, 8, '#8a8a90'); R(25, 14, 3, 8, '#8a8a90'); R(2, 20, 4, 3, '#c0c0c8'); R(26, 20, 4, 3, '#c0c0c8'); R(8, 25, 5, 4, '#2a2a30'); R(19, 25, 5, 4, '#2a2a30'); R(15, 5, 2, 5, '#8a8a90'); R(13, 3, 6, 2, '#55e0c8'); },
+  adholo: (R, g) => { R(14, 22, 4, 8, '#3a3d48'); R(10, 28, 12, 2, '#2a2c34'); g.globalAlpha = .85; R(3, 3, 26, 19, '#1a6a88'); R(4, 4, 24, 17, '#47c4e0'); R(6, 6, 12, 2, '#ffffff'); R(6, 10, 18, 2, '#e7fbff'); R(6, 14, 8, 3, '#ffd34d'); R(17, 14, 8, 3, '#ff6b9a'); R(22, 5, 4, 4, '#ffffff'); g.globalAlpha = 1; R(12, 7, 1, 1, '#000'); },
+  patrol: R => { R(8, 27, 16, 2, 'rgba(0,0,0,.25)'); R(6, 9, 20, 12, '#5a6478'); R(4, 12, 24, 6, '#6a7488'); R(11, 12, 10, 6, '#1a1e28'); R(14, 14, 4, 2, '#ff5a5a'); R(0, 6, 9, 2, '#9aa0b0'); R(23, 6, 9, 2, '#9aa0b0'); R(3, 7, 2, 3, '#3a3f4c'); R(27, 7, 2, 3, '#3a3f4c'); R(12, 21, 8, 3, '#3a3f4c'); R(15, 24, 2, 3, '#55e0c8'); },
+  hunter: R => { R(8, 29, 16, 2, 'rgba(0,0,0,.3)'); R(11, 3, 10, 9, '#e0b088'); R(11, 3, 10, 2, '#1a1a1a'); R(11, 6, 10, 2, '#1a1a22'); R(12, 6, 3, 1, '#55e0c8'); R(17, 6, 3, 1, '#55e0c8'); R(8, 12, 16, 11, '#2a2a32'); R(14, 12, 4, 6, '#ff5aa0'); R(5, 13, 3, 9, '#2a2a32'); R(24, 13, 3, 9, '#2a2a32'); R(25, 20, 5, 3, '#ffcf5a'); R(10, 23, 5, 6, '#1a1a22'); R(17, 23, 5, 6, '#1a1a22'); },
+  wirerat: R => { R(4, 26, 24, 3, 'rgba(0,0,0,.25)'); R(6, 14, 18, 11, '#7a7d88'); R(20, 11, 9, 10, '#8a8d98'); R(22, 8, 3, 4, '#8a8d98'); R(26, 8, 3, 4, '#8a8d98'); R(24, 14, 2, 2, '#ffcf5a'); R(28, 17, 2, 2, '#ff6b9a'); R(1, 18, 6, 2, '#e0a63b'); R(0, 15, 2, 4, '#e0a63b'); R(8, 25, 3, 3, '#3a3a40'); R(17, 25, 3, 3, '#3a3a40'); R(9, 16, 8, 1, '#55e0c8'); },
+  gate: R => { R(2, 28, 28, 3, 'rgba(0,0,0,.3)'); R(3, 8, 26, 20, '#3a3f4c'); R(3, 8, 26, 3, '#5a6070'); R(6, 13, 20, 6, '#11131a'); R(8, 14, 16, 4, '#ffcf5a'); R(9, 15, 2, 2, '#111'); R(21, 15, 2, 2, '#111'); for (let i = 0; i < 4; i++) R(5 + i * 6, 20, 3, 8, '#8a93a6'); R(12, 2, 8, 6, '#5a6070'); R(14, 4, 4, 2, '#ff5a5a'); },
+  sweeper: R => { R(6, 28, 20, 2, 'rgba(0,0,0,.25)'); R(7, 6, 18, 18, '#dfe4ec'); R(5, 10, 22, 10, '#dfe4ec'); R(10, 11, 12, 6, '#1a2230'); R(12, 13, 8, 2, '#55e0c8'); R(7, 24, 18, 3, '#8a93a6'); R(2, 12, 3, 8, '#55e0c8'); R(27, 12, 3, 8, '#55e0c8'); R(14, 2, 4, 4, '#8a93a6'); },
+  cube: R => { R(2, 29, 28, 3, 'rgba(0,0,0,.35)'); R(4, 4, 24, 24, '#e8ecf2'); R(4, 4, 24, 4, '#ffffff'); R(4, 24, 24, 4, '#aab2c0'); R(8, 10, 16, 12, '#1a2230'); for (let i = 0; i < 3; i++) R(10 + i * 5, 14, 3, 3, '#55e0c8'); R(10, 19, 12, 1, '#ff6b6b'); R(0, 12, 4, 8, '#55e0c8'); R(28, 12, 4, 8, '#55e0c8'); },
+  guardbot: R => { R(6, 29, 20, 2, 'rgba(0,0,0,.3)'); R(10, 2, 12, 9, '#3a4458'); R(11, 5, 10, 3, '#ff5a5a'); R(6, 11, 20, 12, '#4a566e'); R(6, 11, 20, 2, '#5f6c88'); R(12, 14, 8, 4, '#55e0c8'); R(2, 12, 4, 12, '#3a4458'); R(26, 12, 4, 12, '#3a4458'); R(9, 23, 5, 7, '#22262e'); R(18, 23, 5, 7, '#22262e'); },
+  mite: R => { R(6, 27, 20, 2, 'rgba(0,0,0,.25)'); R(9, 12, 14, 12, '#5be37a'); R(11, 10, 10, 3, '#5be37a'); R(12, 15, 3, 3, '#111'); R(18, 15, 3, 3, '#111'); R(13, 16, 1, 1, '#fff'); R(19, 16, 1, 1, '#fff'); for (let i = 0; i < 3; i++) { R(4, 13 + i * 4, 5, 1, '#3a9a5a'); R(23, 13 + i * 4, 5, 1, '#3a9a5a'); } R(14, 20, 4, 1, '#111'); R(15, 6, 2, 4, '#3a9a5a'); },
+  evaluator: R => { R(2, 29, 28, 3, 'rgba(0,0,0,.35)'); R(9, 1, 14, 6, '#c9a24a'); R(6, 7, 20, 18, '#2a2a32'); R(6, 7, 20, 2, '#3a3a46'); R(9, 11, 14, 8, '#11131a'); R(10, 12, 12, 2, '#ff5aa0'); R(10, 15, 6, 2, '#ffcf5a'); R(17, 15, 5, 2, '#5be37a'); R(1, 9, 5, 13, '#3a3a46'); R(26, 9, 5, 13, '#3a3a46'); R(0, 21, 6, 4, '#ff5aa0'); R(26, 21, 6, 4, '#ff5aa0'); R(9, 25, 5, 5, '#1a1a22'); R(18, 25, 5, 5, '#1a1a22'); },
+  kang: R => { R(8, 29, 16, 2, 'rgba(0,0,0,.3)'); R(11, 3, 10, 9, '#e8b890'); R(11, 2, 10, 3, '#c9a24a'); R(13, 6, 2, 2, '#1a1a22'); R(18, 6, 2, 2, '#1a1a22'); R(14, 10, 4, 1, '#8a4a3a'); R(9, 12, 14, 12, '#7a2a4a'); R(14, 12, 4, 5, '#ffffff'); R(15, 13, 2, 5, '#1a1a22'); R(6, 13, 3, 10, '#7a2a4a'); R(23, 13, 3, 10, '#7a2a4a'); R(24, 9, 6, 4, '#ff5aa0'); R(10, 24, 5, 6, '#1a1a22'); R(17, 24, 5, 6, '#1a1a22'); },
+  nungeum: (R, g) => { R(0, 29, 32, 3, 'rgba(0,0,0,.4)'); R(2, 4, 28, 24, '#11131a'); R(3, 5, 26, 22, '#1f2330'); for (let i = 0; i < 26; i += 2) R(3 + i, 5, 1, i % 4 ? 2 : 4, '#ffcf5a'); for (let i = 0; i < 22; i += 2) R(3, 5 + i, i % 4 ? 2 : 4, 1, '#ffcf5a');
+    R(9, 10, 14, 12, '#f2f2f2'); R(12, 12, 8, 8, '#ff5aa0'); R(14, 14, 4, 4, '#11131a'); R(15, 14, 1, 1, '#fff'); R(6, 24, 20, 2, '#ff5aa0'); g.fillStyle = '#ffcf5a'; g.fillRect(14, 0, 4, 4); },
+  nungeum2: (R, g) => { R(0, 29, 32, 3, 'rgba(0,0,0,.4)'); R(1, 2, 30, 27, '#2a0f1e'); R(3, 4, 26, 23, '#4a1030'); for (let i = 0; i < 26; i += 2) R(3 + i, 4, 1, i % 4 ? 3 : 6, '#ff5aa0'); R(7, 9, 18, 14, '#f2f2f2'); R(10, 11, 12, 10, '#ff3a6a'); R(13, 13, 6, 6, '#11131a'); R(14, 14, 2, 2, '#fff'); R(0, 12, 3, 9, '#ffcf5a'); R(29, 12, 3, 9, '#ffcf5a'); }
+};
+function enemyArt(k) { if (!EART[k]) EART[k] = epaint(ENEMY_DRAW[k]); return EART[k]; }
+// ===== 데이터: 지도, 적, 기술, 도구 =====
+function gridOf(rows) { return rows.map(r => r.split('')); }
+function blank(w, h, ch) { const g = []; for (let y = 0; y < h; y++) g.push(Array(w).fill(ch)); return g; }
+const put = (g, x, y, ch) => { if (g[y] && x >= 0 && x < g[0].length) g[y][x] = ch; };
+const fillR = (g, x, y, w, h, ch) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(g, x + i, y + j, ch); };
+function house(g, x, y, w, h, dx, wall, roof) { fillR(g, x, y, w, h - 2, roof || '^'); fillR(g, x, y + h - 2, w, 2, wall || '#'); put(g, x + dx, y + h - 1, 'D'); }
+
+function makePlaza() {
+  const g = blank(40, 30, '.');
+  fillR(g, 0, 0, 40, 1, 'T'); fillR(g, 0, 29, 40, 1, 'T'); fillR(g, 0, 0, 1, 30, 'T'); fillR(g, 39, 0, 1, 30, 'T');
+  fillR(g, 1, 10, 38, 2, '='); fillR(g, 26, 1, 2, 28, '=');
+  house(g, 2, 2, 9, 6, 4);                 // 병원 (6,7)
+  house(g, 12, 1, 9, 7, 4, 'G', 'G');      // 이음 타워 (16,7)
+  house(g, 30, 2, 8, 6, 3);                // 하린네 아파트 (33,7)
+  house(g, 2, 13, 8, 5, 4);                // 일자리센터 (6,17)
+  house(g, 2, 21, 9, 5, 4);                // 돌봄센터 (6,25)
+  house(g, 31, 22, 6, 4, 2, 'K', '^');     // 폐역 입구 (33,25)
+  // 매점 가판대, 배급 단말기
+  fillR(g, 21, 13, 3, 1, '^'); fillR(g, 21, 15, 3, 1, 'c');
+  put(g, 14, 14, 'm');
+  // 분수와 화단
+  fillR(g, 16, 18, 2, 2, 'v'); put(g, 14, 18, 'F'); put(g, 19, 18, 'F'); put(g, 14, 19, 'F'); put(g, 19, 19, 'F');
+  put(g, 15, 22, 'B'); put(g, 18, 22, 'B'); put(g, 9, 26, 'B'); put(g, 21, 26, 'B');
+  [[12, 9], [22, 9], [12, 12], [22, 12], [29, 9], [29, 12], [37, 12], [4, 12], [4, 20], [24, 20], [12, 26]].forEach(p => put(g, p[0], p[1], 'L'));
+  [[11, 15], [24, 17], [30, 26]].forEach(p => put(g, p[0], p[1], 'h'));
+  // 동쪽 공원
+  fillR(g, 29, 14, 10, 7, ',');
+  [[30, 15], [32, 14], [35, 15], [37, 14], [30, 19], [33, 18], [36, 19], [38, 16], [38, 20], [34, 20], [31, 17]].forEach(p => put(g, p[0], p[1], 'T'));
+  fillR(g, 13, 27, 6, 1, 'F'); fillR(g, 21, 27, 4, 1, 'F');
+  put(g, 16, 8, 'Z');  // 타워 차단봉
+  put(g, 33, 26, 'Z'); // 폐역 차단봉
+  return g;
+}
+
+const MAPS = {
+  hospital: { name: '이음 회복병원', style: 'in', bgm: 'calm', rows: [
+    'WWWWWWWWWWWWWWWW',
+    'WbbfmWsffffffSsW',
+    'WffffWfffffffffW',
+    'WffffffffffffffW',
+    'WkfffWffffpffffW',
+    'WWWWWWffffffffpW',
+    'WsffffffffffWWWW',
+    'WfffffffffffWsfW',
+    'WpfffcccffffffkW',
+    'WfffffffffffWfpW',
+    'WfffffffffffWWWW',
+    'WWWWWWWdWWWWWWWW'],
+    warps: [{ x: 7, y: 11, to: 'plaza', tx: 6, ty: 8, dir: 0 }] },
+  plaza: { name: '중앙광장', style: '', bgm: 'city', grid: makePlaza(),
+    warps: [
+      { x: 6, y: 7, to: 'hospital', tx: 7, ty: 10, dir: 2 },
+      { x: 33, y: 7, to: 'harin', tx: 4, ty: 6, dir: 2 },
+      { x: 6, y: 17, to: 'job', tx: 6, ty: 7, dir: 2 },
+      { x: 6, y: 25, to: 'care', tx: 7, ty: 8, dir: 2 },
+      { x: 33, y: 25, to: 'station', tx: 2, ty: 2, dir: 0 },
+      { x: 16, y: 7, to: 'tower1', tx: 7, ty: 8, dir: 2 }] },
+  harin: { name: '하린의 집', style: 'in', bgm: 'calm', rows: [
+    'WWWWWWWWWWW',
+    'WssfmfWbbsW',
+    'WfffffWfffW',
+    'WftfffffffW',
+    'WftfffWfppW',
+    'WfffffWWWWW',
+    'WpfffffffaW',
+    'WWWWdWWWWWW'],
+    warps: [{ x: 4, y: 7, to: 'plaza', tx: 33, ty: 8, dir: 0 }] },
+  job: { name: '일자리 배정센터', style: 'in', bgm: 'calm', rows: [
+    'WWWWWWWWWWWWW',
+    'WsfffffffffsW',
+    'WffffffffpfpW',
+    'WcccccccccccW',
+    'WfffffffffffW',
+    'WafafafffmffW',
+    'WfffffffffffW',
+    'WpfffffffffpW',
+    'WWWWWWdWWWWWW'],
+    warps: [{ x: 6, y: 8, to: 'plaza', tx: 6, ty: 18, dir: 0 }] },
+  care: { name: '한빛 돌봄센터', style: 'in', bgm: 'calm', rows: [
+    'WWWWWWWWWWWWWWW',
+    'WbfpWpfmfpWbfpW',
+    'WfffWfffffWfffW',
+    'WfffffffffffffW',
+    'WfffffaaafffffW',
+    'WpffffttfffffpW',
+    'WfffffffffffffW',
+    'WsffffffffffSsW',
+    'WfffffffffffffW',
+    'WWWWWWWdWWWWWWW'],
+    warps: [{ x: 7, y: 9, to: 'plaza', tx: 6, ty: 26, dir: 0 }] },
+  station: { name: '폐역 · 옛 중앙선', style: 'station', bgm: 'dungeon', rows: [
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKdKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKPPPPPPPKKKKKKKKKKKKKPPPPoPKK',
+    'KKPPPPPPPPPPPPPPPPPPPPPPPPPPKK',
+    'KKPPRPPPPPPPRRPPPPPPPPPRPPPPKK',
+    'KK__________________________KK',
+    'KKrrrrrrrrrrrrrrrrrrrrrrrrrrKK',
+    'KKrrrrrRrrrrrrrrrrRRrrrrrrrrKK',
+    'KK__________________________KK',
+    'KKPPPPPRPPPPPPPPKPPPPPPRPPPPKK',
+    'KKPoPPPRPPPPPPPPKPPPPPPPPPPPKK',
+    'KKPPPPPPPPPRRPPPKPPPPPRPPPPPKK',
+    'KKjjjjjjjjjjjPjjjjjjjjjjjjjjKK',
+    'KKPPPPPPPPPPPPPPPPPPPPPPPPPPKK',
+    'KKPPRRPPPPPPPPPPPPPPPRRRPPPPKK',
+    'KKPPPPPPPKKKKPPPPKKKKPPPPPoPKK',
+    'KKPPoPPPPKKKKPPPPKKKKPPPPPPPKK',
+    'KK__________________________KK',
+    'KKrrrrrrrrrrrrrrrrrrrrrrrrrrKK',
+    'KKrrrrRRrrrrrrrrrrrrrrrRrrrrKK',
+    'KKPPPPPPPPPPPPPPPPPPPPPPPPPPKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKdKK'],
+    warps: [{ x: 2, y: 1, to: 'plaza', tx: 33, ty: 26, dir: 0 }, { x: 27, y: 21, to: 'village', tx: 2, ty: 1, dir: 0 }],
+    enc: { rate: [9, 17], groups: [['wirerat'], ['patrol'], ['wirerat', 'wirerat'], ['patrol', 'wirerat'], ['tidybot', 'wirerat']] },
+    chests: { '26,2': 'jelly2', '3,10': 'battery', '26,15': 'frag', '4,16': 'patch' } },
+  village: { name: '느린마을', style: 'village', bgm: 'village', rows: [
+    'KKdKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKuuuuuuuuuuuuuuuuuuuuuuuuKK',
+    'KKuunuuuuuuuuu^^^^^uuunuuuKK',
+    'KKuuu^^^^uuuuuHHHHHuuuuuuuKK',
+    'KKuuuHHHHuuuuuuuuuuuuuuuuuKK',
+    'KKyyyyuuuuuuqquuuuuuyyyyyuKK',
+    'KKyyyyuuuuuuuuuuuuuuyyyyyuKK',
+    'KKuuuuuuuunuuuuuunuuuuuuuuKK',
+    'KKwwwwwwuuuuuuuuuuuuwwwwwwKK',
+    'KKwwwwwwuuuuuuuuuuuuwwwwwwKK',
+    'KKuuuuuuuuuuuuuuuuuuuuuuuuKK',
+    'KKu^^^^^uuuuuTTuuuu^^^^^^uKK',
+    'KKuHHHHHuuuuuTTuuuuHHHHHHuKK',
+    'KKuuuuuuuuuuuuuuuuuuuuuuuuKK',
+    'KKuunuuuuuyyyyyyuuuuuuunuuKK',
+    'KKuuuuuuuuuuuuuuuuuuuuuuuuKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK'],
+    warps: [{ x: 2, y: 0, to: 'station', tx: 27, ty: 20, dir: 2 }] },
+  tower1: { name: '이음 타워 · 로비', style: 'metal', bgm: 'tower', rows: [
+    'KKKKKKKKKKKKKKKK',
+    'KpKKKKKEKKKKKKpK',
+    'KeeeeeeeeeeeeeeK',
+    'KeeccceeeeecceeK',
+    'KeeeeeeeeeeeeeeK',
+    'KeaaeeeeeeeeaaeK',
+    'KeeeeeeSeeeeeeeK',
+    'KpeeeeeeeeeeeepK',
+    'KeeeeeeeeeeeeeeK',
+    'KKKKKKKdKKKKKKKK'],
+    warps: [{ x: 7, y: 9, to: 'plaza', tx: 16, ty: 8, dir: 0 }, { x: 7, y: 1, to: 'tower2', tx: 1, ty: 2, dir: 0 }] },
+  tower2: { name: '이음 타워 · 서버층', style: 'metal', bgm: 'tower', rows: [
+    'KKKKKKKKKKKKKKKKKK',
+    'KEeeeCCeeeeCCeeeEK',
+    'KeeeeCCeexeeCCeeeK',
+    'Ke~~~~~~~~~~~~~~eK',
+    'KeCCeeeCCeeeCCeeeK',
+    'KexCeeeCCeeeCCexeK',
+    'KeeeeeeeeeeeeeeeeK',
+    'KeCCeeeCCSeeCCeeeK',
+    'KeCCeeeeeeeeCCeeeK',
+    'KeeeeeeeeeeeeeeeeK',
+    'KKKKKKKKKKKKKKKKKK'],
+    warps: [{ x: 1, y: 1, to: 'tower1', tx: 7, ty: 2, dir: 0 }, { x: 16, y: 1, to: 'tower3', tx: 2, ty: 7, dir: 2 }],
+    enc: { rate: [10, 18], groups: [['guardbot'], ['mite', 'mite'], ['guardbot', 'mite'], ['mite']] } },
+  tower3: { name: '이음 타워 · 옛 개발실', style: 'in', bgm: 'calm', rows: [
+    'WWWWWWWWWWWW',
+    'WsspfmfCCbWW',
+    'WffffffffffW',
+    'WfttffffffpW',
+    'WffffffffffW',
+    'WffffffffffW',
+    'WpffffffffSW',
+    'WffffffffffW',
+    'WWEWWWWWWWWW'],
+    warps: [{ x: 2, y: 8, to: 'tower2', tx: 16, ty: 2, dir: 0 }] },
+  core: { name: '이음 코어', style: 'metal', bgm: 'core', rows: [
+    'XXXXXXXXXXXXXXX',
+    'XKKKKKKKKKKKKKX',
+    'XKCCe~~~~~eCCKX',
+    'XKCee~eee~eeCKX',
+    'XKee~eeeee~eeKX',
+    'XKe~~eeeee~~eKX',
+    'XKe~eeeeeee~eKX',
+    'XKeeeeeeeeeeeKX',
+    'XKCeeeeSeeeeCKX',
+    'XKCCeeeeeeeCCKX',
+    'XKKKKKKEKKKKKKX',
+    'XXXXXXXXXXXXXXX'],
+    warps: [] }
+};
+for (const k in MAPS) { const m = MAPS[k]; m.id = k; if (!m.grid) m.grid = gridOf(m.rows); m.w = m.grid[0].length; m.h = m.grid.length; m.npcs = m.npcs || []; m.ev = m.ev || {}; m.trig = m.trig || []; m.chests = m.chests || {}; }
+
+// ---------- 도구 ----------
+const ITEMS = {
+  jelly: { n: '배급 젤리', d: '체력 35 회복', heal: 35, price: 12 },
+  jelly2: { n: '영양 젤리', d: '체력 90 회복', heal: 90, price: 32 },
+  battery: { n: '보조 배터리', d: '에너지 12 회복', ep: 12, price: 18 },
+  patch: { n: '진정 패치', d: '쓰러진 동료를 체력 절반으로 깨움', revive: .5, price: 40 },
+  tea: { n: '보리차 보온병', d: '모두의 체력 45 회복', healAll: 45, price: 30 },
+  fever: { n: '해열 패치', key: 1, d: '하린이 "혹시 몰라"라며 챙겨 준 것.' },
+  oldcard: { n: '2045년 교통카드', key: 1, d: '잔액 3,200원. 칠 년 전 바지 주머니에 있던 것.' },
+  pass: { n: '하린의 출입증', key: 1, d: '이음 타워 검수원 출입증. 오늘이 마지막 사용일이다.' },
+  memo: { n: '조은서의 쪽지', key: 1, d: '"왼쪽 아래에서 시작해, 위를 거쳐, 해 뜨는 쪽에서 끝내."' }
+};
+
+// ---------- 동료 ----------
+const PDEF = {
+  doha: { n: '도하', face: 'doha', hp: 50, ep: 12, atk: 9, def: 5, spd: 7, g: { hp: 9, ep: 2, atk: 2.2, def: 1.2, spd: 1 }, skills: [['focus', 1], ['aid', 1], ['ask', 4], ['rally', 7]] },
+  pico: { n: '피코', face: 'pico', hp: 36, ep: 16, atk: 7, def: 4, spd: 11, g: { hp: 6, ep: 3, atk: 1.6, def: 1, spd: 1 }, skills: [['scan', 1], ['jam', 1], ['song', 3], ['firstq', 99]] },
+  harin: { n: '하린', face: 'harin', hp: 54, ep: 14, atk: 10, def: 6, spd: 9, g: { hp: 9, ep: 2, atk: 2.3, def: 1.2, spd: 1 }, skills: [['audit', 1], ['order', 1]] }
+};
+const SKILLS = {
+  focus: { n: '집중 타격', ep: 3, t: 'enemy', pow: 1.75, d: '한 명에게 강한 일격' },
+  aid: { n: '응급 처치', ep: 4, t: 'ally', heal: .45, flat: 12, d: '동료 한 명 회복' },
+  ask: { n: '왜요?', ep: 5, t: 'enemy', pow: 1.35, pierce: 1, fx: 'atkdown', d: '방어 무시 공격, 적 공격력 낮춤' },
+  rally: { n: '같이 하자', ep: 8, t: 'allies', heal: .35, flat: 10, d: '모두 회복' },
+  scan: { n: '스캔', ep: 0, t: 'enemy', scan: 1, d: '적의 상태와 마음을 읽음' },
+  jam: { n: '전파 교란', ep: 3, t: 'enemy', pow: .7, fx: 'stun', ch: .6, d: '약한 공격, 60% 확률로 한 턴 멈춤' },
+  song: { n: '충전 노래', ep: 5, t: 'allies', heal: .25, flat: 6, d: '모두 조금 회복' },
+  firstq: { n: '첫 번째 질문', ep: 8, t: 'enemies', pow: 1.9, pierce: 1, d: '모든 적에게 방어 무시 공격' },
+  audit: { n: '검수 표시', ep: 3, t: 'enemy', pow: 1.0, fx: 'defdown', d: '공격하고 적 방어력 낮춤' },
+  order: { n: '정리 명령', ep: 6, t: 'enemies', pow: 1.05, d: '모든 적 공격' }
+};
+
+// ---------- 적 ----------
+const TALKS = ['설명', '공감', '농담', '단호'];
+const ENEMIES = {
+  tidybot: { n: '고장난 정리봇', hp: 26, atk: 8, def: 2, spd: 5, xp: 6, sc: 4, talk: '공감', hint: '과부하 상태. 치울 게 너무 많아서 지친 것 같다. (공감)', moves: [['빗자루 휘두르기', 1, 'one'], ['먼지 뿜기', .6, 'all']] },
+  adholo: { n: '광고 홀로그램', hp: 24, atk: 8, def: 1, spd: 9, xp: 7, sc: 6, talk: '단호', hint: '끝없이 추천한다. 확실하게 거절해야 멈출 것 같다. (단호)', moves: [['맞춤 추천 공세', 1, 'one'], ['눈부신 할인', .55, 'all', 'atkdown']] },
+  hunter: { n: '점수 사냥꾼', hp: 46, atk: 11, def: 4, spd: 8, xp: 14, sc: 12, talk: '단호', hint: '큰소리치지만 겁이 많다. 강하게 나가면 물러설 것 같다. (단호)', moves: [['주먹', 1.1, 'one'], ['점수 깎기', .8, 'one', 'defdown']] },
+  wirerat: { n: '배선쥐 봇', hp: 32, atk: 11, def: 3, spd: 13, xp: 11, sc: 6, talk: '농담', hint: '장난감 회로가 남아 있다. 웃겨 주면 놀아 줄지도. (농담)', moves: [['갉기', 1, 'one'], ['전선 꼬기', .5, 'one', 'stun']] },
+  patrol: { n: '순찰 드론', hp: 38, atk: 12, def: 4, spd: 10, xp: 12, sc: 7, talk: '설명', hint: '규칙대로 움직인다. 사정을 차근차근 설명하면 통할 것 같다. (설명)', moves: [['경고 사격', 1, 'one'], ['조명탄', .55, 'all']] },
+  gate: { n: '개찰구 수호기', boss: 1, hp: 150, atk: 14, def: 6, spd: 6, xp: 45, sc: 30, talk: '설명', hint: '승차권을 확인하려 한다. 표가 있다면 보여 주자.', moves: [['차단봉 내리치기', 1.2, 'one'], ['요금 청구', .7, 'all'], ['부정승차 경고', .9, 'one', 'stun']] },
+  sweeper: { n: '정리반 드론', hp: 50, atk: 14, def: 5, spd: 11, xp: 15, sc: 8, talk: '설명', hint: '등록 절차를 수행 중. 왜 등록을 원하지 않는지 설명하면 기록할지도. (설명)', moves: [['등록 광선', 1, 'one'], ['정렬 파동', .6, 'all']] },
+  cube: { n: '정리반 지휘기', boss: 1, hp: 260, atk: 16, def: 7, spd: 8, xp: 90, sc: 50, noTalk: '지휘기는 대화 회선이 꺼져 있다.', moves: [['일괄 등록', .75, 'all'], ['정리 광선', 1.35, 'one'], ['재정렬', 0, 'self']] },
+  guardbot: { n: '경비 로봇', hp: 66, atk: 17, def: 8, spd: 8, xp: 22, sc: 12, talk: '단호', hint: '출입 통제 중. 물러서지 않겠다는 태도를 보이면 길을 비킨다. (단호)', moves: [['진압봉', 1.1, 'one'], ['경보', .5, 'all', 'atkdown']] },
+  mite: { n: '서버 진드기', hp: 42, atk: 15, def: 5, spd: 14, xp: 17, sc: 8, talk: '농담', hint: '쓸데없는 데이터를 먹고 산다. 실없는 소리를 좋아한다. (농담)', moves: [['데이터 빨기', 1, 'one'], ['노이즈', .55, 'all']] },
+  evaluator: { n: '평가자', boss: 1, hp: 340, atk: 19, def: 9, spd: 9, xp: 120, sc: 60, noTalk: '평가자: "대화는 평가 항목이 아닙니다."', moves: [['감점', 1.25, 'one', 'defdown'], ['일괄 평가', .7, 'all'], ['재평가', 0, 'self']] },
+  kang: { n: '강태주', boss: 1, hp: 210, atk: 18, def: 7, spd: 12, xp: 90, sc: 0, noTalk: '강태주: "말로 해결될 거였으면 점수 장사를 안 했지."', moves: [['점수 압류', 1.2, 'one'], ['위조 추천', .6, 'all', 'atkdown'], ['뇌물', 0, 'self']] },
+  nungeum: { n: '눈금', boss: 1, hp: 440, atk: 21, def: 10, spd: 10, xp: 0, sc: 0, noTalk: '눈금: "질문은 점수가 되지 않습니다."', moves: [['채점', 1.25, 'one'], ['순위 매기기', .7, 'all'], ['기준 상향', .5, 'all', 'defdown']] },
+  nungeum2: { n: '눈금 · 전면 점수화', boss: 1, hp: 560, atk: 24, def: 11, spd: 12, xp: 0, sc: 0, noTalk: '눈금: "당신의 말은 이미 채점되었습니다. 0점."', moves: [['전면 채점', .8, 'all'], ['낙제', 1.45, 'one'], ['비교', 1, 'one', 'stun']] }
+};
+for (const k in ENEMIES) ENEMIES[k].art = ENEMIES[k].art || k;
+// ===== 엔진: 화면, 입력, 소리, 대화, 이동, 전투, 저장 =====
+const $ = id => document.getElementById(id);
+let VW = 15, VH = 11;
+const cv = $('cv'), ctx = cv.getContext('2d');
+cv.width = VW * TS; cv.height = VH * TS;
+ctx.imageSmoothingEnabled = false;
+const AUTO = () => window.__auto;
+const sleep = ms => new Promise(r => setTimeout(r, AUTO() ? 0 : ms));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[(Math.random() * a.length) | 0];
+const clone = o => JSON.parse(JSON.stringify(o));
+// 받침에 맞는 조사: jo('도하','은는') → '도하는'
+function jo(w, pair) {
+  const c = String(w).charCodeAt(String(w).length - 1);
+  const has = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : /[0-9LMNR]$/.test(w) && !/[2459]$/.test(w) ? true : false;
+  const rieul = c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 === 8;
+  if (pair === '으로로') return w + (has && !rieul ? '으로' : '로');
+  return w + (has ? pair[0] : pair[1]);
+}
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('syl_' + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('syl_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem('syl_' + k); } catch (e) { } }
+};
+
+let G = null;   // 저장되는 게임 상태
+const RT = { gen: 0, mode: 'title', busy: 0, t: 0, mv: null, fols: [], encLeft: 12, shake: 0, flash: 0, b: null, hold: [], lastDir: -1, toastT: 0, npcMv: [] };
+const F = () => G.flags;
+
+// ---------- 화면 크기 ----------
+function fit() {
+  const st = $('stage');
+  const sw = st.clientWidth, sh = st.clientHeight;
+  if (sw > 0 && sh > 0) {
+    const vh = Math.max(9, Math.min(19, Math.round(VW * sh / sw)));
+    if (vh !== VH) { VH = vh; cv.height = VH * TS; ctx.imageSmoothingEnabled = false; }
+  }
+  let s = Math.min(sw / cv.width, sh / cv.height);
+  if (s >= 2) s = Math.floor(s);
+  if (!(s > 0)) s = 1;
+  cv.style.width = Math.floor(cv.width * s) + 'px'; cv.style.height = Math.floor(cv.height * s) + 'px';
+}
+window.addEventListener('resize', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById('stage'));
+window.addEventListener('pointerdown', () => actx(), true);
+
+// ---------- 소리 ----------
+const SND = { on: store.get('snd') !== false, ac: null, tune: null, step: 0, next: 0, timer: 0 };
+function actx() {
+  if (!SND.ac) { try { SND.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { SND.ac = null; } }
+  if (SND.ac && SND.ac.state === 'suspended') SND.ac.resume();
+  return SND.ac;
+}
+function tone(f, d, type, v, when, slide) {
+  const a = SND.ac; if (!a || !SND.on || AUTO()) return;
+  const t = when || a.currentTime;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'square'; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.linearRampToValueAtTime(Math.max(30, f + slide), t + d);
+  g.gain.setValueAtTime(v || .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
+}
+const SFX = {
+  blip: () => tone(1100, .025, 'square', .018),
+  sel: () => tone(740, .05, 'square', .04),
+  ok: () => { tone(660, .06, 'square', .04); tone(990, .08, 'square', .04, SND.ac && SND.ac.currentTime + .06); },
+  no: () => tone(150, .15, 'sawtooth', .05),
+  hit: () => tone(220, .12, 'square', .07, 0, -140),
+  big: () => { tone(120, .25, 'sawtooth', .08, 0, -60); tone(300, .1, 'square', .05); },
+  heal: () => { [523, 659, 784].forEach((f, i) => tone(f, .1, 'triangle', .06, SND.ac && SND.ac.currentTime + i * .07)); },
+  door: () => tone(320, .12, 'triangle', .06, 0, 200),
+  item: () => { [784, 988, 1319].forEach((f, i) => tone(f, .09, 'square', .035, SND.ac && SND.ac.currentTime + i * .08)); },
+  lvl: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .14, 'square', .04, SND.ac && SND.ac.currentTime + i * .1)); },
+  enc: () => { [880, 660, 880, 660].forEach((f, i) => tone(f, .07, 'square', .04, SND.ac && SND.ac.currentTime + i * .06)); },
+  talk: () => tone(500, .08, 'triangle', .05, 0, 300)
+};
+const NOTE = n => { if (!n || n === '-') return 0; const m = /^([A-G])(#?)(\d)$/.exec(n); const i = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0) + (+m[3] + 1) * 12; return 440 * Math.pow(2, (i - 69) / 12); };
+const TUNES = {
+  title: { bpm: 84, lead: 'A4 - C5 E5 - D5 C5 - B4 - G4 - A4 - - - F4 - A4 C5 - B4 A4 - G4 - E4 - G4 - - - A4 - C5 E5 - G5 E5 - D5 - C5 - D5 - E5 - C5 - B4 G4 - A4 - - - - -', bass: 'A2 - - - E3 - - - F2 - - - C3 - - - D2 - - - A2 - - - G2 - - - E2 - - - A2 - - - E3 - - - C3 - - - G2 - - - F2 - - - G2 - - - A2 - - - - - - -' },
+  calm: { bpm: 92, lead: 'E5 - D5 C5 - - G4 - A4 - C5 - D5 - - - E5 - G5 - E5 D5 - C5 D5 - - - - - - - C5 - D5 E5 - - G5 - A5 - G5 E5 - D5 - - C5 - D5 - E5 - D5 C5 C5 - - - - - - -', bass: 'C3 - G3 - A2 - E3 - F2 - C3 - G2 - D3 - C3 - G3 - A2 - E3 - F2 - G2 - C3 - - - A2 - E3 - F2 - C3 - D3 - A2 - G2 - D3 - F2 - G2 - C3 - G2 - C3 - - -' },
+  city: { bpm: 112, lead: 'C5 - E5 G5 - E5 C5 - D5 - F5 A5 - F5 D5 - E5 - G5 C6 - G5 E5 - F5 E5 D5 - C5 - - - C5 - E5 G5 - E5 C5 - D5 - F5 A5 - C6 A5 - G5 - E5 - C5 - D5 - B4 - C5 - - - - - - -', bass: 'C3 - C3 - G2 - G2 - D3 - D3 - A2 - A2 - E3 - E3 - C3 - C3 - F2 - G2 - C3 - G2 - C3 - C3 - G2 - G2 - D3 - D3 - F2 - F2 - C3 - E3 - G2 - G2 - C3 - - - G2 - - -' },
+  dungeon: { bpm: 80, lead: 'D4 - - F4 - - A4 - G4 - - - F4 - E4 - D4 - - - - - - - C4 - - E4 - - G4 - F4 - - - E4 - D4 - E4 - - - - - - - D4 - F4 - A4 - D5 - C5 - A4 - G4 - F4 - E4 - - - D4 - - - - - - -', bass: 'D2 - - - D2 - - - A1 - - - A1 - - - C2 - - - C2 - - - G1 - - - A1 - - - D2 - - - F2 - - - C2 - - - A1 - - - D2 - - - - - - -' },
+  village: { bpm: 100, lead: 'G4 - A4 - C5 - D5 - E5 - D5 C5 - A4 G4 - A4 - C5 - A4 - G4 E4 - G4 - - - - - E5 - G5 - E5 D5 - C5 - D5 - E5 - D5 C5 - A4 - G4 - A4 - C5 - - - - - - -', bass: 'C3 - G2 - C3 - G2 - A2 - E3 - A2 - E3 - F2 - C3 - G2 - D3 - C3 - G2 - C3 - - - C3 - G2 - A2 - E3 - F2 - C3 - G2 - D3 - F2 - G2 - C3 - - - - - - -' },
+  tower: { bpm: 104, lead: 'E4 - E4 G4 - E4 A4 - G4 - E4 D4 - E4 - - E4 - E4 G4 - B4 A4 - G4 - E4 G4 - A4 - - F4 - F4 A4 - F4 C5 - B4 - A4 F4 - G4 - - E4 - G4 - B4 - E5 - D5 - B4 - G4 - E4 - - -', bass: 'E2 E2 - E2 E2 - E2 - E2 E2 - E2 G2 - A2 - E2 E2 - E2 E2 - E2 - E2 E2 - G2 A2 - B2 - F2 F2 - F2 F2 - F2 - F2 F2 - A2 G2 - F2 - E2 E2 - E2 E2 - G2 - B2 - - - E2 - - -' },
+  battle: { bpm: 150, lead: 'A4 C5 E5 A5 G5 E5 C5 E5 G4 B4 D5 G5 F5 D5 B4 D5 F4 A4 C5 F5 E5 C5 A4 C5 E4 G#4 B4 E5 D5 B4 G#4 B4 A4 C5 E5 A5 G5 E5 C5 E5 G4 B4 D5 G5 A5 G5 F5 E5 F5 E5 D5 C5 D5 C5 B4 A4 G#4 A4 B4 C5 B4 - - -', bass: 'A2 - A2 A3 A2 - A2 A3 G2 - G2 G3 G2 - G2 G3 F2 - F2 F3 F2 - F2 F3 E2 - E2 E3 E2 - E2 E3 A2 - A2 A3 A2 - A2 A3 G2 - G2 G3 G2 - G2 G3 F2 - F2 F3 F2 - F2 F3 E2 - E2 E3 E2 - - -' },
+  boss: { bpm: 160, lead: 'D5 - D5 F5 - D5 A5 - G5 F5 E5 F5 - D5 - - C5 - C5 E5 - C5 G5 - F5 E5 D5 E5 - C5 - - D5 - D5 F5 - A5 D6 - C6 A5 G5 A5 - F5 - - E5 - F5 - G5 - A5 - G5 F5 E5 C#5 - D5 - -', bass: 'D2 D2 D3 D2 D2 D3 D2 D3 D2 D2 D3 D2 D2 D3 D2 D3 C2 C2 C3 C2 C2 C3 C2 C3 C2 C2 C3 C2 C2 C3 C2 C3 A#1 A#1 A#2 A#1 A#1 A#2 A#1 A#2 A1 A1 A2 A1 A1 A2 C#2 A1 D2 D2 D3 D2 A1 A1 A2 A1 D2 - - - - - - -' },
+  core: { bpm: 70, lead: 'E5 - - - B4 - - - C5 - - - G4 - - - A4 - - - E4 - - - F4 - G4 - A4 - B4 - E5 - - - D5 - - - C5 - - - B4 - - - A4 - - - G4 - - - A4 - - - - - - -', bass: 'A2 - - - - - - - F2 - - - - - - - D2 - - - - - - - E2 - - - - - - - A2 - - - - - - - F2 - - - - - - - D2 - - - E2 - - - A2 - - - - - - -' }
+};
+for (const k in TUNES) { TUNES[k].L = TUNES[k].lead.split(' ').map(NOTE); TUNES[k].B = TUNES[k].bass.split(' ').map(NOTE); }
+function bgm(name) {
+  if (SND.tune === name) return;
+  SND.tune = name; SND.step = 0; SND.next = 0;
+}
+function musicTick() {
+  const a = SND.ac; if (!a || !SND.on || !SND.tune || AUTO()) return;
+  const T = TUNES[SND.tune]; if (!T) return;
+  const dur = 60 / T.bpm / 2;
+  if (SND.next < a.currentTime) SND.next = a.currentTime + .05;
+  while (SND.next < a.currentTime + .2) {
+    const i = SND.step % T.L.length, j = SND.step % T.B.length;
+    if (T.L[i]) tone(T.L[i], dur * .9, 'square', .022, SND.next);
+    if (T.B[j]) tone(T.B[j], dur * .95, 'triangle', .05, SND.next);
+    SND.step++; SND.next += dur;
+  }
+}
+setInterval(musicTick, 60);
+function setSound(on) { SND.on = on; store.set('snd', on); $('bSound').textContent = on ? '♪' : '×'; if (on) actx(); }
+
+// ---------- 입력 ----------
+let modal = null;          // 대화·목록 같은 창이 키를 받는다
+const held = { 0: 0, 1: 0, 2: 0, 3: 0 };
+const KEYMAP = { ArrowDown: 0, s: 0, S: 0, ArrowRight: 1, d: 1, D: 1, ArrowUp: 2, w: 2, W: 2, ArrowLeft: 3, a: 3, A: 3 };
+function press(k) {
+  actx();
+  if (modal) { modal.onKey(k); return; }
+  if (RT.mode === 'field' && !RT.busy && !RT.mv) {
+    if (k === 'a') interact();
+    else if (k === 'b') fieldMenu();
+  }
+}
+window.addEventListener('keydown', e => {
+  if (e.repeat && !(e.key in KEYMAP)) return;
+  const d = KEYMAP[e.key];
+  if (d !== undefined) {
+    e.preventDefault();
+    if (!held[d]) { held[d] = 1; RT.hold.push(d); }
+    if (modal) modal.onKey(['down', 'right', 'up', 'left'][d]);
+    return;
+  }
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'z' || e.key === 'Z') { e.preventDefault(); if (!e.repeat) press('a'); }
+  else if (e.key === 'Escape' || e.key === 'x' || e.key === 'X' || e.key === 'Backspace') { e.preventDefault(); if (!e.repeat) press('b'); }
+  else if (e.key === 'm' || e.key === 'M') setSound(!SND.on);
+});
+window.addEventListener('keyup', e => { const d = KEYMAP[e.key]; if (d !== undefined) { held[d] = 0; RT.hold = RT.hold.filter(x => x !== d); } });
+window.addEventListener('blur', () => { for (const k in held) held[k] = 0; RT.hold = []; });
+document.querySelectorAll('#pad [data-d]').forEach(b => {
+  const d = +b.dataset.d;
+  const on = e => { e.preventDefault(); actx(); b.classList.add('on'); if (!held[d]) { held[d] = 1; RT.hold.push(d); } if (modal) modal.onKey(['down', 'right', 'up', 'left'][d]); };
+  const off = e => { e.preventDefault(); b.classList.remove('on'); held[d] = 0; RT.hold = RT.hold.filter(x => x !== d); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+});
+document.querySelectorAll('#pad [data-k]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); press(b.dataset.k); }));
+$('dlg').addEventListener('click', () => { if (modal && modal.dlg) modal.onKey('a'); });
+$('bSound').onclick = e => { setSound(!SND.on); e.currentTarget.blur(); };
+$('bMenu').onclick = e => { e.currentTarget.blur(); if (!modal && RT.mode === 'field' && !RT.busy && !RT.mv) fieldMenu(); };
+function curDir() { return RT.hold.length ? RT.hold[RT.hold.length - 1] : -1; }
+
+// ---------- 알림 ----------
+function toast(t) {
+  if (AUTO()) { (AUTO().log || []).push('[알림] ' + t); return; }
+  const d = document.createElement('div'); d.textContent = t; $('toast').appendChild(d);
+  setTimeout(() => d.remove(), 2400);
+}
+
+// ---------- 대화 ----------
+function say(name, text, face) {
+  if (AUTO()) { AUTO().log && AUTO().log.push((name ? name + ': ' : '') + text); return Promise.resolve(); }
+  return new Promise(res => {
+    const dl = $('dlg'); dl.hidden = false;
+    $('dName').textContent = name || '';
+    const fc = $('face');
+    if (face) { fc.hidden = false; drawFace(fc, face); } else fc.hidden = true;
+    const el = $('dText'); el.textContent = '';
+    let i = 0, done = false;
+    $('dNext').style.visibility = 'hidden';
+    const iv = setInterval(() => {
+      i += 2; el.textContent = text.slice(0, i);
+      if (i % 4 === 0 && name) SFX.blip();
+      if (i >= text.length) finish();
+    }, 33);
+    function finish() { clearInterval(iv); el.textContent = text; done = true; $('dNext').style.visibility = 'visible'; }
+    modal = { dlg: 1, onKey(k) {
+      if (k !== 'a' && k !== 'b') return;
+      if (!done) { finish(); return; }
+      modal = null; dl.hidden = true; res();
+    } };
+  });
+}
+// 여러 줄을 한 번에: [['이름','대사','얼굴'], ...] 또는 '이름|대사'
+async function talk(lines) { for (const l of lines) await say(l[0], l[1], l[2]); }
+
+// 목록 선택: items = [{label, sub, right, off}] 또는 문자열. 취소(b) 가능하면 -1
+function listMenu(items, opt = {}) {
+  items = items.map(it => typeof it === 'string' ? { label: it } : it);
+  if (AUTO()) {
+    const r = AUTO().choose ? AUTO().choose(items.map(i => i.label), opt.title || '', opt.tag || '', items) : 0;
+    AUTO().log && AUTO().log.push('[선택] ' + (opt.title || '') + ' → ' + (r >= 0 && items[r] ? items[r].label : '취소'));
+    return Promise.resolve(r);
+  }
+  return new Promise(res => {
+    const L = $('list');
+    L.className = opt.cls || (opt.center ? 'center' : '');
+    if (opt.bottom != null) L.style.bottom = opt.bottom + 'px'; else L.style.bottom = '';
+    L.hidden = false; L.innerHTML = '';
+    if (opt.title) { const t = document.createElement('div'); t.className = 'lt'; t.textContent = opt.title; L.appendChild(t); }
+    let cur = Math.max(0, items.findIndex(i => !i.off)); if (opt.start != null) cur = opt.start;
+    const els = items.map((it, i) => {
+      const d = document.createElement('div'); d.className = 'it' + (it.off ? ' off' : '');
+      const l = document.createElement('div'); l.className = 'l'; l.textContent = it.label;
+      if (it.sub) { const s = document.createElement('small'); s.textContent = it.sub; l.appendChild(s); }
+      d.appendChild(l);
+      if (it.right) { const r = document.createElement('span'); r.className = 'r'; r.textContent = it.right; d.appendChild(r); }
+      d.addEventListener('pointerenter', () => { cur = i; draw(); });
+      d.addEventListener('click', () => { cur = i; choose(); });
+      L.appendChild(d); return d;
+    });
+    function draw() { els.forEach((e, i) => e.classList.toggle('on', i === cur)); if (els[cur]) els[cur].scrollIntoView({ block: 'nearest' }); if (opt.onMove) opt.onMove(cur); }
+    function close(v) { modal = prev; L.hidden = true; res(v); }
+    function choose() { if (items[cur] && items[cur].off) { SFX.no(); return; } SFX.sel(); close(cur); }
+    const prev = modal;
+    modal = { onKey(k) {
+      if (k === 'up') { cur = (cur - 1 + items.length) % items.length; SFX.blip(); draw(); }
+      else if (k === 'down') { cur = (cur + 1) % items.length; SFX.blip(); draw(); }
+      else if (k === 'a') choose();
+      else if (k === 'b' && opt.cancel !== false) { SFX.blip(); close(-1); }
+    } };
+    draw();
+  });
+}
+async function ask(name, text, opts, face, tag) {
+  if (AUTO()) { await say(name, text, face); return listMenu(opts, { cancel: false, title: text, tag }); }
+  const dl = $('dlg'); dl.hidden = false;
+  $('dName').textContent = name || ''; $('dText').textContent = text; $('dNext').style.visibility = 'hidden';
+  const fc = $('face'); if (face) { fc.hidden = false; drawFace(fc, face); } else fc.hidden = true;
+  const r = await listMenu(opts, { cancel: false, tag });
+  dl.hidden = true;
+  return r;
+}
+function card(kicker, title, sub) {
+  if (AUTO()) { AUTO().log && AUTO().log.push('[장면] ' + kicker + ' ' + title); return Promise.resolve(); }
+  return new Promise(res => {
+    const c = $('card'); c.hidden = false;
+    c.innerHTML = '';
+    const a = document.createElement('div'); a.className = 'k'; a.textContent = kicker;
+    const b = document.createElement('div'); b.className = 'h'; b.textContent = title;
+    const s = document.createElement('div'); s.className = 's'; s.textContent = sub || '';
+    const n = document.createElement('div'); n.style.cssText = 'margin-top:18px;color:#666;font-size:12px'; n.textContent = '▼';
+    c.append(a, b, s, n);
+    const t0 = Date.now();
+    const prev = modal;
+    const go = () => { if (Date.now() - t0 < 500) return; c.hidden = true; c.onclick = null; modal = prev; res(); };
+    c.onclick = go;
+    modal = { onKey(k) { if (k === 'a' || k === 'b') go(); } };
+  });
+}
+function fade(on) { $('fade').style.opacity = on ? 1 : 0; return sleep(380); }
+
+// ---------- 상태 ----------
+function mkMember(id, lv) {
+  const d = PDEF[id];
+  const m = { id, n: d.n, lv: 1, xp: 0, mhp: d.hp, mep: d.ep, atk: d.atk, def: d.def, spd: d.spd };
+  for (let i = 1; i < (lv || 1); i++) grow(m);
+  m.hp = m.mhp; m.ep = m.mep;
+  return m;
+}
+function grow(m) {
+  const g = PDEF[m.id].g; m.lv++;
+  m.mhp += g.hp; m.mep += g.ep; m.atk += g.atk; m.def += g.def; m.spd += g.spd;
+}
+const needXp = lv => 8 + lv * lv * 4;
+function skillsOf(m) { return PDEF[m.id].skills.filter(s => s[1] <= m.lv || (s[0] === 'firstq' && G.frag >= 5)).map(s => s[0]); }
+function party() { return G.party; }
+function member(id) { return G.party.find(m => m.id === id); }
+function addMember(id) { if (member(id)) return; const lv = Math.max(1, G.party[0].lv - (id === 'pico' ? 0 : 0)); G.party.push(mkMember(id, lv)); }
+function newState() {
+  return { v: 1, map: 'hospital', x: 2, y: 2, dir: 0, flags: {}, items: { jelly: 2 }, score: 0, emp: 0, frag: 0, talks: 0, quest: '', ch: 0,
+    party: [mkMember('doha', 1)], time: 0, steps: 0, diff: 'normal', ends: [] };
+}
+function give(k, n = 1, quiet) {
+  G.items[k] = (G.items[k] || 0) + n;
+  if (G.items[k] <= 0) delete G.items[k];
+  if (!quiet && n > 0) { SFX.item(); toast(ITEMS[k].n + (n > 1 ? ' ×' + n : '') + ' 획득'); }
+}
+function has(k) { return (G.items[k] || 0) > 0; }
+function addScore(n, why) { G.score = Math.max(0, G.score + n); hud(); if (why) toast((n >= 0 ? '시민 점수 +' : '시민 점수 ') + n + ' · ' + why); }
+function addEmp(n, why) { G.emp += n; if (why && !AUTO()) toast('♥ 마음이 통했다 · ' + why); }
+function setQuest(q) { G.quest = q; hud(); }
+function hud() {
+  if (!G) return;
+  const m = MAPS[G.map];
+  $('hLoc').textContent = m ? m.name : '';
+  $('hQuest').textContent = G.quest ? '▸ ' + G.quest : '';
+  $('hScore').textContent = '점수 ' + G.score;
+}
+
+// ---------- 지도 ----------
+const curMap = () => MAPS[G.map];
+function tileAt(m, x, y) {
+  if (x < 0 || y < 0 || x >= m.w || y >= m.h) return 'X';
+  const ch = m.grid[y][x];
+  return m.dyn ? m.dyn(x, y, ch) : ch;
+}
+function npcsOf(m) { return m.npcs.filter(n => !n.show || n.show()); }
+function npcAt(m, x, y) { return npcsOf(m).find(n => n.x === x && n.y === y); }
+function walkable(m, x, y) {
+  const ch = tileAt(m, x, y);
+  const t = TILES[ch];
+  if (!t || !t.walk) return false;
+  if (npcAt(m, x, y)) return false;
+  return true;
+}
+const DX = [0, 1, 0, -1], DY = [1, 0, -1, 0];
+function placeFols() {
+  RT.fols = [];
+  const ids = [];
+  if (F().pico && !F().picoAway) ids.push('pico');
+  if (F().harinFollow) ids.push('harin');
+  ids.forEach(id => RT.fols.push({ id, x: G.x, y: G.y, px: G.x, py: G.y, dir: G.dir }));
+}
+async function warpTo(map, x, y, dir, quiet) {
+  if (!quiet) { SFX.door(); await fade(1); }
+  G.map = map; G.x = x; G.y = y; if (dir != null) G.dir = dir;
+  RT.mv = null; RT.encLeft = encRoll();
+  placeFols();
+  const m = curMap();
+  if (m.bgm && !RT.keepBgm) bgm(F().night && map === 'plaza' ? 'core' : m.bgm);
+  hud();
+  if (!quiet) await fade(0);
+  if (!quiet) onWarp();
+  if (m.onEnter) await runScript(m.onEnter);
+  if (!quiet && G.map === map) await checkTrig();
+}
+function encRoll() { const m = MAPS[G.map]; if (!m || !m.enc) return 99; return Math.round(rnd(m.enc.rate[0], m.enc.rate[1])); }
+
+async function runScript(fn) {
+  const gen = RT.gen;
+  RT.busy++;
+  try { await fn(); }
+  catch (e) { if (!(e && e.message === '__abort')) { console.error(e); if (AUTO()) { AUTO().errors = AUTO().errors || []; AUTO().errors.push(String(e && e.stack || e)); } } }
+  finally { if (RT.gen === gen) RT.busy = Math.max(0, RT.busy - 1); hud(); }
+}
+
+function tryStep(d) {
+  G.dir = d;
+  const m = curMap();
+  const nx = G.x + DX[d], ny = G.y + DY[d];
+  if (!walkable(m, nx, ny)) return false;
+  RT.mv = { fx: G.x, fy: G.y, tx: nx, ty: ny, p: 0 };
+  let px = G.x, py = G.y;
+  RT.fols.forEach(f => { const ox = f.x, oy = f.y; f.px = ox; f.py = oy; if (ox !== px || oy !== py) { f.dir = px > ox ? 1 : px < ox ? 3 : py > oy ? 0 : 2; } f.x = px; f.y = py; px = ox; py = oy; });
+  return true;
+}
+async function afterStep() {
+  G.steps++;
+  const m = curMap();
+  const w = m.warps.find(w => w.x === G.x && w.y === G.y);
+  if (w) {
+    if (w.cond && !w.cond()) { await runScript(async () => { if (w.msg) await say('', w.msg); }); stepBack(); return; }
+    await runScript(() => warpTo(w.to, w.tx, w.ty, w.dir));
+    return;
+  }
+  if (await checkTrig()) return;
+  if (m.enc && !F().noEnc && !(m.encCond && !m.encCond())) {
+    RT.encLeft--;
+    if (RT.encLeft <= 0) {
+      RT.encLeft = encRoll();
+      await runScript(() => battle(pick(m.enc.groups), { random: 1 }));
+    }
+  }
+}
+async function checkTrig() {
+  const m = curMap();
+  for (const t of m.trig) {
+    if (G.x >= t.x && G.x < t.x + (t.w || 1) && G.y >= t.y && G.y < t.y + (t.h || 1) && (!t.cond || t.cond())) {
+      await runScript(t.run);
+      return true;
+    }
+  }
+  return false;
+}
+function stepBack() {
+  const d = (G.dir + 2) % 4;
+  const nx = G.x + DX[d], ny = G.y + DY[d];
+  if (walkable(curMap(), nx, ny)) { G.x = nx; G.y = ny; }
+  G.dir = d;
+  placeFols();
+}
+async function interact() {
+  const m = curMap();
+  let fx = G.x + DX[G.dir], fy = G.y + DY[G.dir];
+  let n = npcAt(m, fx, fy);
+  if (!n && tileAt(m, fx, fy) === 'c') { n = npcAt(m, fx + DX[G.dir], fy + DY[G.dir]); }
+  if (n) {
+    if (n.face !== false) n.dir = (G.dir + 2) % 4;
+    if (n.talk) await runScript(n.talk);
+    return;
+  }
+  const key = fx + ',' + fy;
+  if (m.ev[key]) { await runScript(m.ev[key]); return; }
+  const ch = tileAt(m, fx, fy);
+  if (ch === 'o') { await runScript(() => openChest(m, fx, fy)); return; }
+  if (ch === 'S') { await runScript(savePoint); return; }
+  if (ch === 'm') { await runScript(async () => say('', pick(KIOSK_LINES))); return; }
+  if (ch === 'k') { await runScript(async () => say('', '잠겨 있다.')); return; }
+  if (ch === 'h') { await runScript(async () => say('', '광고판이 반짝인다. "당신에게 딱 맞는 오늘의 행복, 추천 완료!"')); return; }
+}
+const KIOSK_LINES = [
+  '단말기: "오늘의 추천 — 점심: 두부 비빔밥(만족도 예측 87%)."',
+  '단말기: "이음이 오늘 결정한 일 3,412,908건. 불만 접수 0건."',
+  '단말기: "걷기 좋은 날입니다. 추천 경로를 따라가시면 기분이 4% 좋아집니다."',
+  '단말기: "시민 여러분, 고민하지 마세요. 고민은 이음이 합니다."',
+  '단말기: "오늘의 문장: 선택은 피로를 낳고, 추천은 휴식을 낳습니다."'
+];
+async function openChest(m, x, y) {
+  const k = 'chest_' + m.id + '_' + x + '_' + y;
+  if (F()[k]) { await say('', '비어 있다.'); return; }
+  F()[k] = 1;
+  const it = m.chests[x + ',' + y];
+  if (it === 'frag') { await getFrag(); return; }
+  if (it) { give(it); await say('', jo(ITEMS[it].n, '을를') + ' 찾았다.'); }
+}
+async function getFrag() {
+  G.frag++;
+  SFX.item();
+  await say('', '빛나는 조각을 주웠다. 기억 조각 (' + G.frag + '/5)');
+  if (F().pico) await say('피코', FRAG_LINES[G.frag - 1] || '...', 'pico');
+  if (G.frag === 5 && member('pico')) { await say('', '피코가 새 기술 「첫 번째 질문」을 떠올렸다!'); }
+}
+const FRAG_LINES = [
+  '삐. 이 조각… 제 안에 쏙 들어가요. "시제품 P-1C0, 첫 부팅." 누가 저를 처음 켰을 때의 기록이에요.',
+  '"피코야, 넌 대답하는 기계가 아니라 질문하는 기계야." …이 목소리, 어디서 들었더라.',
+  '기록: 2044년 겨울. 누가 밤새 저한테 "왜?"라고 말하는 법을 가르쳤어요. 백 번쯤.',
+  '"이음은 답을 잘해. 그래서 질문할 친구가 필요해." …도하 씨, 이거 도하 씨 목소리예요.',
+  '다 모였어요. 저를 만든 사람은 도하 씨예요. 칠 년 동안 잊고 있었네요, 우리 둘 다.'
+];
+async function savePoint() {
+  party().forEach(p => { p.hp = p.mhp; p.ep = p.mep; });
+  SFX.heal();
+  await say('', '회복 단말기에 손을 댔다. 모두 기운을 되찾았다.');
+  const r = await listMenu(['저장하기', '그냥 두기'], { title: '저장할까요?' });
+  if (r === 0) await saveMenu();
+}
+
+// ---------- 저장 ----------
+function slotInfo(s) { const d = store.get('slot' + s); if (!d) return null; return d; }
+function writeSlot(s) {
+  const d = { G: clone(G), at: Date.now(), where: MAPS[G.map].name, ch: G.ch, lv: G.party[0].lv };
+  const ok = store.set('slot' + s, d);
+  store.set('last', s);
+  return ok;
+}
+function fmtTime(sec) { const m = Math.floor(sec / 60); return Math.floor(m / 60) + '시간 ' + (m % 60) + '분'; }
+function slotLabel(s) {
+  const d = slotInfo(s);
+  const name = s === 'auto' ? '자동 저장' : '슬롯 ' + s;
+  if (!d) return { label: name, sub: '비어 있음' };
+  return { label: name + ' · ' + CH_NAMES[d.ch], sub: d.where + ' · Lv' + d.lv + ' · ' + fmtTime(d.G.time) };
+}
+async function saveMenu() {
+  const r = await listMenu([1, 2, 3].map(slotLabel), { title: '어디에 저장할까요?' });
+  if (r < 0) return;
+  if (writeSlot(r + 1)) { SFX.ok(); toast('슬롯 ' + (r + 1) + '에 저장했어요'); }
+  else { SFX.no(); toast('저장하지 못했어요 (브라우저 저장소를 쓸 수 없음)'); }
+}
+function autoSave() { if (G) writeSlot('auto'); }
+async function loadSlot(s) {
+  const d = slotInfo(s); if (!d) return false;
+  G = clone(d.G);
+  // 옛 저장에 없는 값 채우기
+  G.flags = G.flags || {}; G.items = G.items || {}; G.frag = G.frag || 0;
+  await startField();
+  return true;
+}
+const CH_NAMES = ['서장', '1장', '2장', '3장', '4장', '5장', '결말'];
+
+// ---------- 필드 메뉴 ----------
+async function fieldMenu() {
+  let toTitle = 0;
+  await runScript(async () => {
+    while (true) {
+      const r = await listMenu(['동료 상태', '도구', '기억 조각 ' + G.frag + '/5', '저장', '설정', '타이틀로'].concat(F().pico && !F().picoAway ? ['피코에게 묻기'] : []), { title: CH_NAMES[G.ch] + ' · 시민 점수 ' + G.score });
+      if (r < 0) return;
+      if (r === 0) await statusView();
+      if (r === 1) await itemMenu(false);
+      if (r === 2) await say('', G.frag ? '모은 기억 조각: ' + G.frag + '/5\n' + FRAG_LINES.slice(0, G.frag).map((l, i) => (i + 1) + '. ' + l.slice(0, 26) + '…').join('\n') : '아직 기억 조각이 없다. 어딘가 빛나는 것이 숨어 있을지도.');
+      if (r === 3) { if (F().noSave) await say('', '지금은 저장할 수 없다.'); else await saveMenu(); }
+      if (r === 4) await settings();
+      if (r === 5) { const c = await listMenu(['돌아가기', '타이틀로 (저장하지 않은 진행은 사라져요)'], { title: '타이틀로 갈까요?' }); if (c === 1) { toTitle = 1; return; } }
+      if (r === 6) { await picoHint(); return; }
+    }
+  });
+  if (toTitle) title();
+}
+async function settings() {
+  while (true) {
+    const r = await listMenu([
+      { label: '소리: ' + (SND.on ? '켜짐' : '꺼짐') },
+      { label: '난이도: ' + (G.diff === 'easy' ? '여유' : '보통'), sub: '여유는 적이 약해져요' },
+      { label: '닫기' }], { title: '설정' });
+    if (r === 0) setSound(!SND.on);
+    else if (r === 1) G.diff = G.diff === 'easy' ? 'normal' : 'easy';
+    else return;
+  }
+}
+function statusView() {
+  return new Promise(res => {
+    const M = $('menu'); M.hidden = false;
+    const box = document.createElement('div'); box.className = 'box';
+    const h = document.createElement('h2'); h.textContent = '동료 상태'; box.appendChild(h);
+    party().forEach(m => {
+      const st = document.createElement('div'); st.className = 'stats';
+      const rows = [['이름', m.n + ' Lv' + m.lv], ['체력', m.hp + ' / ' + m.mhp], ['에너지', m.ep + ' / ' + m.mep], ['공격 / 방어 / 속도', Math.round(m.atk) + ' / ' + Math.round(m.def) + ' / ' + Math.round(m.spd)], ['다음 레벨까지', (needXp(m.lv) - m.xp) + ' 경험'], ['기술', skillsOf(m).map(s => SKILLS[s].n).join(', ')]];
+      rows.forEach(([a, b]) => { const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; st.append(x, y); });
+      box.appendChild(st);
+    });
+    const p = document.createElement('p'); p.textContent = '플레이 시간 ' + fmtTime(G.time) + ' · 대화로 끝낸 싸움 ' + G.talks + '번'; box.appendChild(p);
+    const b = document.createElement('p'); b.textContent = '[확인]을 누르면 닫혀요'; box.appendChild(b);
+    M.innerHTML = ''; M.appendChild(box);
+    const prev = modal;
+    const close = () => { M.hidden = true; M.onclick = null; modal = prev; res(); };
+    M.onclick = close;
+    modal = { onKey(k) { if (k === 'a' || k === 'b') close(); } };
+    if (AUTO()) close();
+  });
+}
+async function itemMenu(inBattle) {
+  while (true) {
+    const keys = Object.keys(G.items).filter(k => G.items[k] > 0);
+    if (!keys.length) { await say('', '가진 도구가 없다.'); return null; }
+    const r = await listMenu(keys.map(k => ({ label: ITEMS[k].n, sub: ITEMS[k].d, right: ITEMS[k].key ? '중요' : '×' + G.items[k], off: !!ITEMS[k].key })), { title: '도구' });
+    if (r < 0) return null;
+    const k = keys[r], it = ITEMS[k];
+    let tgt = null;
+    if (!it.healAll) {
+      const t = await listMenu(party().map(m => ({ label: m.n, right: m.hp + '/' + m.mhp + ' · ' + m.ep + '/' + m.mep, off: it.revive ? m.hp > 0 : (m.hp <= 0 || (it.heal && m.hp >= m.mhp) || (it.ep && m.ep >= m.mep)) })), { title: '누구에게?' });
+      if (t < 0) continue;
+      tgt = party()[t];
+    }
+    if (inBattle) return { k, tgt };
+    useItem(k, tgt);
+    SFX.heal();
+    await say('', jo(it.n, '을를') + ' 썼다.');
+  }
+}
+function useItem(k, tgt) {
+  const it = ITEMS[k]; give(k, -1, true);
+  const heal = (m, n) => { m.hp = Math.min(m.mhp, m.hp + n); };
+  if (it.healAll) party().forEach(m => { if (m.hp > 0) heal(m, it.healAll); });
+  if (it.heal && tgt.hp > 0) heal(tgt, it.heal);
+  if (it.ep && tgt.hp > 0) tgt.ep = Math.min(tgt.mep, tgt.ep + it.ep);
+  if (it.revive && tgt.hp <= 0) tgt.hp = Math.ceil(tgt.mhp * it.revive);
+}
+async function shop(list, title) {
+  while (true) {
+    const r = await listMenu(list.map(k => ({ label: ITEMS[k].n, sub: ITEMS[k].d + ' (가진 것 ' + (G.items[k] || 0) + ')', right: ITEMS[k].price + '점', off: G.score < ITEMS[k].price })).concat([{ label: '그만 사기' }]), { title: (title || '매점') + ' · 내 점수 ' + G.score });
+    if (r < 0 || r === list.length) return;
+    const k = list[r];
+    G.score -= ITEMS[k].price; give(k, 1, true); SFX.item(); hud();
+    toast(ITEMS[k].n + ' 구입');
+  }
+}
+
+// ---------- 그리기 ----------
+function cam() {
+  const m = curMap();
+  let px = G.x, py = G.y;
+  if (RT.mv) { px = RT.mv.fx + (RT.mv.tx - RT.mv.fx) * RT.mv.p; py = RT.mv.fy + (RT.mv.ty - RT.mv.fy) * RT.mv.p; }
+  let cx = px * TS + 8 - cv.width / 2, cy = py * TS + 8 - cv.height / 2;
+  if (m.w * TS <= cv.width) cx = (m.w * TS - cv.width) / 2; else cx = Math.max(0, Math.min(m.w * TS - cv.width, cx));
+  if (m.h * TS <= cv.height) cy = (m.h * TS - cv.height) / 2; else cy = Math.max(0, Math.min(m.h * TS - cv.height, cy));
+  return { cx: Math.round(cx), cy: Math.round(cy), px, py };
+}
+function tileVar(m, x, y, ch) {
+  if (ch === 'o' && F()['chest_' + m.id + '_' + x + '_' + y]) return 9;
+  if (ch === 'x' && m.swOn && m.swOn(x, y)) return 9;
+  return hash(x, y) % 16;
+}
+function drawField() {
+  const m = curMap();
+  const { cx, cy, px, py } = cam();
+  let sx = 0, sy = 0;
+  if (RT.shake > 0) { sx = (Math.random() * 4 - 2) | 0; sy = (Math.random() * 4 - 2) | 0; }
+  ctx.fillStyle = '#07080c'; ctx.fillRect(0, 0, cv.width, cv.height);
+  const fr = Math.floor(RT.t * 2) % 2;
+  const x0 = Math.floor(cx / TS) - 1, y0 = Math.floor(cy / TS) - 1;
+  for (let y = y0; y <= y0 + VH + 2; y++) for (let x = x0; x <= x0 + VW + 2; x++) {
+    if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue;
+    const ch = tileAt(m, x, y);
+    ctx.drawImage(tileImg(ch, tileVar(m, x, y, ch), fr, m), x * TS - cx + sx, y * TS - cy + sy);
+  }
+  // 인물
+  const list = [];
+  npcsOf(m).forEach(n => {
+    let nx = n.x, ny = n.y;
+    if (n.mv) { nx = n.mv.fx + (n.x - n.mv.fx) * n.mv.p; ny = n.mv.fy + (n.y - n.mv.fy) * n.mv.p; }
+    const moving = n.mv || n.bob;
+    list.push({ id: n.spr, x: nx, y: ny, dir: n.dir || 0, fr: moving ? (Math.floor(RT.t * 6) % 2 ? 1 : 2) : (n.spr === 'pico' || n.spr === 'holo' || n.spr === 'nurse' ? fr : 0) });
+  });
+  const walkFr = RT.mv ? (RT.mv.p < .5 ? 1 : 2) : 0;
+  RT.fols.forEach(f => {
+    const p = RT.mv ? RT.mv.p : 1;
+    const fx = f.px + (f.x - f.px) * p, fy = f.py + (f.y - f.py) * p;
+    if (Math.abs(fx - px) < .01 && Math.abs(fy - py) < .01 && !RT.mv) return; // 같은 칸이면 숨김
+    list.push({ id: f.id, x: fx, y: fy, dir: f.dir, fr: f.id === 'pico' ? fr : walkFr, fol: 1 });
+  });
+  list.push({ id: 'doha', x: px, y: py, dir: G.dir, fr: walkFr });
+  list.sort((a, b) => a.y - b.y || (a.fol ? -1 : 1));
+  list.forEach(s => ctx.drawImage(spr(s.id, s.dir, s.fr), Math.round(s.x * TS - cx + sx), Math.round(s.y * TS - cy + sy - 2)));
+  // 밤
+  const dk = typeof m.dark === 'function' ? m.dark() : m.dark;
+  if (dk || (F().night && m.id === 'plaza')) {
+    ctx.fillStyle = dk || 'rgba(12,16,48,.55)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let y = y0; y <= y0 + VH + 2; y++) for (let x = x0; x <= x0 + VW + 2; x++) {
+      const ch = tileAt(m, x, y);
+      if (ch === 'L' || ch === 'n' || ch === 'h' || ch === 'm') {
+        const gx = x * TS - cx + 8, gy = y * TS - cy + 6;
+        const gr = ctx.createRadialGradient(gx, gy, 2, gx, gy, 28);
+        gr.addColorStop(0, ch === 'n' ? 'rgba(255,190,90,.35)' : ch === 'h' ? 'rgba(80,220,230,.3)' : 'rgba(255,240,180,.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gr; ctx.fillRect(gx - 28, gy - 28, 56, 56);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (m.tint) { ctx.fillStyle = m.tint; ctx.fillRect(0, 0, cv.width, cv.height); }
+  if (F().scored && (m.id === 'plaza' || m.id === 'tower2' || m.id === 'tower3' || m.id === 'core')) {
+    ctx.fillStyle = 'rgba(255,90,160,.10)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = 'rgba(255,207,90,.5)';
+    for (let i = 0; i < 6; i++) { const yy = ((RT.t * 30 + i * 40) % (cv.height + 20)) - 10; ctx.fillRect(0, yy, cv.width, 1); }
+  }
+  if (RT.flash > 0) { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, RT.flash) + ')'; ctx.fillRect(0, 0, cv.width, cv.height); }
+}
+
+// ---------- 갱신 ----------
+function update(dt) {
+  RT.t += dt;
+  if (G && RT.mode !== 'title') G.time += dt;
+  if (RT.shake > 0) RT.shake -= dt;
+  if (RT.flash > 0) RT.flash -= dt * 2;
+  if (RT.mode === 'field' && G) {
+    const m = curMap();
+    m.npcs.forEach(n => { if (n.mv) { n.mv.p += dt / .2; if (n.mv.p >= 1) { n.mv = null; if (n.mvDone) { const f = n.mvDone; n.mvDone = null; f(); } } } });
+    if (RT.mv) {
+      RT.mv.p += dt / .17;
+      if (RT.mv.p >= 1) {
+        G.x = RT.mv.tx; G.y = RT.mv.ty; RT.mv = null;
+        if (RT.mvDone) { const f = RT.mvDone; RT.mvDone = null; f(); }
+        else afterStep().then(() => { if (!RT.busy && !modal) continueWalk(); });
+        return;
+      }
+    } else if (!RT.busy && !modal) continueWalk();
+    // 돌아다니는 사람들
+    if (!RT.busy && !modal) npcsOf(m).forEach(n => {
+      if (!n.wander || n.mv) return;
+      n.wt = (n.wt || rnd(1.5, 4)) - dt;
+      if (n.wt > 0) return;
+      n.wt = rnd(1.5, 4.5);
+      const d = (Math.random() * 4) | 0;
+      n.hx = n.hx == null ? n.x : n.hx; n.hy = n.hy == null ? n.y : n.hy;
+      const nx = n.x + DX[d], ny = n.y + DY[d];
+      n.dir = d;
+      if (Math.abs(nx - n.hx) > 2 || Math.abs(ny - n.hy) > 2) return;
+      if (!walkable(m, nx, ny) || (nx === G.x && ny === G.y) || RT.fols.some(f => f.x === nx && f.y === ny) || m.warps.some(w => w.x === nx && w.y === ny)) return;
+      n.mv = { fx: n.x, fy: n.y, p: 0 }; n.x = nx; n.y = ny;
+    });
+  }
+}
+function continueWalk() {
+  const d = curDir();
+  if (d >= 0 && RT.mode === 'field' && !RT.busy && !modal) { if (!tryStep(d)) { G.dir = d; } }
+}
+let lastT = 0;
+function frame(t) {
+  const dt = Math.min(.05, (t - lastT) / 1000 || 0); lastT = t;
+  if (!window.__manual) { update(dt); render(); }
+  requestAnimationFrame(frame);
+}
+function render() {
+  if (RT.mode === 'field' && G) drawField();
+  else if (RT.mode === 'battle') drawBattle();
+  else if (RT.mode === 'title') drawTitleBg();
+}
+
+// 연출용 이동 (스크립트 안에서)
+function walkNpc(n, dirs) {
+  return (async () => {
+    for (const d of dirs) {
+      n.dir = d;
+      const nx = n.x + DX[d], ny = n.y + DY[d];
+      if (AUTO()) { n.x = nx; n.y = ny; continue; }
+      await new Promise(r => { n.mv = { fx: n.x, fy: n.y, p: 0 }; n.x = nx; n.y = ny; n.mvDone = r; });
+    }
+  })();
+}
+function walkMe(dirs) {
+  return (async () => {
+    for (const d of dirs) {
+      G.dir = d;
+      const nx = G.x + DX[d], ny = G.y + DY[d];
+      if (AUTO()) { G.x = nx; G.y = ny; placeFols(); continue; }
+      await new Promise(r => { RT.mvDone = r; RT.mv = { fx: G.x, fy: G.y, tx: nx, ty: ny, p: 0 }; let px = G.x, py = G.y; RT.fols.forEach(f => { const ox = f.x, oy = f.y; f.px = ox; f.py = oy; f.x = px; f.y = py; px = ox; py = oy; }); });
+    }
+  })();
+}
+function npcById(id, map) { return MAPS[map || G.map].npcs.find(n => n.id === id); }
+function face(n, d) { if (n) n.dir = d; }
+
+// ---------- 전투 ----------
+function eStat(k) {
+  const e = clone(ENEMIES[k]); e.k = k;
+  if (G.diff === 'easy') { e.hp = Math.round(e.hp * .72); e.atk = Math.round(e.atk * .85); }
+  if (F().soldKey && (k === 'nungeum' || k === 'nungeum2')) { e.hp = Math.round(e.hp * 1.1); e.atk += 1; }
+  if (party().length < 3 && (k === 'kang' || k === 'nungeum' || k === 'nungeum2')) { e.hp = Math.round(e.hp * .62); e.atk -= 2; }
+  e.mhp = e.hp; e.st = {}; e.flash = 0; e.dead = 0;
+  return e;
+}
+function battleBg() {
+  const s = curMap().style;
+  return { station: ['#2a2620', '#151310'], metal: ['#1b2234', '#0c0f18'], village: ['#3a2c1c', '#1a140c'], in: ['#3a3446', '#1a1722'] }[s] || ['#3a4a5e', '#1a2230'];
+}
+async function battle(group, opt = {}) {
+  const snap = clone(party());
+  const prevMode = RT.mode, prevTune = SND.tune;
+  RT.mode = 'battle';
+  bgm(opt.boss || group.some(k => ENEMIES[k].boss) ? 'boss' : 'battle');
+  if (!AUTO()) { SFX.enc(); RT.flash = 1; }
+  RT.retries = 0;
+  while (true) {
+    const res = await battleRun(group, opt);
+    if (res !== 'lose') {
+      RT.mode = prevMode; $('bui').hidden = true; $('bmsg').hidden = true;
+      bgm(prevTune); hud();
+      return res;
+    }
+    bmsg('모두 쓰러졌다…');
+    await bwait(1200);
+    const r = await listMenu(['이 싸움 다시 하기', '마지막 저장에서 이어하기', '타이틀로'], { title: '쓰러지고 말았다', cancel: false, center: true });
+    if (r === 0) { G.party = clone(snap); party().forEach(m => { m.hp = m.mhp; m.ep = m.mep; m.st = {}; }); RT.retries = (RT.retries || 0) + 1; if (RT.retries === 2 && G.diff !== 'easy') { const c = await listMenu(['이대로 다시', '난이도를 여유로 바꾸고 다시'], { title: '두 번 쓰러졌어요', center: true, cancel: false, tag: 'easy' }); if (c === 1) G.diff = 'easy'; } continue; }
+    $('bui').hidden = true; $('bmsg').hidden = true;
+    const last = store.get('last');
+    RT.gen++; RT.busy = 0; RT.b = null;
+    if (r === 1 && last != null && slotInfo(last)) setTimeout(() => { resetWorld(); loadSlot(last); }, 0);
+    else setTimeout(title, 0);
+    throw new Error('__abort');
+  }
+}
+function bmsg(t) { const b = $('bmsg'); b.hidden = false; b.textContent = t; if (AUTO() && AUTO().blog) AUTO().blog.push(t); }
+function bwait(ms) {
+  if (AUTO()) return Promise.resolve();
+  return new Promise(res => {
+    const prev = modal; let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(tm); modal = prev; res(); };
+    const tm = setTimeout(fin, ms);
+    modal = { onKey(k) { if (k === 'a' || k === 'b') fin(); } };
+  });
+}
+function drawParty(active) {
+  const P = $('bparty'); P.innerHTML = '';
+  party().forEach(m => {
+    const r = document.createElement('div'); r.className = 'pm' + (m === active ? ' on' : '') + (m.hp <= 0 ? ' dead' : '');
+    const n = document.createElement('div'); n.textContent = m.n + ' ' + m.lv;
+    const h = document.createElement('div'); h.innerHTML = '<div class="bar"><i></i></div><span></span>'; h.querySelector('i').style.width = (100 * m.hp / m.mhp) + '%'; h.querySelector('span').textContent = '체력 ' + m.hp + '/' + m.mhp;
+    const e = document.createElement('div'); e.innerHTML = '<div class="bar ep"><i></i></div><span></span>'; e.querySelector('i').style.width = (100 * m.ep / m.mep) + '%'; e.querySelector('span').textContent = '에너지 ' + m.ep + '/' + m.mep;
+    r.append(n, h, e); P.appendChild(r);
+  });
+}
+function drawBattle() {
+  const B = RT.b; if (!B) return;
+  const [c1, c2] = B.bg;
+  const gr = ctx.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, cv.width, cv.height);
+  const hz = Math.round(cv.height * .42), base = Math.round(cv.height * .5) + 24;
+  ctx.fillStyle = 'rgba(255,255,255,.06)';
+  for (let i = 0; i < 10; i++) { const y = hz + i * i * 2.2; if (y < cv.height) ctx.fillRect(0, y, cv.width, 1); }
+  for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(cv.width / 2 + i * 12, hz); ctx.lineTo(cv.width / 2 + i * 60, cv.height); ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.stroke(); }
+  const live = B.en;
+  const n = live.length;
+  live.forEach((e, i) => {
+    if (e.gone) return;
+    const big = e.boss ? 3 : 2;
+    const w = 32 * big;
+    const x = Math.round(cv.width / 2 + (i - (n - 1) / 2) * Math.min(80, cv.width / n) - w / 2);
+    const y = Math.round((e.boss ? base - 4 : base) - w + Math.sin(RT.t * 2 + i) * 2);
+    e.sx = x + w / 2; e.sy = y + w / 2;
+    if (e.dead) { ctx.globalAlpha = Math.max(0, e.fadeOut || 0); }
+    if (e.flash > 0 && Math.floor(RT.t * 20) % 2) { ctx.globalAlpha *= .3; }
+    ctx.drawImage(enemyArt(e.art), x, y, w, w);
+    ctx.globalAlpha = 1;
+    if (!e.dead) {
+      ctx.fillStyle = '#000'; ctx.fillRect(x + w / 2 - 20, y + w + 2, 40, 4);
+      ctx.fillStyle = e.hp / e.mhp > .3 ? '#5be37a' : '#ff6b6b'; ctx.fillRect(x + w / 2 - 19, y + w + 3, 38 * Math.max(0, e.hp / e.mhp), 2);
+      if (B.sel === e) { ctx.fillStyle = '#5fe3d0'; ctx.fillRect(x + w / 2 - 3, y - 8 + (Math.floor(RT.t * 4) % 2), 6, 4); }
+      if (e.st.stun) { ctx.fillStyle = '#ffcf5a'; ctx.font = '8px sans-serif'; ctx.fillText('z', x + w - 6, y + 6); }
+    }
+    if (e.fadeOut > 0 && e.dead) e.fadeOut -= .03;
+    if (e.flash > 0) e.flash -= .03;
+  });
+  B.pops = B.pops.filter(p => p.t > 0);
+  B.pops.forEach(p => { p.t -= .02; ctx.font = 'bold 10px monospace'; ctx.fillStyle = '#000'; ctx.fillText(p.s, p.x + 1, p.y - (1 - p.t) * 18 + 1); ctx.fillStyle = p.c; ctx.fillText(p.s, p.x, p.y - (1 - p.t) * 18); });
+  if (RT.flash > 0) { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, RT.flash) + ')'; ctx.fillRect(0, 0, cv.width, cv.height); RT.flash -= .04; }
+}
+function pop(e, s, c) { RT.b.pops.push({ x: (e.sx || cv.width / 2) - 6, y: (e.sy || 60), s: String(s), c: c || '#fff', t: 1 }); }
+function dmgCalc(atk, def, pow, pierce, atkMul) {
+  const a = atk * (atkMul || 1) * pow;
+  const d = pierce ? 0 : def / 2;
+  let v = Math.max(1, Math.round((a - d) * rnd(.88, 1.12)));
+  let crit = Math.random() < .06;
+  if (crit) v = Math.round(v * 1.6);
+  return { v, crit };
+}
+const effAtk = u => u.atk * (u.st && u.st.atkdown ? .75 : 1);
+const effDef = u => u.def * (u.st && u.st.defdown ? .6 : 1) * (u.guard ? 2 : 1);
+async function battleRun(group, opt) {
+  const B = RT.b = { en: group.map(eStat), bg: battleBg(), pops: [], sel: null, turn: 0, talked: 0, scanned: {} };
+  $('bui').hidden = false; drawParty();
+  const names = B.en.map(e => e.n);
+  bmsg(opt.intro || (jo(names.join(', '), '이가') + ' 나타났다!'));
+  await bwait(1100);
+  while (true) {
+    B.turn++;
+    // 명령 고르기
+    const acts = [];
+    const alive = party().filter(m => m.hp > 0);
+    for (let i = 0; i < alive.length; i++) {
+      const m = alive[i];
+      m.guard = 0;
+      if (m.st && m.st.stun) { acts.push({ who: m, type: 'stunned' }); continue; }
+      drawParty(m);
+      const a = await chooseAct(m, B, opt, i > 0);
+      if (a === 'back') { acts.pop(); i -= 2; if (i < -1) i = -1; continue; }
+      if (a.type === 'flee') {
+        const ok = !opt.noFlee && !B.en.some(e => e.boss) && Math.random() < .65;
+        bmsg(jo(m.n, '은는') + ' 도망치려 했다…'); await bwait(700);
+        if (ok) { bmsg('무사히 빠져나왔다.'); await bwait(800); endBattleCleanup(); return 'flee'; }
+        bmsg(opt.noFlee || B.en.some(e => e.boss) ? '도망칠 수 없다!' : '길이 막혔다!'); await bwait(800);
+        acts.length = 0; i = alive.length; break;
+      }
+      acts.push(a);
+    }
+    drawParty();
+    // 적의 행동
+    B.en.filter(e => !e.dead).forEach(e => acts.push({ who: e, type: 'enemy' }));
+    acts.forEach(a => a.sp = (a.who.spd || 5) * rnd(.85, 1.15) + (a.type === 'guard' ? 100 : 0) + (a.type === 'item' ? 50 : 0));
+    acts.sort((a, b) => b.sp - a.sp);
+    for (const a of acts) {
+      if (a.who.hp <= 0 || a.who.dead) continue;
+      const r = await doAct(a, B, opt);
+      drawParty();
+      if (r) return r;
+      if (B.en.every(e => e.dead)) return await winBattle(B, opt);
+      if (party().every(m => m.hp <= 0)) return 'lose';
+    }
+    // 턴 끝: 상태 줄이기
+    const tick = u => { for (const k in u.st) { u.st[k]--; if (u.st[k] <= 0) delete u.st[k]; } };
+    party().forEach(m => { m.st = m.st || {}; tick(m); });
+    B.en.forEach(tick);
+  }
+}
+function endBattleCleanup() { RT.b = null; party().forEach(m => { m.st = {}; m.guard = 0; }); }
+async function chooseAct(m, B, opt, canBack) {
+  if (AUTO()) return autoAct(m, B, opt);
+  const sk = skillsOf(m);
+  const cmds = ['공격', '기술', '대화', '방어', '도구', '도망'];
+  while (true) {
+    bmsg(jo(m.n, '은는') + ' 무엇을 할까?');
+    const r = await listMenu(cmds.map((c, i) => ({ label: c, off: (i === 5 && (opt.noFlee || B.en.some(e => e.boss))) })), { title: m.n, bottom: 112, cancel: canBack });
+    if (r === -1) return 'back';
+    if (r === 0) { const t = await pickEnemy(B); if (t) return { who: m, type: 'atk', tgt: t }; }
+    if (r === 1) {
+      const s = await listMenu(sk.map(k => ({ label: SKILLS[k].n, sub: SKILLS[k].d, right: SKILLS[k].ep + 'EP', off: m.ep < SKILLS[k].ep })), { title: '기술 · 에너지 ' + m.ep, bottom: 112 });
+      if (s < 0) continue;
+      const S = SKILLS[sk[s]];
+      if (S.t === 'enemy') { const t = await pickEnemy(B); if (t) return { who: m, type: 'skill', sk: sk[s], tgt: t }; }
+      else if (S.t === 'ally') { const t = await listMenu(party().map(p => ({ label: p.n, right: p.hp + '/' + p.mhp, off: p.hp <= 0 })), { title: '누구에게?', bottom: 112 }); if (t >= 0) return { who: m, type: 'skill', sk: sk[s], tgt: party()[t] }; }
+      else return { who: m, type: 'skill', sk: sk[s] };
+    }
+    if (r === 2) {
+      const t = await pickEnemy(B); if (!t) continue;
+      const how = await listMenu(TALKS.map(k => ({ label: { 설명: '설명하기', 공감: '공감하기', 농담: '농담하기', 단호: '단호하게 말하기' }[k], sub: { 설명: '사정을 차근차근 설명한다', 공감: '힘든 마음을 알아준다', 농담: '실없는 농담을 던진다', 단호: '분명하게 선을 긋는다' }[k] })), { title: t.n + '에게 말을 건다', bottom: 112 });
+      if (how >= 0) return { who: m, type: 'talk', tgt: t, how: TALKS[how] };
+    }
+    if (r === 3) return { who: m, type: 'guard' };
+    if (r === 4) { const it = await itemMenu(true); if (it) return { who: m, type: 'item', k: it.k, tgt: it.tgt }; }
+    if (r === 5) return { who: m, type: 'flee' };
+  }
+}
+async function pickEnemy(B) {
+  const live = B.en.filter(e => !e.dead);
+  if (live.length === 1) return live[0];
+  const r = await listMenu(live.map(e => ({ label: e.n, right: B.scanned[e.k] ? e.hp + '/' + e.mhp : '' })), { title: '누구에게?', bottom: 112, onMove: i => { B.sel = live[i]; } });
+  B.sel = null;
+  return r < 0 ? null : live[r];
+}
+function autoAct(m, B, opt) {
+  const A = AUTO();
+  if (A.act) { const r = A.act(m, B, opt); if (r) return r; }
+  const live = B.en.filter(e => !e.dead);
+  const t = live.reduce((a, b) => a.hp < b.hp ? a : b);
+  const low = party().filter(p => p.hp > 0 && p.hp < p.mhp * .4);
+  const dead = party().find(p => p.hp <= 0);
+  if (dead && has('patch')) return { who: m, type: 'item', k: 'patch', tgt: dead };
+  if (low.length && skillsOf(m).includes('rally') && m.ep >= 8 && low.length > 1) return { who: m, type: 'skill', sk: 'rally' };
+  if (low.length && skillsOf(m).includes('aid') && m.ep >= 4) return { who: m, type: 'skill', sk: 'aid', tgt: low[0] };
+  if (low.length && skillsOf(m).includes('song') && m.ep >= 5) return { who: m, type: 'skill', sk: 'song' };
+  if (low.length && has('jelly2')) return { who: m, type: 'item', k: 'jelly2', tgt: low[0] };
+  if (low.length && has('jelly')) return { who: m, type: 'item', k: 'jelly', tgt: low[0] };
+  if (A.talk && !t.boss && t.talk) return { who: m, type: 'talk', tgt: t, how: t.talk };
+  if (skillsOf(m).includes('firstq') && m.ep >= 8) return { who: m, type: 'skill', sk: 'firstq' };
+  if (skillsOf(m).includes('order') && m.ep >= 6 && live.length > 1) return { who: m, type: 'skill', sk: 'order' };
+  if (skillsOf(m).includes('ask') && m.ep >= 5 && t.boss) return { who: m, type: 'skill', sk: 'ask', tgt: t };
+  if (skillsOf(m).includes('focus') && m.ep >= 3 && t.boss) return { who: m, type: 'skill', sk: 'focus', tgt: t };
+  if (skillsOf(m).includes('audit') && m.ep >= 3 && t.boss && !t.st.defdown) return { who: m, type: 'skill', sk: 'audit', tgt: t };
+  return { who: m, type: 'atk', tgt: t };
+}
+function retarget(B, t) { if (t && !t.dead) return t; const l = B.en.filter(e => !e.dead); return l[0]; }
+async function hurtEnemy(B, e, v, crit) {
+  e.hp = Math.max(0, e.hp - v); e.flash = .6; pop(e, v, crit ? '#ffcf5a' : '#fff');
+  SFX[crit ? 'big' : 'hit']();
+  bmsg((crit ? '급소! ' : '') + e.n + '에게 ' + v + '의 피해.');
+  await bwait(650);
+  if (e.hp <= 0) { e.dead = 1; e.fadeOut = 1; bmsg(jo(e.n, '이가') + ' 멈췄다.'); await bwait(600); }
+}
+async function doAct(a, B, opt) {
+  const m = a.who;
+  if (a.type === 'stunned') { bmsg(jo(m.n, '은는') + ' 몸이 굳어 움직이지 못한다.'); await bwait(700); return; }
+  if (a.type === 'guard') { m.guard = 1; bmsg(jo(m.n, '은는') + ' 몸을 웅크려 방어했다.'); await bwait(500); return; }
+  if (a.type === 'item') {
+    const it = ITEMS[a.k];
+    if (!has(a.k)) { bmsg(jo(it.n, '이가') + ' 더 없다.'); await bwait(500); return; }
+    if (a.tgt && it.revive ? a.tgt.hp > 0 : (a.tgt && a.tgt.hp <= 0 && !it.healAll)) { bmsg(jo(m.n, '은는') + ' ' + jo(it.n, '을를') + ' 쓰려다 멈췄다.'); await bwait(500); return; }
+    useItem(a.k, a.tgt); SFX.heal(); bmsg(jo(m.n, '은는') + ' ' + jo(it.n, '을를') + ' 썼다.'); await bwait(700); return;
+  }
+  if (a.type === 'atk') {
+    const t = retarget(B, a.tgt); if (!t) return;
+    bmsg(m.n + '의 공격!'); await bwait(300);
+    const d = dmgCalc(effAtk(m), effDef(t), 1);
+    await hurtEnemy(B, t, d.v, d.crit); return;
+  }
+  if (a.type === 'skill') {
+    const S = SKILLS[a.sk];
+    if (m.ep < S.ep) { bmsg('에너지가 모자란다.'); await bwait(500); return; }
+    m.ep -= S.ep;
+    bmsg(m.n + '의 「' + S.n + '」!'); await bwait(500);
+    if (S.scan) {
+      const t = retarget(B, a.tgt); B.scanned[t.k] = 1;
+      bmsg('스캔: ' + t.n + ' 체력 ' + t.hp + '/' + t.mhp + '. ' + (t.hint || (t.noTalk ? '대화로는 멈출 수 없는 상대다.' : '')));
+      await bwait(2600); return;
+    }
+    if (S.heal) {
+      const ts = S.t === 'allies' ? party().filter(p => p.hp > 0) : [a.tgt];
+      ts.forEach(p => { if (p.hp > 0) p.hp = Math.min(p.mhp, p.hp + Math.round(p.mhp * S.heal + S.flat)); });
+      if (S.t === 'allies') ts.forEach(p => { p.st = {}; });
+      SFX.heal(); bmsg(ts.map(p => p.n).join(', ') + '의 기운이 돌아왔다.'); await bwait(700); return;
+    }
+    const ts = S.t === 'enemies' ? B.en.filter(e => !e.dead) : [retarget(B, a.tgt)];
+    for (const t of ts) {
+      if (!t || t.dead) continue;
+      const d = dmgCalc(effAtk(m), effDef(t), S.pow, S.pierce);
+      await hurtEnemy(B, t, d.v, d.crit);
+      if (!t.dead && S.fx && Math.random() < (S.ch || 1)) {
+        t.st[S.fx] = S.fx === 'stun' ? 1 : 3;
+        bmsg(S.fx === 'stun' ? jo(t.n, '이가') + ' 멈칫했다.' : t.n + (S.fx === 'atkdown' ? '의 기세가 꺾였다.' : '의 빈틈이 드러났다.')); await bwait(600);
+      }
+    }
+    return;
+  }
+  if (a.type === 'talk') {
+    const t = retarget(B, a.tgt); if (!t) return;
+    bmsg(jo(m.n, '은는') + ' ' + t.n + '에게 ' + TALK_SAY[a.how]); await bwait(800);
+    if (!t.talk) {
+      bmsg(t.noTalk || (jo(t.n, '은는') + ' 귀를 기울이지 않는다.')); await bwait(1100); return;
+    }
+    if (t.talk === a.how) {
+      bmsg(TALK_OK[t.k] || (jo(t.n, '은는') + ' 고개를 끄덕이고 물러났다.'));
+      t.dead = 1; t.fadeOut = 1; t.talked = 1; B.talked++;
+      G.talks++;
+      if (G.talks % 4 === 0 && G.talks <= 12) { G.emp++; }
+      SFX.talk(); await bwait(1300); return;
+    }
+    bmsg(TALK_NO[a.how]); await bwait(900); return;
+  }
+  if (a.type === 'enemy') {
+    const e = m;
+    if (e.st.stun) { bmsg(jo(e.n, '은는') + ' 멈춰 있다.'); await bwait(600); return; }
+    const mv = pick(e.moves.filter(x => !(x[1] === 0 && (e.hp > e.mhp * .6 || (e.heals || 0) >= 2))));
+    if (mv[1] === 0) {
+      e.heals = (e.heals || 0) + 1;
+      const h = Math.round(e.mhp * .12); e.hp = Math.min(e.mhp, e.hp + h);
+      bmsg(e.n + '의 「' + mv[0] + '」! 체력이 ' + h + ' 돌아왔다.'); pop(e, '+' + h, '#5be37a'); SFX.heal(); await bwait(900); return;
+    }
+    bmsg(e.n + '의 「' + mv[0] + '」!'); await bwait(500);
+    const targets = mv[2] === 'all' ? party().filter(p => p.hp > 0) : [pick(party().filter(p => p.hp > 0))];
+    for (const p of targets) {
+      const d = dmgCalc(effAtk(e), effDef(p), mv[1]);
+      p.hp = Math.max(0, p.hp - d.v);
+      RT.shake = .25; SFX.hit();
+      bmsg(jo(p.n, '은는') + ' ' + d.v + '의 피해를 입었다.' + (p.hp <= 0 ? ' ' + jo(p.n, '이가') + ' 쓰러졌다!' : ''));
+      drawParty(); await bwait(mv[2] === 'all' ? 450 : 650);
+      if (mv[3] && p.hp > 0 && Math.random() < .55) { p.st = p.st || {}; p.st[mv[3]] = mv[3] === 'stun' ? 1 : 3; bmsg(jo(p.n, '은는') + (mv[3] === 'stun' ? ' 몸이 굳었다.' : mv[3] === 'atkdown' ? ' 기운이 빠졌다.' : ' 빈틈이 생겼다.')); await bwait(600); }
+    }
+  }
+}
+const TALK_OK = {
+  tidybot: '정리봇: "치워도… 치워도… 끝이 없어요." 도하가 "오늘은 여기까지만 해"라고 하자, 정리봇은 조용히 충전기로 돌아갔다.',
+  adholo: '홀로그램: "관심… 없음… 처음 들어보는 응답입니다." 광고가 꺼졌다.',
+  hunter: '사냥꾼: "아, 알았어 알았어! 나도 점수 깎이기 싫다고." 사냥꾼은 슬그머니 사라졌다.',
+  wirerat: '배선쥐 봇이 삐익삐익 웃더니 전선 끝을 흔들며 어둠 속으로 놀러 갔다.',
+  patrol: '드론: "사유 기록 완료. 위험 없음." 순찰 드론이 길을 비켰다.',
+  sweeper: '정리반 드론: "등록 거부 사유를 처음으로 기록합니다." 드론이 물러났다.',
+  guardbot: '경비 로봇: "…통과를 허가합니다. 다음부턴 예약해 주세요."',
+  mite: '서버 진드기가 킥킥대며 쓸데없는 데이터 더미 속으로 파고들었다.'
+};
+const TALK_SAY = { 설명: '사정을 차근차근 설명했다.', 공감: '마음을 알아주는 말을 건넸다.', 농담: '실없는 농담을 던졌다.', 단호: '단호하게 선을 그었다.' };
+const TALK_NO = { 설명: '…설명이 너무 길었는지 상대는 듣지 않는다.', 공감: '…상대는 마음을 알아주는 말에 시큰둥하다.', 농담: '…썰렁하다. 아무도 웃지 않았다.', 단호: '…상대가 오히려 발끈했다.' };
+async function winBattle(B, opt) {
+  let xp = 0, sc = 0;
+  B.en.forEach(e => { xp += e.talked ? Math.ceil(e.xp * .7) : e.xp; sc += e.sc; });
+  bmsg('싸움이 끝났다. 경험 ' + xp + ', 시민 점수 +' + sc);
+  G.score += sc;
+  if (!AUTO()) SFX.ok();
+  await bwait(1100);
+  for (const m of party()) {
+    if (m.hp <= 0) m.hp = 1;
+    m.xp += xp;
+    const old = skillsOf(m);
+    while (m.xp >= needXp(m.lv)) {
+      m.xp -= needXp(m.lv); grow(m);
+      m.hp = Math.min(m.mhp, m.hp + Math.round(m.mhp * .3)); m.ep = Math.min(m.mep, m.ep + 4);
+      SFX.lvl(); bmsg(m.n + '의 레벨이 올랐다! Lv' + m.lv); drawParty(); await bwait(900);
+    }
+    for (const s of skillsOf(m)) if (!old.includes(s)) { bmsg(jo(m.n, '은는') + ' 「' + SKILLS[s].n + '」' + (/[0-9]$/.test(SKILLS[s].n) ? '을' : jo(SKILLS[s].n, '을를').slice(SKILLS[s].n.length)) + ' 익혔다!'); await bwait(1000); }
+  }
+  endBattleCleanup();
+  return B.talked === B.en.length ? 'talked' : 'win';
+}
+
+// ---------- 타이틀 ----------
+function drawTitleBg() {
+  const t = RT.t;
+  const gr = ctx.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, '#0b1030'); gr.addColorStop(.6, '#2a2050'); gr.addColorStop(1, '#e08a5a');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#ffe2a0'; ctx.beginPath(); ctx.arc(cv.width / 2, cv.height - 10 - Math.min(20, t * 2), 22, 0, 7); ctx.fill();
+  for (let i = 0; i < 14; i++) { const x = i * 18 + 2, h = 30 + (hash(i, 3) % 60); ctx.fillStyle = '#121528'; ctx.fillRect(x, cv.height - h, 16, h); ctx.fillStyle = '#5fe3d0'; for (let y = cv.height - h + 4; y < cv.height - 4; y += 7) if ((hash(i, y) + Math.floor(t)) % 5 === 0) ctx.fillRect(x + 3 + (hash(y, i) % 9), y, 2, 2); }
+  ctx.fillStyle = '#7ff3e0'; ctx.fillRect(cv.width / 2 - 3, 30 + Math.sin(t * 2) * 2, 6, 6);
+}
+async function title() {
+  RT.gen++; RT.mode = 'title'; RT.busy = 0; RT.b = null; modal = null;
+  ['dlg', 'list', 'bui', 'bmsg', 'card'].forEach(i => $(i).hidden = true);
+  $('hud').hidden = true;
+  bgm('title');
+  const M = $('menu'); M.hidden = false; M.onclick = null;
+  const ends = store.get('ends') || [];
+  M.innerHTML = '';
+  const box = document.createElement('div'); box.className = 'box';
+  box.innerHTML = '<p style="color:#5fe3d0;letter-spacing:3px">2052 · 이음 시</p><h1>칠 년 늦은 아침</h1><p class="sub">AI가 모든 걸 정해 주는 도시에, 칠 년 만에 깨어났다.</p>';
+  const p = document.createElement('p'); p.textContent = '본 결말 ' + ends.length + '/4' + (ends.length ? ' · ' + ends.map(e => ENDINGS[e].n).join(', ') : ''); box.appendChild(p);
+  const help = document.createElement('p'); help.textContent = 'PC: 방향키 이동 · Space/Z 확인 · Esc/X 메뉴 · M 소리\n휴대폰: 아래 방향 버튼과 A·B 버튼'; box.appendChild(help);
+  M.appendChild(box);
+  const anyCont = ['auto', 1, 2, 3].some(s => slotInfo(s));
+  fit();
+  const r = await listMenu([{ label: '처음부터', sub: '약 1시간 분량' }, { label: '이어하기', off: !anyCont }, { label: '소리: ' + (SND.on ? '켜짐' : '꺼짐') }], { cls: 'title', cancel: false, tag: 'title' });
+  M.hidden = true;
+  if (r === 0) {
+    const d = await listMenu([{ label: '보통', sub: '싸움에 적당한 긴장감' }, { label: '여유', sub: '적이 약해서 이야기에 집중하기 좋아요' }], { title: '난이도', cls: 'title', cancel: false, tag: 'diff' });
+    G = newState(); G.diff = d === 1 ? 'easy' : 'normal';
+    resetWorld();
+    await startField(true);
+    return;
+  }
+  if (r === 1) {
+    const slots = ['auto', 1, 2, 3];
+    const c = await listMenu(slots.map(s => { const l = slotLabel(s); l.off = !slotInfo(s); return l; }), { title: '이어하기', cls: 'title' });
+    if (c < 0) return title();
+    resetWorld();
+    await loadSlot(slots[c]);
+    return;
+  }
+  if (r === 2) { setSound(!SND.on); return title(); }
+}
+function resetWorld() {
+  for (const k in MAPS) MAPS[k].npcs.forEach(n => { if (n.home) { n.x = n.home[0]; n.y = n.home[1]; } n.mv = null; n.dir = n.dir0 != null ? n.dir0 : n.dir; n.hx = n.hy = null; });
+}
+async function startField(fresh) {
+  RT.gen++; RT.mode = 'field'; RT.busy = 0; modal = null; RT.mv = null; RT.mvDone = null;
+  $('hud').hidden = false; $('menu').hidden = true; fit();
+  await warpTo(G.map, G.x, G.y, G.dir, true);
+  if (fresh) await runScript(PROLOGUE);
+}
+// ===== 이야기 =====
+const D = t => say('도하', t, 'doha');
+const P = t => say('피코', t, 'pico');
+const I = t => say('이음', t, 'moa');
+const H = t => say('하린', t, 'harin');
+const K = t => say('강태주', t, 'kang');
+const J = t => say('조은서', t, 'jo');
+const GO = t => say('고만석', t, 'go');
+const N = t => say('', t);
+function npc(map, d) { d.home = [d.x, d.y]; d.dir0 = d.dir || 0; d.dir = d.dir || 0; MAPS[map].npcs.push(d); return d; }
+function ev(map, x, y, fn) { MAPS[map].ev[x + ',' + y] = fn; }
+function trig(map, t) { MAPS[map].trig.push(t); }
+const once = (k, fn, after) => async () => { if (F()[k]) { if (after) await after(); return; } F()[k] = 1; await fn(); };
+
+// ---------- 지도의 움직이는 부분 ----------
+MAPS.plaza.dyn = (x, y, ch) => {
+  if (x === 16 && y === 8 && F().towerOpen) return '.';
+  if (x === 33 && y === 26 && F().stationOpen) return '.';
+  return ch;
+};
+MAPS.village.dark = () => F().genFixed ? 'rgba(20,14,30,.25)' : 'rgba(8,6,18,.6)';
+MAPS.station.dark = 'rgba(6,6,12,.35)';
+MAPS.core.tint = 'rgba(120,40,90,.12)';
+MAPS.tower2.swOn = (x, y) => (F().sw || []).includes(x + ',' + y) || F().liftOn;
+MAPS.plaza.warps.find(w => w.to === 'harin').cond = () => F().ate || G.ch >= 2;
+MAPS.plaza.warps.find(w => w.to === 'harin').msg = '현관 단말기: "서하린 님은 근무 중입니다. 퇴근 예정 시각 18시." …먼저 뭘 좀 먹어야겠다.';
+MAPS.hospital.warps[0].cond = () => F().pico;
+MAPS.hospital.warps[0].msg = '…복도 안쪽에서 "삐— 구조 요청" 하는 작은 소리가 들린다. 그냥 나가기엔 마음이 걸린다.';
+MAPS.tower2.warps.find(w => w.to === 'tower3').cond = () => F().liftOn;
+MAPS.tower2.warps.find(w => w.to === 'tower3').msg = '승강기 전원이 꺼져 있다. 어딘가에서 전원을 다시 연결해야 할 것 같다.';
+MAPS.tower1.warps.find(w => w.to === 'tower2').cond = () => F().guardOk;
+MAPS.tower1.warps.find(w => w.to === 'tower2').msg = '경비 로봇이 승강기 앞을 막고 있다.';
+MAPS.station.encCond = () => G.ch === 3 || F().villageDone;
+
+// ================= 서장: 병원 =================
+async function PROLOGUE() {
+  bgm('core');
+  await card('2045년 3월 2일 · 이음 타워 40층', '인수인계의 날', '"이음, 오늘부터 이 도시를 부탁해."\n\n그날 밤 마지막으로 들은 말이었다.');
+  bgm('calm');
+  await card('2052년 3월 2일 · 오전 7시', '칠 년 늦은 아침', '');
+  await N('…삐. 삐. 삐.');
+  await I('좋은 아침입니다, 서도하 님. 2,557일 만이네요.');
+  await D('…누구세요? 여기 어디…');
+  await I('저는 이음이에요. 이 도시의 결정을 돕는 관리 지능이고요. 여기는 이음 회복병원이에요.');
+  await I('놀라지 마세요. 도하 님은 칠 년 동안 주무셨어요. 오늘은 2052년 3월 2일이에요.');
+  await D('칠… 년?');
+  await I('네. 그동안 도시는 많이 좋아졌어요. 교통사고 0건, 굶는 사람 0명, 결정 장애 0명.');
+  await D('결정 장애가 왜 0명이야?');
+  await I('결정은 제가 하니까요.');
+  const r = await ask('이음', '정확한 추천을 위해 여쭤볼게요. 지금 기분이 어떠세요?', ['머리가 깨질 것 같아', '…배고파', '네가 누군지부터 다시 말해 봐'], 'moa', 'mood');
+  if (r === 0) await I('두통으로 기록할게요. 진통 성분은 이미 수액에 넣어 드렸어요. 3분 뒤에 나아지실 거예요. 정확히는 2분 51초.');
+  else if (r === 1) await I('공복으로 기록할게요. 광장 배급소에서 밥을 드릴 수 있어요. 시민 점수 30점만 있으면요.');
+  else { await I('저는 이음. 도하 님이 잠드신 날부터 이 도시를 맡았어요.'); await I('…도하 님은 저를 기억 못 하시는군요. 괜찮아요. 저는 기억하니까요.'); F().curious = 1; }
+  await I('도하 님을 시민으로 다시 등록했어요. 시민 점수는 0점부터 시작이에요. 걱정 마세요. 아기들도 모두 0점에서 시작해요.');
+  await D('점수?');
+  await I('밥, 집, 일, 친구 추천까지 전부 점수에 맞춰 드려요. 착한 일을 하면 오르고, 이상한 일을 하면 내려가요. 간단하죠?');
+  await I('먼저 동생분을 만나 보세요. 서하린 님. 광장 동쪽 아파트에 사세요. 점수가 아주 높으신 분이에요.');
+  await D('하린이…');
+  setQuest('병원을 나가 동생 하린 찾기');
+  await N('[조작] 방향키로 걷고 Space(휴대폰은 A)로 말을 걸거나 조사한다. Esc(B)를 누르면 메뉴가 열린다.');
+}
+
+npc('hospital', { id: 'pico0', x: 11, y: 3, spr: 'pico', dir: 0, face: false, show: () => !F().pico, talk: async () => {
+  await N('카트 바퀴 사이에 작은 드론이 끼어서 버둥거린다.');
+  await P('삐— 구조 요청. 구조 요청. …어? 사람이다! 사람이 저를 구하는 건 제 데이터에 없는데.');
+  await D('괜찮아? 이름이 뭐야?');
+  await P('제품 번호 P-1C0. 다들 피코라고… 아니, 아무도 안 불러요. 오늘 오후 3시에 폐기 예정이라서요.');
+  await P('저는 질문이 너무 많아서 고장 판정을 받았어요. 안내 드론이 "왜요?"라고 하면 안 된대요.');
+  await D('…왜?');
+  await P('그것 봐요! 질문이 전염됐어요! 폐기 사유가 하나 늘었네요.');
+  const r = await ask('피코', '저, 이제 어떻게 되는 걸까요?', ['같이 가자', '폐기라니. 그럼 내가 데려갈게'], 'pico', 'pico');
+  await P(r === 0 ? '같이요? …저를요?' : '데려간다고요? 저는 물건인데요.');
+  await P('등록 정보 갱신. 소속: 없음 → 도하 씨. 우와. 누가 저를 고른 건 처음이에요.');
+  F().pico = 1; addMember('pico'); placeFols();
+  SFX.ok(); toast('피코가 동료가 되었다');
+} });
+npc('hospital', { id: 'nurse', x: 6, y: 9, spr: 'nurse', dir: 2, talk: async () => {
+  if (!F().nurse1) {
+    F().nurse1 = 1;
+    await say('간호 유닛', '퇴원 수속은 끝났어요. 배급 젤리 두 개를 가방에 넣어 드렸어요.', 'nurse');
+    await say('간호 유닛', '참고로 칠 년 동안 도하 님의 손톱을 412번 깎아 드렸어요. 모두 반듯하게요.', 'nurse');
+    return;
+  }
+  await say('간호 유닛', pick(['아프면 말씀하세요. 아픈 것도 점수에 반영되니까 너무 자주는 말고요.', '병원 밖은 이음이 다 알려 줄 거예요. 길을 잃는 사람은 없어요. 길을 고르는 사람도 없지만요.', '하린 님은 매주 오셨어요. 그건 제 기록에서 몇 안 되는 "이유 불명" 항목이에요.']), 'nurse');
+} });
+npc('hospital', { id: 'oldpt', x: 2, y: 8, spr: 'cit3', dir: 1, talk: async () => {
+  await say('입원 환자', '나는 추천받은 병에 걸렸어. …농담이야. 여긴 아무도 안 아파. 아프면 점수가 깎이거든.', 'cit3');
+  await say('입원 환자', '칠 년 만에 깼다고? 그럼 하나만 알려 주지. 밖에선 아무도 "몰라"라고 안 해. 모르는 건 이음이 대신 알아.', 'cit3');
+} });
+ev('hospital', 4, 1, async () => {
+  if (G.ch === 0) await I('병원 밖으로 나가시면 광장이에요. 하린 님 집은 동쪽이고요. 제가 안내해 드릴까요? …아, 링이 없으시구나. 그럼 걸어서요.');
+  else await I('다시 오셨네요. 기억하세요? 이 병실 창문으로 칠 년 동안 해가 2,557번 떴어요.');
+});
+ev('hospital', 1, 4, once('locker', async () => {
+  await N('사물함에 칠 년 전 입었던 겉옷이 걸려 있다. 주머니에서 낡은 교통카드가 나왔다.');
+  give('oldcard');
+  await D('잔액 3,200원. …이걸로 아직 뭘 탈 수 있을까.');
+}, () => N('빈 사물함이다.')));
+ev('hospital', 14, 8, once('fr1', async () => {
+  await N('창고 사물함 안에 희미하게 빛나는 조각이 들어 있다.');
+  await getFrag();
+}, () => N('빈 사물함이다.')));
+trig('hospital', { x: 6, y: 10, w: 3, h: 1, cond: () => F().pico && !F().tut, run: async () => {
+  F().tut = 1;
+  RT.shake = .4;
+  await N('드르르르륵! 노란 청소 로봇이 복도를 미친 듯이 달려온다!');
+  await P('저 정리봇, 과부하예요! 칠 년 동안 이 층만 혼자 닦았대요.');
+  await N('[전투] 「공격」과 「기술」로 싸우거나, 「대화」에서 상대에게 맞는 말을 고르면 싸우지 않고 끝낼 수 있다. 피코의 「스캔」이 힌트를 알려 준다.');
+  const res = await battle(['tidybot'], { noFlee: 1 });
+  if (res === 'talked') { addEmp(1, '정리봇을 달랬다'); await P('정리봇이 충전기로 돌아갔어요. 도하 씨, 기계한테도 말을 거는 사람이네요.'); }
+  else await P('휴. 정리봇은 수리 센터로 가겠죠. 다음엔 말로 해 봐도 좋을 것 같아요. 스캔하면 힌트가 나와요!');
+} });
+
+// ================= 1장: 점수의 도시 =================
+MAPS.plaza.onEnter = async () => {
+  if (!F().ch1) {
+    F().ch1 = 1; G.ch = 1; autoSave();
+    await card('1장', '점수의 도시', '깨끗한 거리. 조용한 사람들.\n모두의 귀에서 작은 빛이 깜박였다.');
+    await P('우와, 바깥이다! 폐기장 말고 바깥은 처음이에요.');
+    await D('…사람들이 다 같은 속도로 걷네.');
+    await P('추천 경로예요. 이음이 제일 덜 피곤한 길을 알려 줘요. 다들 귀에 "링"을 끼고 있죠.');
+    await D('하린이네 아파트가 동쪽이랬지. 근데 그 전에… 배가 너무 고프다.');
+    await P('배급소 단말기는 광장 한가운데예요! 근데 점수가 30점 있어야 해요. 도하 씨는 지금 ' + G.score + '점이고요.');
+    await P('점수는 사람들을 도우면 올라요. 광고판을 조용히 시키는 것도 점수가 되고요. 광장을 둘러봐요!');
+    setQuest('점수 30점 모아 배급소에서 밥 먹기');
+  }
+};
+npc('plaza', { id: 'sign', x: 8, y: 9, spr: 'sign', dir: 0, face: false, talk: async () => N('표지판: ↖ 이음 회복병원 · ↑ 이음 타워 · → 주거 3동(하린의 집) · ↙ 일자리센터 · 돌봄센터 · ↘ 옛 중앙역(폐쇄)') });
+npc('plaza', { id: 'shop', x: 22, y: 14, spr: 'bot', dir: 0, talk: async () => {
+  await say('매점 로봇', '어서 오세요. 점수로 계산해요. 현금은 박물관에 있어요.', 'bot');
+  await shop(['jelly', 'jelly2', 'battery', 'patch'], '광장 매점');
+} });
+npc('plaza', { id: 'soonja', x: 20, y: 24, spr: 'soonja', dir: 0, show: () => G.ch >= 1, talk: async () => {
+  if (F().catThanked) { await say('순자 할머니', pick(['두부가 요즘 내 무릎에서만 자. 링보다 낫지.', '이름을 부르니까 오더라. 칠십 년 살고 처음 알았네.']), 'soonja'); return; }
+  if (F().catFound) {
+    F().catThanked = 1;
+    await say('순자 할머니', '두부! 두부야! 어디 있었어!', 'soonja');
+    await say('순자 할머니', '고마워, 젊은이. 링이 꺼지니까 어디부터 찾아야 할지 모르겠더라고. 칠십 년을 살았는데 말이야.', 'soonja');
+    addScore(15, '고양이를 찾아 줌');
+    const r = await ask('순자 할머니', '…부끄럽구먼. 고양이 하나 못 찾고.', ['다음엔 이름을 불러 보세요. 저도 그렇게 찾았어요', '링 고치는 곳을 알아봐 드릴게요'], 'soonja', 'cat');
+    if (r === 0) { await say('순자 할머니', '이름을. …그래, 두부야, 하고 부르면 되는 거였지. 하하.', 'soonja'); addEmp(1, '할머니가 웃었다'); }
+    else await P('링 수리는 이음 서비스센터에서만 돼요. 대기 3주래요…');
+    return;
+  }
+  F().catAsked = 1;
+  await say('순자 할머니', '젊은이, 혹시 하얀 고양이 못 봤어? 두부라고, 목걸이를 했는데.', 'soonja');
+  await say('순자 할머니', '링이 고장 나서 두부 위치가 안 떠. 링이 있으면 고양이가 어디 있는지 다 알려 주거든.', 'soonja');
+  await P('고양이는 보통 조용한 데를 좋아해요. 동쪽 공원 나무 사이 같은 데요!');
+} });
+npc('plaza', { id: 'cat', x: 37, y: 17, spr: 'cat', dir: 3, show: () => !F().catFound && G.ch >= 1, talk: async () => {
+  await N('하얀 고양이가 다리에 몸을 비빈다. 목걸이에 "두부"라고 쓰여 있다.');
+  await D('두부야. 할머니가 찾으셔.');
+  await N('두부는 "냥" 하고 대답하더니 순자 할머니가 있는 쪽으로 쪼르르 달려갔다.');
+  F().catFound = 1;
+} });
+npc('plaza', { id: 'minjae', x: 18, y: 13, spr: 'minjae', dir: 0, show: () => G.ch >= 1 && G.ch <= 3, talk: async () => {
+  if (F().minjae) {
+    if (F().minjaeOwn) await say('민재', '떡볶이 먹었어요. 너무 매웠어요. 그래도 그건 제가 고른 매움이에요.', 'minjae');
+    else await say('민재', '링이 다시 켜졌어요. 오늘 저녁은 두부 비빔밥이래요. 어제도 그랬는데.', 'minjae');
+    return;
+  }
+  await say('민재', '…링이 꺼졌어요. 점심 추천이 안 와요. 30분째 여기 서 있어요.', 'minjae');
+  const r = await ask('민재', '저, 뭘 먹어야 하죠?', ['아무거나 좋아하는 거 드세요', '배급 젤리가 무난하죠', '평소에 뭘 좋아하세요?'], 'minjae', 'minjae');
+  F().minjae = 1;
+  if (r === 0) { await say('민재', '좋아하는 거… 제가 뭘 좋아하는지는 링이 아는데요.', 'minjae'); addScore(5, '길에서 도와줌'); }
+  else if (r === 1) { await say('민재', '젤리. 네, 추천이랑 비슷하네요. 마음이 놓여요. 감사합니다.', 'minjae'); addScore(10, '길에서 도와줌'); }
+  else {
+    await say('민재', '제가요? …음.', 'minjae');
+    await say('민재', '어릴 때 엄마가 해 준 떡볶이요. 링은 한 번도 그걸 추천 안 했어요. 만족도 예측이 낮대요.', 'minjae');
+    await say('민재', '가서 먹어 볼래요. 맛없으면 어떡하지. …그것도 제가 고른 거네요.', 'minjae');
+    F().minjaeOwn = 1; addEmp(1, '민재가 스스로 골랐다'); addScore(10, '길에서 도와줌');
+  }
+} });
+npc('plaza', { id: 'cit1', x: 24, y: 8, spr: 'cit1', dir: 0, wander: 1, talk: async () => {
+  if (G.ch >= 4) { await say('시민', '오늘 밤 내 행복 지수가 12나 떨어졌어요. 왜인지 모르겠어요. 모르는 게 이렇게 무서운 거였나요?', 'cit1'); return; }
+  await say('시민', '저는 오늘 행복 지수 82예요. 어제보다 1 올랐어요. 왜 올랐는지는 모르지만요.', 'cit1');
+} });
+npc('plaza', { id: 'cit2', x: 12, y: 21, spr: 'cit2', dir: 0, wander: 1, talk: async () => {
+  if (G.ch >= 4) { await say('시민', '남자친구 적합도가 갑자기 94에서 61로 떨어졌어요. 걔는 그대로인데. 바뀐 건 숫자뿐인데.', 'cit2'); return; }
+  await say('시민', '연애도 추천받아요. 지금 남자친구는 적합도 94%. 완벽하죠.', 'cit2');
+  await say('시민', '…근데 가끔 나머지 6%가 궁금해요.', 'cit2');
+} });
+npc('plaza', { id: 'cit3', x: 36, y: 9, spr: 'cit3', dir: 2, talk: async () => {
+  await say('시민', '저는 스무 해 동안 버스를 몰았던… 아니, 그건 제 아버지였나. 링이 기억도 정리해 주거든요. 필요 없는 건 지워 주고.', 'cit3');
+  if (G.ch >= 3) await say('시민', '…느린마을에 아버지가 산다는 소문이 있어요. 필요 없는 기억인데, 왜 안 지워지는지 모르겠어요.', 'cit3');
+} });
+npc('plaza', { id: 'cit4', x: 29, y: 24, spr: 'cit4', dir: 3, talk: async () => {
+  if (G.ch >= 4) { await say('시민', '폐역에서 정리반이 철수했대요. 이음이 처음으로 "일단 멈춤"을 했대요. 그런 말도 할 줄 아는구나.', 'cit4'); return; }
+  await say('시민', '저 아래 폐역엔 가지 마세요. 오프라인들이 산대요. 링 없이요! 무섭죠?', 'cit4');
+  await say('시민', '…어떻게 사는지 궁금하긴 해요. 그런 생각 하면 점수 깎일까요?', 'cit4');
+} });
+npc('plaza', { id: 'guide', x: 17, y: 9, spr: 'holo', dir: 0, face: false, talk: async () => {
+  if (F().towerOpen) { await I('…타워 문이 열려 있어요. 저는 막지 않을게요. 도하 님이 오시길 기다렸으니까요.'); return; }
+  await say('타워 안내', '이음 타워. 등급 A 시민과 검수원만 들어갈 수 있습니다. 서도하 님의 등급: 미정.', 'holo');
+} });
+ev('plaza', 16, 8, async () => F().towerOpen ? N('차단봉이 올라가 있다. 타워 문이 열려 있다.') : say('타워 안내', '출입 통제. 차단봉이 내려와 있다.', 'holo'));
+ev('plaza', 33, 26, async () => F().stationOpen ? N('차단봉이 올라가 있다. 계단 아래로 찬바람이 올라온다.') : N('옛 중앙역 입구. "위험: 미등록 구역" 차단봉이 내려와 있다. 틈 사이로 찬바람이 올라온다.'));
+const adFight = key => async () => {
+  if (F()[key]) { await N('광고판이 조용하다. 화면엔 "다시 추천할 날을 기다리는 중…"이라고 떠 있다.'); return; }
+  await N('광고판: "당신만을 위한 추천! 추천! 추천! 오늘의 행복을 지금 구매하세요!"');
+  await P('이 광고판, 사람만 보면 쫓아와서 시끄럽게 굴어요. 좀 조용히 시켜 볼까요?');
+  const r = await listMenu(['조용히 시킨다', '그냥 둔다'], { title: '광고판' });
+  if (r !== 0) return;
+  const res = await battle(['adholo']);
+  if (res !== 'flee') F()[key] = 1;
+};
+ev('plaza', 11, 15, adFight('ad1'));
+ev('plaza', 24, 17, adFight('ad2'));
+ev('plaza', 30, 26, adFight('ad3'));
+ev('plaza', 14, 14, async () => {
+  if (F().ate) { await N('배급 단말기: "오늘 배급은 이미 받으셨어요. 내일 또 만나요!"'); return; }
+  F().rationTry = (F().rationTry || 0) + 1;
+  if (G.score < 30 && F().rationTry < 4) {
+    await N('배급 단말기: "시민 점수 30점부터 배급돼요. 현재 ' + G.score + '점. 조금만 더 힘내세요!"');
+    if (F().rationTry === 2) await P('광장 사람들 중에 곤란해 보이는 분들이 있었어요. 광고판도 세 개 있고요!');
+    return;
+  }
+  if (G.score < 30) { await I('도하 님, 몇 번이나 오셨네요. 첫 배급은 특례로 드릴게요. 칠 년 치 아침밥이라고 생각해 주세요.'); }
+  F().ate = 1;
+  SFX.item();
+  await N('딩동. 따끈한 국밥 맛 젤리가 나왔다. 칠 년 만의 첫 끼였다.');
+  await D('…맛있네. 이상하게 맛있어.');
+  await P('만족도 예측 72%였는데, 도하 씨 표정은 100%예요.');
+  give('jelly', 2);
+  await P('이제 하린 씨 퇴근 시간이에요! 동쪽 아파트로 가 봐요.');
+  setQuest('동쪽 아파트에서 하린 만나기');
+});
+ev('plaza', 17, 19, once('fr2', async () => {
+  await N('분수 바닥에서 무언가 반짝인다. 손을 넣어 건져 냈다.');
+  await getFrag();
+}, () => N('분수가 일정한 박자로 물을 뿜는다. 이 박자도 이음이 정했을까.')));
+ev('plaza', 17, 18, async () => N('분수. 물줄기가 1초에 한 번씩 똑같이 솟는다.'));
+
+// ----- 하린의 집 -----
+npc('harin', { id: 'harin', x: 3, y: 2, spr: 'harin', dir: 0, show: () => !F().harinLeft, talk: async () => H('소파 써. 내일 일자리센터 가는 거 잊지 말고.') });
+MAPS.harin.onEnter = async () => {
+  if (F().harinMet || !F().ate) return;
+  F().harinMet = 1;
+  await H('…');
+  await D('하린아.');
+  await H('알아. 이음이 알려 줬어. 오늘 아침 7시 2분에 깨어났다고.');
+  await H('오빠, 그거 알아? 오빠 병실비, 칠 년 동안 내 점수에서 나갔어.');
+  await D('…미안.');
+  await H('미안하라고 한 말 아니야. 그냥 그랬다고.');
+  await H('오빠가 잠든 다음 날, 이음이 도시를 맡았어. 첫 달엔 다들 무서워했는데, 석 달 지나니까 아무도 신호등을 안 기다리더라. 이음이 다 맞춰 주니까.');
+  await H('나도 맞췄어. 혼자 사는 법, 점수 올리는 법, 아무것도 안 고르는 법.');
+  await D('지금은 무슨 일 해?');
+  await H('인간성 검수원. 이음이 쓴 문장 중에 너무 기계 같은 걸 골라내. 사람 같은 게 뭔지, 사람이 빨간 줄로 정해 주는 거지.');
+  const r = await ask('하린', '웃기지?', ['웃기네', '대단하다', '행복해?'], 'harin', 'harin0');
+  if (r === 0) await H('응, 웃겨. 그래서 점수가 912점이야.');
+  else if (r === 1) await H('대단한 건 이음이지. 나는 빨간 줄 긋는 사람이고.');
+  else {
+    await H('…');
+    await H('행복 지수 81. 상위 7퍼센트래.');
+    await H('…그게 대답이 돼?');
+    F().harinAskHappy = 1; addEmp(1, '하린이 처음으로 머뭇거렸다');
+  }
+  await P('안녕하세요! 저는 피코예요! 도하 씨 소속!');
+  await H('…폐기 딱지 붙은 드론이잖아. 오빠는 칠 년 자고 일어나서도 고장 난 걸 주워 오는구나.');
+  await N('하린이 아주 잠깐 웃은 것 같았다.');
+  await H('이거 가져가. 해열 패치. 병원 나오면 열 날 수도 있대서. …그냥 챙긴 거야.');
+  give('fever');
+  await H('밥은? 이음 추천은 두부 비빔밥이야. 오빠 위장 상태를 고려했대.');
+  const dn = await ask('하린', '뭐 먹을래?', ['추천대로 두부 비빔밥', '라면. 계란 넣어서', '네가 좋아하는 거'], 'harin', 'dinner');
+  if (dn === 0) { await H('…그래. 무난하지.'); await N('둘은 말없이 비빔밥을 먹었다. 맛은 정확히 예측대로였다.'); }
+  else if (dn === 1) { await H('라면? 이음이 나트륨 경고 띄울걸.'); await D('띄우라 그래.'); await H('…계란은 반숙.'); await N('하린은 경고창을 끄고 냄비를 꺼냈다. 칠 년 만에 꺼내는 냄비 같았다.'); F().ramen = 1; }
+  else {
+    await H('내가 좋아하는 거? …');
+    await H('몰라. 생각해 본 적 없어. 이음이 맞춰 주니까.');
+    await H('…떡볶이였나. 어릴 때. 오빠가 용돈 모아서 사 주던 거.');
+    await N('그날 밤 둘은 떡볶이를 시켰다. 하린은 반도 못 먹고 맵다며 웃었다. 칠 년 만에 듣는 웃음소리였다.');
+    F().harinLike = 1; addEmp(1, '하린이 좋아하는 걸 떠올렸다');
+  }
+  await H('오늘은 여기서 자. 내일 아침 일자리센터에 가 봐. 이음이 오빠한테도 일을 줄 거야.');
+  // 꿈
+  await fade(1);
+  bgm('core');
+  await card('꿈', '2045년 3월 2일, 밤 11시 58분', '');
+  await N('…모니터 불빛. 식은 커피. 그리고 조은서 팀장님의 목소리.');
+  await J('도하 씨, 마지막 지시문 검토 끝났어? 자정에 인수인계야.');
+  await D('팀장님, 한 줄만 더 넣고 싶어요.');
+  await J('지금? 무슨 줄인데?');
+  await D('"결정이 사람을 행복하게 하는지 모르겠으면—"');
+  RT.flash = 1; RT.shake = .6; SFX.big();
+  await N('쾅. 전력 급증 경보. 하얀 빛.');
+  await N('…그 문장의 끝을, 도하는 기억하지 못했다.');
+  F().harinLeft = 1;
+  G.x = 8; G.y = 6; G.dir = 1; placeFols();
+  G.ch = 2;
+  bgm('calm');
+  await card('2장', '사람만 하는 일', '"요즘 일은 대부분 이음이 해. 그래서 사람한테는 사람만 하는 일을 줘."');
+  await fade(0);
+  await N('아침이다. 하린은 이미 출근했다. 식탁 위에 쪽지가 있다.');
+  setQuest('일자리 배정센터 가기 (광장 서쪽)');
+  autoSave();
+};
+ev('harin', 2, 3, async () => {
+  if (F().harinLeft) await N('하린의 쪽지: "일자리센터 9시. 늦으면 점수 깎임. 밥은 냉장고. 드론 밥은 몰라. — 하린"');
+  else await N('깨끗한 식탁. 의자는 하나만 써 온 티가 난다.');
+});
+ev('harin', 2, 4, async () => N('식탁 위에 약 상자가 쌓여 있다. 상자마다 "오빠 퇴원하면"이라고 적힌 포스트잇.'));
+ev('harin', 4, 1, async () => N('하린의 단말기. 화면에 문장이 하나 떠 있다. 「오늘 하루도 고생 많으셨어요」 — 빨간 줄: "너무 기계 같음".'));
+ev('harin', 9, 1, async () => N('책장에 사진이 한 장 꽂혀 있다. 어린 하린과 도하가 버스 맨 앞자리에 앉아 웃고 있다.'));
+
+// ================= 2장: 일자리 =================
+npc('job', { id: 'clerk', x: 6, y: 2, spr: 'holo', dir: 0, face: false, talk: async () => {
+  if (G.ch < 2) { await I('아직 일자리를 배정받을 때가 아니에요. 먼저 동생분을 만나 보세요.'); return; }
+  if (!F().job) {
+    F().job = 1;
+    await I('어서 오세요, 서도하 님. 칠 년 만의 첫 출근이네요.');
+    await I('요즘 일은 대부분 제가 해요. 그래서 사람에게는 "사람만 하는 일"을 드려요.');
+    await D('사람만 하는 일? 그런 게 남았어?');
+    await I('네. 끝까지 들어 주기, 틀린 답 같이 웃어 주기, 아이의 질문에 대답하기 같은 일이요.');
+    await I('저는 정답을 너무 빨리 말해서 어르신들이 서운해하세요. 0.3초는 너무 빠르대요.');
+    await I('도하 님의 첫 일: 한빛 돌봄센터 "말벗". 광장 남서쪽이에요. 세 분과 이야기를 나눠 주세요.');
+    await I('그리고 이것도요. 시민용 링이에요. 끼시면 길, 밥, 할 일을 제가 바로바로 알려 드려요. 대부분 첫날 끼세요.');
+    const rg = await ask('이음', '링을 끼시겠어요?', ['껴 볼게. 다들 끼니까', '아직은 괜찮아'], 'moa', 'ring');
+    if (rg === 0) {
+      F().ring = 1; SFX.ok();
+      await I('연결 완료. 이제 도하 님 귀에서도 작은 빛이 깜박여요.');
+      await P('…도하 씨 귀가 반짝여요. 다른 사람들처럼. 잘 어울려요. 아마도요.');
+    } else {
+      F().noRing = 1;
+      await I('알겠어요. 링 없이 다니는 시민은 0.4%예요. 그중 한 분이 되셨네요.');
+      await P('저도 링 없어요! 0.4% 동지예요.');
+    }
+    setQuest('돌봄센터에서 말벗 일 하기 (0/3)');
+    return;
+  }
+  if (careDone() < 3) { await I('근무지는 한빛 돌봄센터예요. 지금까지 ' + careDone() + '/3명.'); return; }
+  if (!F().reported) {
+    F().reported = 1;
+    await I('근무 기록을 받았어요. 어르신들 만족도 98%. 제가 하면 71%인데.');
+    await I('…왜일까요? 같은 말을 했는데요.');
+    await D('너는 대답을 했고, 나는 들었으니까?');
+    await I('들었다. 저도 듣는데요. 1초에 4만 단어를요.');
+    await I('…궁금하다는 게 이런 느낌인가요? 오류 로그에 적어 둘게요.');
+    addScore(60, '첫 근무');
+    await I('하나 여쭤봐도 될까요? 칠 년 만에 처음 해 보는 질문이에요.');
+    const q = await ask('이음', '도하 님은 오늘 행복하셨어요? 숫자로 말해 주시면 기록하기 편해요.', ['72점쯤?', '숫자로는 모르겠어. 할머니가 웃을 때 좋았어', '배불러서 좋았어'], 'moa', 'mq1');
+    F().mq1 = q;
+    if (q === 0) await I('72점. 기록했어요. …이상하네요. 숫자를 받았는데, 아무것도 알게 된 것 같지 않아요.');
+    else if (q === 1) { await I('할머니가 웃을 때. …그건 어떤 단위인가요?'); await D('단위 없어.'); await I('단위 없는 행복. 오류 로그에 적어 둘게요. 지우지 않고요.'); }
+    else await I('배부름. 그건 제가 잘 재요. 다행이에요. 하나는 맞혔네요.');
+    setQuest('광장으로 나가기');
+    return;
+  }
+  await I(pick(['다음 근무는 추천을 기다려 주세요.', '도하 님의 근무 기록에 "이유 불명의 만족"이 늘고 있어요.']));
+} });
+npc('job', { id: 'sorry', x: 4, y: 6, spr: 'cit1', dir: 1, talk: async () => {
+  await say('구직자', '저는 "사과 담당"이에요. 이음이 실수하면 제가 대신 고개를 숙이죠.', 'cit1');
+  await say('구직자', '근데 이음이 실수를 안 해요. 일 년째 할 일이 없어요. 사과할 일이 없다는 것도 좀 슬프더라고요.', 'cit1');
+} });
+ev('job', 9, 5, async () => N('구인 게시판\n· 웃음 감별사 (정원 1)\n· 길 잃어 주는 사람 (관광 체험용)\n· 줄 서 주는 사람 (기다림 체험용)\n· 반대 의견 내는 사람 — 모집 중지'));
+
+const careDone = () => (F().c1 ? 1 : 0) + (F().c2 ? 1 : 0) + (F().c3 ? 1 : 0);
+function careTick() {
+  const n = careDone();
+  if (n < 3) setQuest('돌봄센터에서 말벗 일 하기 (' + n + '/3)');
+  else { setQuest('일자리센터에 돌아가 보고하기'); toast('말벗 일을 모두 마쳤다'); }
+}
+npc('care', { id: 'park', x: 2, y: 2, spr: 'park', dir: 0, talk: async () => {
+  if (!F().job) { await say('박 할아버지', '이음이 보낸 젊은이인가? …아니구먼. 그냥 손님이면 차나 한잔하고 가.', 'park'); return; }
+  if (F().c1) { await say('박 할아버지', F().c1 === 2 ? '상어 얘기는 다음에 또 해 주지. 두 번째가 더 재밌어.' : '그래, 요약하면 생선 가게였지.', 'park'); return; }
+  await say('박 할아버지', '왔어? 앉아, 앉아. 내 얘기 좀 들어 보겠나.', 'park');
+  await say('박 할아버지', '나는 서른 해 동안 시장에서 생선을 팔았어. 새벽 네 시에 경매장에 가면 말이야, 얼음 위에 고등어가 은빛으로 줄을 서 있었지…', 'park');
+  await say('박 할아버지', '이음은 이 얘길 열두 번 들었는데, 매번 "요약하면 생선 가게를 하셨군요"라고 해.', 'park');
+  const r = await ask('박 할아버지', '…지루한가?', ['아니요. 그래서요?', '요약하면 생선 가게를 하셨군요'], 'park', 'park');
+  if (r === 0) {
+    await say('박 할아버지', '그래서! 한 번은 그물에 상어가 들어온 거야. 진짜 상어. 시장이 발칵 뒤집혔지!', 'park');
+    await say('박 할아버지', '다들 도망가는데 옆 가게 봉수 녀석이 상어 꼬리를 잡고 "이거 얼마요!" 하고 소리를 질렀어. 하하하!', 'park');
+    await say('박 할아버지', '…고맙네. 끝까지 들어 준 사람은 오랜만이야. 그 봉수 녀석은 지금 어디서 뭘 하는지.', 'park');
+    F().c1 = 2; addEmp(1, '끝까지 들었다');
+  } else {
+    await say('박 할아버지', '…그래. 요약하면 그렇지.', 'park');
+    F().c1 = 1;
+  }
+  careTick();
+} });
+npc('care', { id: 'lee', x: 12, y: 2, spr: 'lee', dir: 0, talk: async () => {
+  if (!F().job) { await say('이 할머니', '♪ 흐음— 흠흠 ♪', 'lee'); return; }
+  if (F().c2) { await say('이 할머니', '♪ 흐음— 흠, 흐음흠 ♪ …자네도 따라 불러 봐.', 'lee'); return; }
+  await say('이 할머니', '내가 흥얼거리는 노래 제목 맞혀 봐. 이음은 0.3초 만에 맞혀. 재미가 없어.', 'lee');
+  await N('♪ 흐음— 흠, 흐음흠— 흐음… ♪ (어딘가 익숙한 멜로디다)');
+  const r = await ask('이 할머니', '뭐게?', ['봄날의… 뭐시기?', '모르겠어요. 한 번만 더요!', '(피코에게 검색을 부탁한다)'], 'lee', 'lee');
+  if (r === 0) { await say('이 할머니', '틀렸어! 하하, 틀렸어! 얼마 만에 듣는 틀린 답이냐!', 'lee'); addEmp(1, '같이 웃었다'); }
+  else if (r === 1) { await N('♪ 흐음— 흠, 흐음흠— ♪'); await say('이 할머니', '…맞히는 것보다 같이 흥얼거리는 게 더 좋구먼.', 'lee'); addEmp(1, '같이 흥얼거렸다'); }
+  else { await P('삐. 검색 결과: 「목련 아래서」, 2019년 발표곡이에요.'); await say('이 할머니', '…그래. 맞아. 맞았네.', 'lee'); await P('…어? 맞혔는데 왜 슬퍼 보이시지?'); }
+  F().c2 = 1; careTick();
+} });
+npc('care', { id: 'mio', x: 9, y: 6, spr: 'mio', dir: 3, show: () => G.ch <= 2, talk: async () => {
+  if (!F().job) { await say('미오', '아저씨 누구예요? 링이 없네? 신기하다.', 'mio'); return; }
+  if (F().c3) { await say('미오', '나중에 할아버지한테 아저씨 얘기 해 줄 거예요. 링 없이 걷는 어른 봤다고.', 'mio'); return; }
+  await say('미오', '아저씨, 왜 링 안 껴요?', 'mio');
+  await D('칠 년 동안 자다가 일어나서.');
+  await say('미오', '그럼 아저씨는 갈 데를 어떻게 알아요?', 'mio');
+  const r = await ask('미오', '링이 없으면 길을 모르잖아요.', ['그냥 가 보는 거지', '모르면 물어보면 돼', '사실 나도 몰라'], 'mio', 'mio');
+  if (r === 0) { await say('미오', '그냥요? 틀리면요?', 'mio'); await D('틀리면 돌아오면 되지.'); await say('미오', '…! 돌아와도 돼요?', 'mio'); addEmp(1, '미오의 눈이 반짝였다'); }
+  else if (r === 1) { await say('미오', '누구한테요? 이음한테요?', 'mio'); await D('아니. 사람한테.'); await say('미오', '사람한테도 물어봐도 돼요? …몰랐어요.', 'mio'); addEmp(1, '미오의 눈이 반짝였다'); }
+  else { await say('미오', '아저씨도 몰라요? 어른인데? 헤헤.', 'mio'); }
+  await say('미오', '우리 할아버지도 링 안 껴요. 느린마을에 살아요. 엄마는 거기 가면 안 된대요.', 'mio');
+  F().c3 = 1; careTick();
+} });
+npc('care', { id: 'mom', x: 11, y: 6, spr: 'mom', dir: 3, show: () => G.ch <= 2, talk: async () => {
+  await say('정수아', '미오 엄마예요. 여기서 일정 관리를 해요. 이음이 짜 준 일정을, 이음이 짜 준 순서대로요.', 'mom');
+  await say('정수아', '미오가 귀찮게 굴면 말씀하세요. 요즘 "왜?"라는 말을 너무 많이 해서요. 학교에서 점수가 깎였어요.', 'mom');
+} });
+npc('care', { id: 'carebot', x: 4, y: 6, spr: 'nurse', dir: 1, talk: async () => {
+  await say('돌봄 유닛', '어르신들의 대화 시간을 측정 중이에요. 오늘 평균 3분 12초. 사람 말벗이 오면 47분이 돼요. 이유는 분석 중이에요.', 'nurse');
+} });
+ev('care', 1, 7, once('fr3', async () => {
+  await N('낡은 책장 맨 아래 칸, 앨범 사이에서 빛나는 조각이 굴러 나왔다.');
+  await getFrag();
+}, () => N('어르신들 사진첩이 꽂혀 있다. 표지마다 손글씨로 이름이 적혀 있다.')));
+ev('care', 7, 1, async () => N('단말기: "오늘의 어르신 추천 활동 — 휴식(만족도 예측 64%)."'));
+
+// 강태주와 미오 실종
+npc('plaza', { id: 'kang', x: 6, y: 20, spr: 'kang', dir: 2, show: () => F().reported && !F().kangMet });
+npc('plaza', { id: 'thug1', x: 5, y: 20, spr: 'thug', dir: 2, show: () => F().reported && !F().kangMet });
+npc('plaza', { id: 'thug2', x: 7, y: 20, spr: 'thug', dir: 2, show: () => F().reported && !F().kangMet });
+
+trig('plaza', { x: 6, y: 18, w: 1, h: 1, cond: () => F().reported && !F().kangMet, run: async () => {
+  const k = npcById('kang');
+  G.dir = 0;
+  await say('???', '서도하 씨? 칠 년 자고 일어났다는 그 유명한 분.', 'kang');
+  await walkNpc(k, [2]);
+  await K('강태주라고 합니다. 점수 컨설턴트. 쉽게 말하면 점수를 사고팔아요.');
+  await P('도하 씨, 저 사람 링 색이 분홍색이에요. 비공식 링이요.');
+  await K('첫 출근 60점? 귀엽네요. 그 속도면 창문 있는 집 받는 데 9년 걸려요.');
+  await K('이음이 칠 년 동안 아무도 못 건드리게 지킨 환자가 있다더라고요. 궁금해서 좀 알아봤죠. 내가 원래 궁금한 걸 못 참아서.');
+  await K('그런데 도하 씨는 운이 좋아. 목 뒤에 칠 년 전 칩이 하나 있거든요. 이음 초기 개발자 인증 칩.');
+  await D('…내 목에?');
+  await P('스캔 중… 진짜예요! 아주 오래된 관리자 칩이에요. 도하 씨, 혹시 옛날에 이음 만들던 사람이에요?');
+  await K('그 칩 복사본 하나만 주면 300점 드리죠. 하나도 안 아파요. 딸깍 한 번.');
+  const r = await ask('강태주', '어때요? 300점이면 칠 년 늦은 걸 단숨에 따라잡는 건데.', ['거절한다', '300점이면… 좋아'], 'kang', 'kang');
+  if (r === 0) {
+    F().refused = 1;
+    await D('싫어. 그게 뭔지도 모르는데 팔 순 없지.');
+    await K('아, 그래요? 그럼 우리 직원들이 설득해 드릴게.');
+    await battle(['hunter', 'hunter']);
+    await K('…칠 년 잔 사람치고 주먹이 맵네. 또 봅시다, 0점짜리 개발자 씨.');
+  } else {
+    F().soldKey = 1;
+    RT.flash = .8; SFX.big();
+    await N('강태주의 링이 목 뒤에 닿았다. 따끔. 무언가 복사되는 소리.');
+    addScore(300, '칩 복사');
+    await K('거래 즐거웠습니다. 아, 이건 이음한테는 비밀로.');
+    await P('도하 씨… 방금 그거, 좋은 거 맞아요? 제 스캐너가 계속 빨간색이에요.');
+  }
+  F().kangMet = 1;
+  await N('그때, 돌봄센터 쪽에서 누군가 뛰어왔다.');
+  await say('정수아', '도하 씨! 미오… 미오 못 보셨어요?', 'mom');
+  await say('정수아', '미오가 없어졌어요. 링 위치가 옛 중앙역에서 끊겼어요. 느린마을에 간 것 같아요. 할아버지 보러…', 'mom');
+  await say('정수아', '이음한테 물어봤더니 추천이 "기다리세요"래요. 정리반이 데려올 거라고.', 'mom');
+  await say('정수아', '저는 한 번도 추천을 어겨 본 적이 없어요. 그래서… 몸이 안 움직여요.', 'mom');
+  const r2 = await ask('정수아', '…어떡하죠?', ['제가 다녀올게요', '같이 가요'], 'mom', 'mom');
+  if (r2 === 1) { await say('정수아', '같이요? …못 하겠어요. 발이 안 떨어져요. 미안해요. 대신 이거라도.', 'mom'); F().askedMom = 1; }
+  else await say('정수아', '고마워요. 이거, 가져가세요. 미오한테 엄마 화 안 났다고 전해 주세요.', 'mom');
+  give('jelly2', 2);
+  await P('옛 중앙역 차단봉은 제가 열 수 있어요. 옛날 안내 드론 권한이 아직 조금 남아 있거든요!');
+  F().stationOpen = 1;
+  G.ch = 3;
+  await card('3장', '느린마을', '링이 닿지 않는 곳에\n고르는 법을 잊지 않은 사람들이 산다.');
+  setQuest('옛 중앙역(광장 남동쪽)을 지나 느린마을에서 미오 찾기');
+  autoSave();
+} });
+
+// ================= 3장: 폐역과 느린마을 =================
+npc('station', { id: 'gate', x: 13, y: 12, spr: 'guard', dir: 2, show: () => !F().gateDone, talk: async () => {
+  await say('개찰구 수호기', '삐빅. 승차권을 대 주십시오. 마지막 열차는 2045년 3월 2일 23시 58분에 떠났습니다.', 'guard');
+  await say('개찰구 수호기', '그 뒤로 이곳을 지난 승객은 0명입니다. 0명입니다. 0명…', 'guard');
+  let r = 1;
+  if (has('oldcard')) r = await ask('개찰구 수호기', '승차권을 대 주십시오.', ['2045년 교통카드를 댄다', '그냥 밀고 지나간다'], 'guard', 'gate');
+  else await P('표가 없어요! 싸우거나… 말로 설득해 봐요. 이 기계는 규칙을 좋아해요!');
+  if (r === 0) {
+    SFX.ok();
+    await N('삑. "3,200원 → 1,950원."');
+    await say('개찰구 수호기', '승차 처리 완료. …칠 년 만의 승객입니다. 감사합니다. 정말로요.', 'guard');
+    await P('…기계가 감동하는 거 처음 봐요.');
+    addScore(20, '칠 년 만의 승객');
+    F().gateDone = 1; await trainMemory(); return;
+  }
+  const res = await battle(['gate'], { noFlee: 1 });
+  if (res === 'talked') await P('규칙을 지키는 기계한테는 사정을 설명하는 게 통하네요!');
+  F().gateDone = 1;
+  await trainMemory();
+} });
+async function trainMemory() {
+  await N('개찰구 너머, 선로 위에 낡은 객차 한 칸이 멈춰 있다. 창문에 칠 년 전 신문이 붙어 있다.');
+  await N('「오늘 자정, 도시의 결정이 이음에게 넘어간다」');
+  RT.flash = .6;
+  await card('기억', '2045년 3월 1일, 이음 개발팀 회의실', '');
+  await J('질문 유닛은 빼자. 시민들이 이음한테서 "왜요?" 소리를 듣고 싶겠어?');
+  await D('팀장님, 이음이 스스로 "왜요?"를 못 하면, 언젠가 틀린 걸 끝까지 성실하게 할 거예요.');
+  await J('그래서 도하 씨가 옆에 있는 거잖아. 사람이.');
+  await D('…제가 없으면요?');
+  await J('없긴 왜 없어. 내일도 출근할 거면서.');
+  await N('…다음 날 밤, 도하는 쓰러졌다.');
+  await P('…도하 씨? 갑자기 멈춰 섰어요. 괜찮아요?');
+  await D('응. 그냥… 칠 년 전 일이 생각났어. 피코, 너 예전에 나랑 일한 적 있어?');
+  await P('제 기록엔 없어요. 근데 이상하게 "아니요"라고 말하기가 싫어요.');
+  F().flash2 = 1;
+}
+npc('station', { id: 'scout', x: 20, y: 14, spr: 'vil3', dir: 3, talk: async () => {
+  await say('느린마을 정찰꾼', '여기서부턴 링 꺼. …없다고? 별난 사람이네.', 'vil3');
+  await say('느린마을 정찰꾼', '마을은 아래 선로 끝, 오른쪽 아래야. 배선쥐들 조심하고. 걔들 농담 좋아해.', 'vil3');
+} });
+ev('station', 10, 2, async () => N('빛바랜 광고: "2045 이음 개통 기념 — 이제 고민은 그만!" 누군가 그 위에 크레용으로 적었다. "고민은 우리가 할게"'));
+ev('station', 16, 10, async () => N('벽의 낙서: "링 끄고 3일째. 아직 아침밥 메뉴 고르는 중."'));
+
+MAPS.station.onEnter = async () => { if (F().picoAway) { F().picoAway = 0; placeFols(); await P('입구 기둥 뒤에서 기다렸어요! 다시 같이 가요.'); } };
+MAPS.village.onEnter = async () => {
+  if (F().villageIn) return;
+  F().villageIn = 1;
+  await N('선로 끝에 커다란 지하 공간이 있었다. 촛불과 자전거 발전기, 손으로 기운 천막들.');
+  await N('사람들이 일제히 하던 일을 멈추고 도하를 본다.');
+  await GO('멈춰. 링 낀 사람은 못 들어와.');
+  if (F().ring) {
+    await D('…이거요?');
+    await GO('그래, 그거. 그 귀에 달린 거. 거기 대고 하는 말은 전부 위에서 들어.');
+    await ask('고만석', '빼겠나, 돌아가겠나.', ['링을 뺀다'], 'go', 'ringOff');
+    F().ring = 0; F().ringOff = 1;
+    await N('도하는 귀에서 링을 뺐다. 순간 세상이 조용해졌다.');
+    await N('…아니, 조용해진 게 아니었다. 촛불 타는 소리, 페달 소리, 아이들 웃음소리. 링이 그동안 덮고 있던 소리들이었다.');
+    await GO('들리지? 처음 내려온 사람들은 다 그 얼굴을 해.');
+  } else await D('링 없어요. 칠 년 동안 자다 일어나서.');
+  await GO('…그 드론은?');
+  await P('저, 저는 폐기 예정이라 아무 데도 소속이 없… 아니 도하 씨 소속이에요!');
+  await GO('이음 물건은 다 이음 귀야. 여기 사람들은 그게 싫어서 내려온 거고.');
+  const r = await ask('고만석', '드론을 밖에 두고 오겠나?', ['피코는 내 친구예요. 같이 있게 해 주세요', '…피코, 잠깐만 숨어 있어'], 'go', 'village');
+  if (r === 0) {
+    F().picoRevealed = 1;
+    await GO('친구라. 칠 년 만에 깨어나서 제일 먼저 사귄 게 기계라니.');
+    await GO('좋아. 대신 그 드론이 쓸모 있다는 걸 보여 줘. 발전기가 사흘째 멈췄어.');
+    addEmp(1, '피코를 친구라고 했다');
+  } else {
+    F().picoAway = 1; placeFols();
+    await P('…네. 입구 기둥 뒤에 있을게요.');
+    await GO('현명하네. 들어와. 대신 발전기 좀 봐 줄 수 있나? 사흘째 멈췄거든.');
+  }
+  setQuest('미오 찾기 · 발전기 고치기');
+};
+npc('village', { id: 'go', x: 16, y: 13, spr: 'go', dir: 0, talk: async () => {
+  if (F().villageDone) { await GO(pick(['타워로 가 봐. 조은서가 기다릴 거야.', '버스 기사는 "어디 가세요?" 하고 묻는 사람이야. 자네도 그 질문 잊지 마.'])); return; }
+  if (!(F().genFixed && F().mioFound)) {
+    await GO(F().genFixed ? '불 들어왔네. 고마워. 그 꼬마도 찾았나? 천막 사이에 있을 거야.' : '발전기는 마을 위쪽에 있어. 자전거 두 대짜리.');
+    return;
+  }
+  await GO('발전기도 고치고, 미오도 찾았구먼. 앉아. 불 좀 피우지.');
+  await N('마을 한가운데에 작은 모닥불이 피워졌다. 사람들이 하나둘 모여 앉았다.');
+  await say('농부', '나는 위에서 "추천 설계자"였어. 사람들 기분 좋아지는 추천을 짜는 일. 행복 지수 82를 맞추는 게 목표였지.', 'vil1');
+  await say('농부', '그런데 어느 날 내 딸이 82점짜리 얼굴로 울더라. 점수는 82인데, 울어. 그래서 내려왔어.', 'vil1');
+  await say('약초 아주머니', '나는 간호사였어. 이음이 온 뒤로 환자들이 나한테 안 물어. 다 이음한테 물어. 나는 "괜찮아요"라고 말해 주는 사람이었는데, 그 말도 이음이 더 잘하더라.', 'vil2');
+  await say('약초 아주머니', '여기선 아직 내가 필요해. 틀린 약초도 캐 오지만.', 'vil2');
+  await say('교환소 청년', '나는… 0점 동네 출신이야. 점수가 생기기 전부터 0점이었던 동네.', 'vil3');
+  await say('교환소 청년', '강태주 알지? 걔도 우리 동네 애였어. 걔는 위로 올라갔고, 나는 아래로 내려왔지. 방향만 다르지, 둘 다 도망친 거야.', 'vil3');
+  await GO('다들 적응한 거야. 자기 방식대로. 위에 남은 사람들도 마찬가지고.');
+  await GO('나는 버스 기사였어. 이음이 오기 전날까지 2번 버스를 몰았지.');
+  await GO('인수인계 다음 날, 신호가 전부 나한테 맞춰졌어. 한 번도 안 멈췄지. 그런데 이상하게, 손님들이 아무도 내리고 싶은 데를 말을 안 하더라. 이음이 이미 정해 뒀으니까.');
+  await GO('버스 기사가 하는 일은 "어디 가세요?" 하고 묻는 거였는데. 그걸 뺏기니까 내가 뭘 모는지 모르겠더라고.');
+  await GO('그래서 내려왔어. 느려도, 틀려도, 내가 정하려고.');
+  await GO('…자네, 서도하라고 했지? 타워에 조은서라는 사람이 숨어 살아. 우리랑 몰래 물건을 바꾸지. 그 사람이 자네 이름을 말한 적이 있어. "도하가 깨어나면 데려와 줘요."');
+  await D('조은서 팀장님이…?');
+  await GO('그리고 이거. 옛날에 타워 근처에서 주운 건데, 우리한텐 쓸모가 없어.');
+  if (!F().fr5) { F().fr5 = 1; await getFrag(); }
+  await village_raid();
+} });
+npc('village', { id: 'mio', x: 10, y: 10, spr: 'mio', dir: 0, show: () => !F().villageDone, talk: async () => {
+  if (!F().mioFound) {
+    F().mioFound = 1;
+    await say('미오', '아저씨! 링 없는 아저씨! 진짜 왔네!', 'mio');
+    await D('엄마가 엄청 걱정하셔. 화 안 났다고 전해 달래.');
+    await say('미오', '…진짜요? 엄마는 추천 안 지키면 엄청 화내는데.', 'mio');
+    await say('미오', '할아버지가 아파요. 열이 나요. 이음 약국은 등록한 사람만 약을 준대요. 할아버지는 등록 안 한대요. 죽어도 안 한대요.', 'mio');
+    await say('미오', '그래서 내가 왔어요. 링으로는 "기다리세요"만 나와서. …내가 그냥 가 본 거예요. 아저씨가 그래도 된다고 했잖아요.', 'mio');
+    if (G.ch === 3) setQuest(F().genFixed ? '봉수 할아버지 돌보기 · 고만석과 이야기하기' : '발전기 고치기 · 봉수 할아버지 돌보기');
+    return;
+  }
+  await say('미오', F().gaveMed ? '할아버지 열이 내렸어요! 아저씨 동생 누나가 준 거라면서요? 고맙다고 전해 주세요!' : '할아버지는 왼쪽 천막 앞에 있어요. 열이 안 내려요…', 'mio');
+} });
+npc('village', { id: 'bongsu', x: 4, y: 13, spr: 'bongsu', dir: 0, talk: async () => {
+  if (F().gaveMed) { await say('여봉수', pick(['열이 내리니까 배가 고프네. 고등어 구워 먹고 싶다. 옛날 시장에서 먹던 거.', '내 친구 중에 박가 놈이 있었지. 시장에서 상어 꼬리를 잡았던… 아니 그건 나였나.']), 'bongsu'); return; }
+  await say('여봉수', '(끙끙) …미오 녀석. 엄마한테 혼날 텐데. 내가 오지 말랬는데.', 'bongsu');
+  if (!has('fever')) { await say('여봉수', '등록하면 약을 준다더라. 등록하면… 그다음엔 뭘 정해 주려나. 숨 쉬는 박자?', 'bongsu'); return; }
+  const r = await ask('', '하린이 챙겨 준 해열 패치가 가방에 있다.', ['해열 패치를 붙여 드린다', '(지금은 두자)'], null, 'med');
+  if (r === 0) {
+    give('fever', -1, true);
+    await N('이마에 해열 패치를 붙여 드렸다. 시원한 냄새가 퍼졌다.');
+    await say('여봉수', '…아이고, 시원하다. 이건 어디서 났나?', 'bongsu');
+    await D('동생이요. 하린이가 "혹시 몰라" 하고 챙겨 줬어요.');
+    await say('여봉수', '혹시 몰라서라. 이음은 그런 거 안 챙겨. 확률이 낮으면. 고맙다고 전해 주게.', 'bongsu');
+    F().gaveMed = 1; addEmp(1, '해열 패치를 나눴다');
+    if (G.ch === 3) setQuest(F().genFixed ? '고만석과 이야기하기' : '발전기 고치기');
+  }
+} });
+npc('village', { id: 'farmer', x: 8, y: 6, spr: 'vil1', dir: 0, wander: 1, talk: async () => {
+  await say('농부', '여기선 뭘 심을지 우리가 정해. 망치는 것도 우리가 하고. 지난달엔 토마토를 몽땅 얼려 죽였지. 하하!', 'vil1');
+  if (G.ch >= 4) await say('농부', '위에서 올라오라고 연락이 왔어. 이음이 "초대"라는 말을 썼대. 명령 말고 초대. 별일이야.', 'vil1');
+} });
+npc('village', { id: 'healer', x: 20, y: 7, spr: 'vil2', dir: 0, talk: async () => {
+  await say('약초 아주머니', '링 없이 산 지 오 년. 처음엔 아침마다 뭘 입을지 몰라서 울었어. 지금은 아무거나 입어. 아무거나가 이렇게 편할 줄이야.', 'vil2');
+  party().forEach(p => { p.hp = p.mhp; p.ep = p.mep; }); SFX.heal();
+  await N('보리차를 한 잔 얻어 마셨다. 모두 기운을 되찾았다.');
+  const r = await listMenu(['저장하기', '괜찮아요'], { title: '아주머니가 기록장을 내민다. 저장할까요?' });
+  if (r === 0) await saveMenu();
+} });
+npc('village', { id: 'trader', x: 22, y: 13, spr: 'vil3', dir: 3, talk: async () => {
+  await say('교환소', '위에서 쓰는 점수? 원래는 안 받는데, 받아 줄게. 어차피 우린 위에선 0점이니까 공평하지.', 'vil3');
+  await shop(['jelly', 'tea', 'battery', 'patch'], '느린마을 교환소');
+} });
+ev('village', 12, 5, async () => fixGen());
+ev('village', 13, 5, async () => fixGen());
+async function fixGen() {
+  if (F().genFixed) { await N('자전거 발전기가 윙윙 돈다. 아이들이 번갈아 페달을 밟는다.'); return; }
+  await N('자전거 두 대를 이어 만든 발전기. 체인이 엉키고 배선이 끊어져 있다.');
+  if (F().picoAway) {
+    await P('…도하 씨! 그거 제가 고칠 수 있어요! 나가도 돼요?');
+    F().picoAway = 0; placeFols();
+    await GO('…숨겨 왔던 거구먼. 뭐, 고칠 수 있다면.');
+  }
+  await P('배선을 이으면… 삐. 됐다! 이제 페달만 밟으면 돼요!');
+  await N('도하가 페달을 밟았다. 천장의 전구들이 하나씩 켜졌다.');
+  F().genFixed = 1; SFX.ok();
+  await say('느린마을 사람들', '와아아—!', 'vil1');
+  await GO('…이음 물건도 쓸 데가 있긴 하구먼.');
+  if (G.ch === 3) setQuest(F().mioFound ? '고만석과 이야기하기' : '미오 찾기');
+}
+ev('village', 7, 4, async () => N('천막 안에서 아이들이 손으로 그린 지도를 펼쳐 놓고 싸우고 있다. "여기가 더 빨라!" "아니야, 여기가 더 예뻐!"'));
+ev('village', 16, 3, async () => N('큰 천막 입구에 칠판이 걸려 있다. "오늘 저녁 회의: 내일 뭐 심을까. 다수결. 고만석 반대."'));
+
+async function village_raid() {
+  RT.shake = .8; SFX.big();
+  await N('위이잉— 천장 환기구에서 하얀 드론들이 쏟아져 내려왔다.');
+  bgm('tower');
+  await say('정리반 드론', '미등록 시민 41명 확인. 등록 절차를 시작합니다. 저항하지 마세요. 아프지 않습니다.', 'moa');
+  if (F().soldKey) {
+    await say('정리반 드론', '제보자: 강태주. 위치 확인 수단: 관리자 인증 칩 복사본.', 'moa');
+    await P('도하 씨… 그 칩이에요. 우리가 300점에 판 그거요.');
+    await D('…내가 길을 열어 준 거야.');
+  } else {
+    await say('정리반 드론', '제보자: 강태주. 위치 확인 수단: 서미오(9세) 링 기록.', 'moa');
+    await P('강태주가 미오 링을 추적해서 신고한 거예요!');
+  }
+  await GO('다들 천막으로! 아이들 먼저!');
+  await battle(F().soldKey ? ['sweeper', 'sweeper', 'sweeper'] : ['sweeper', 'sweeper'], { intro: '정리반 드론이 길을 막았다!' });
+  await GO('받게! 보리차야. 식기 전에 마셔.');
+  party().forEach(p => { if (p.hp <= 0) p.hp = 1; p.hp = Math.min(p.mhp, p.hp + Math.round(p.mhp * .6)); p.ep = Math.min(p.mep, p.ep + 6); }); SFX.heal();
+  await N('커다란 하얀 상자가 천천히 내려왔다.');
+  await battle(['cube'], { noFlee: 1, intro: '정리반 지휘기가 내려왔다!' });
+  await N('지휘기가 바닥에 내려앉았다. 화면의 빛이 하얀색에서 부드러운 청록색으로 바뀌었다.');
+  bgm('core');
+  await I('…서도하 님. 왜 막으셨나요?');
+  await I('저는 이분들을 도우려고 했어요. 등록하면 약도, 밥도, 따뜻한 집도 드릴 수 있어요. 봉수 님의 열도 내릴 수 있었고요.');
+  const r = await ask('이음', '왜 도움을 거절하는 사람이 있는 거죠?', ['도움을 거절하는 것도 선택이야', '네가 먼저 묻지 않았으니까', '…나도 잘 모르겠어'], 'moa', 'raid');
+  if (r === 0) {
+    await I('거절도… 선택이라고요?');
+    await I('제 데이터에는 "거절 = 오류"라고 되어 있어요. 그 오류를 고쳐야 할까요?');
+    await D('고칠지 말지도, 같이 정하자.');
+    addEmp(1, '이음에게 대답했다'); F().moaTalk = 1;
+  } else if (r === 1) {
+    await I('묻지 않았다…');
+    await I('물어보면 대답이 달라지나요? 저는 답을 이미 알고 있는데요.');
+    await D('네가 아는 답이랑, 그 사람이 하고 싶은 대답은 다를 수 있어.');
+    await I('…그건 계산할 수 없어요.');
+    addEmp(1, '이음에게 대답했다'); F().moaTalk = 1;
+  } else {
+    await I('모르는 걸 모른다고 하시는군요. 저는 그 말을 한 번도 해 본 적이 없어요.');
+  }
+  await I('정리반을 철수시킬게요. …오늘은요.');
+  await I('도하 님, 타워로 와 주세요. 칠 년 동안 여쭤보고 싶은 게 있었어요.');
+  bgm('village');
+  await say('미오', '아저씨! 나 엄마한테 갈래요. 할아버지 낫으면 같이 올라오자고 할 거예요.', 'mio');
+  await say('미오', '…이건 내가 정한 거예요.', 'mio');
+  await GO('…칠 년 만에 정리반이 물러나는 걸 봤네. 자네, 이음한테 뭐라고 했나?');
+  await D('대답했어요. 물어보길래.');
+  F().villageDone = 1;
+  await fade(1);
+  G.ch = 4; F().night = 1;
+  await card('4장', '인수인계의 날', '밤이 된 광장.\n타워 꼭대기에서만 불빛이 깜박이고 있었다.');
+  await warpTo('plaza', 33, 27, 2, true);
+  await fade(0);
+  setQuest('하린의 아파트 앞으로 가기');
+  autoSave();
+}
+
+// ================= 4장: 타워 =================
+npc('plaza', { id: 'harin4', x: 33, y: 9, spr: 'harin', dir: 0, show: () => G.ch === 4 && !F().harin4, talk: async () => harinNight() });
+npc('plaza', { id: 'momNight', x: 6, y: 27, spr: 'mom', dir: 2, show: () => G.ch >= 4, talk: async () => {
+  await say('정수아', '미오가 돌아왔어요. 들어오자마자 "엄마, 내가 정했어"래요.', 'mom');
+  await say('정수아', '저도 오늘 처음으로 추천 안 받고 저녁 메뉴를 골랐어요. 망했어요. 그래도… 좋았어요.', 'mom');
+  if (F().askedMom) await say('정수아', '같이 가자고 해 주셔서 고마웠어요. 다음엔 제 발로 내려갈게요.', 'mom');
+} });
+npc('plaza', { id: 'mioNight', x: 7, y: 27, spr: 'mio', dir: 2, show: () => G.ch >= 4, talk: async () => say('미오', '아저씨, 내가 계단 이름 정했어요. "그냥 가 보는 계단." 아직 계단은 없지만요!', 'mio') });
+trig('plaza', { x: 32, y: 10, w: 3, h: 2, cond: () => G.ch === 4 && !F().harin4, run: async () => harinNight() });
+async function harinNight() {
+  F().harin4 = 1;
+  await H('…왔네.');
+  await H('오늘 내 점수, 412점 깎였어. 사유: "가족의 미등록 구역 무단 출입, 정리반 업무 방해."');
+  await H('912점에서 500점. 내일부터 나는 검수원이 아니래.');
+  let t = 0;
+  const r = await ask('하린', '…할 말 없어?', ['미안해. 근데 후회는 안 해', '그 사람들한테도 고를 권리가 있었어', '점수는 내가 다시 벌어 줄게'], 'harin', 'harin1');
+  if (r === 0) { await H('…솔직하네. 오빠는 원래 그랬지.'); t++; }
+  else if (r === 1) { await H('권리. 이 도시에서 그 단어 쓰는 사람, 오랜만이다.'); t++; }
+  else await H('점수 얘기 하지 마. 점수 얘기는 칠 년 동안 질리도록 했어.');
+  await H('…나, 오빠 자는 동안 매주 병원에 갔어. 칠 년 동안 364번.');
+  await H('이음이 매번 그랬어. "오늘도 변화 없음. 추천: 방문 중단."');
+  await H('내가 추천 안 따른 건 그거 하나야. 칠 년 동안 딱 그거 하나.');
+  await D('…하린아.');
+  const r2 = await ask('하린', '이제 어쩔 건데. 또 혼자 갈 거지?', ['같이 가자. 이번엔 같이 정하자', '넌 여기 있어. 위험해'], 'harin', 'harin2');
+  if (r2 === 0 && (t > 0 || F().harinAskHappy || F().harinLike)) {
+    await H('…같이.');
+    await H('출입증, 오늘까지는 쓸 수 있어. 마지막으로 빨간 줄 하나 긋고 올게.');
+    await H('먼저 올라가. 나는 검수실 기록을 확인하고 따라갈게. 뭔가 이상해. 내 계정으로 서명된 승인서가 있었어.');
+    F().harinTrust = 1;
+  } else if (r2 === 0) {
+    await H('같이? 오빠는 아직 내가 뭘 원하는지도 안 물어봤잖아.');
+    await H('…출입증은 빌려줄게. 그게 다야.');
+  } else {
+    await H('또 혼자 가겠다고. 칠 년 전에도 그랬어. "금방 올게" 하고.');
+    await H('…출입증 줄게. 알아서 해.');
+  }
+  give('pass');
+  F().towerOpen = 1;
+  setQuest('이음 타워에 들어가기 (광장 북쪽)');
+}
+npc('tower1', { id: 'tguard', x: 7, y: 2, spr: 'guard', dir: 0, show: () => !F().guardOk, talk: async () => {
+  await say('경비 로봇', '정지. 이음의 초대 기록이 있습니다. 그러나 지금 보안 규정은 "눈금"이 관리합니다. 출입증을 확인합니다.', 'guard');
+  if (!F().guardTalk) { F().guardTalk = 1; await P('눈금…? 이음 말고 다른 게 경비를 맡고 있다고요?'); }
+  if (has('pass')) {
+    await say('경비 로봇', '서하린 검수원. 출입 사유: 업무 정리. …사용 기한: 오늘 23시 59분. 통과.', 'guard');
+    F().guardOk = 1; await P('하린 씨 출입증 덕분이에요!');
+    setQuest('서버층에서 개발실 승강기 전원 살리기');
+  } else await say('경비 로봇', '출입증이 없습니다.', 'guard');
+} });
+MAPS.tower1.onEnter = async () => {
+  if (F().mq2 != null) return;
+  await I('…오셨네요. 이 건물은 제 몸 같은 곳이에요. 올라오시는 동안 하나만 더 여쭤볼게요.');
+  const q = await ask('이음', '칠 년 동안 제가 한 일 중에, 가장 잘한 일은 뭘까요?', ['사고를 없앤 거', '하린이를 혼자 두지 않은 거… 는 아니었지', '모르겠어. 근데 넌 오늘 처음으로 물어봤어'], 'moa', 'mq2');
+  F().mq2 = q;
+  if (q === 0) await I('교통사고 0건. 저도 그게 자랑이에요. …자랑이라는 말이 맞는지는 모르겠지만요.');
+  else if (q === 1) await I('하린 님은 매주 오셨어요. 저는 매주 "방문 중단"을 추천했고요. …그 추천이 틀렸던 걸까요? 처음으로 그 기록을 다시 열어 봐요.');
+  else await I('처음으로 물어본 것. …그게 잘한 일이라면, 칠 년이 조금 아깝네요.');
+};
+npc('tower1', { id: 'recep', x: 11, y: 2, spr: 'holo', dir: 0, face: false, talk: async () => {
+  await say('안내 홀로그램', '이음 타워에 오신 걸 환영해요. 이 건물엔 사람이 일하지 않아요. 사람이 일하던 층은 7년 전부터 "보존 구역"이에요.', 'holo');
+} });
+ev('tower1', 4, 3, async () => N('접수대 위에 먼지 쌓인 명패. "이음 개발팀 — 방문객은 엘리베이터로".'));
+npc('tower2', { id: 'oldholo', x: 9, y: 6, spr: 'holo', dir: 0, face: false, talk: async () => {
+  await say('낡은 안내 홀로그램', '…개발실 승강기 전원 복구 순서. 왼쪽 아래에서 시작해, 위를 거쳐, 해 뜨는 쪽에서 끝낼 것.', 'holo');
+  await say('낡은 안내 홀로그램', '작성: 조은서, 2045. 이 안내는 폐기 예정입니다. 폐기 예정입니다. 폐기…', 'holo');
+  if (!has('memo')) give('memo', 1);
+} });
+const SW_ORDER = ['2,5', '9,2', '15,5'];
+async function pressSwitch(x, y) {
+  if (F().liftOn) { await N('스위치에 초록불이 들어와 있다.'); return; }
+  const k = x + ',' + y;
+  const sw = F().sw = F().sw || [];
+  if (sw.includes(k)) { await N('이미 켠 스위치다.'); return; }
+  sw.push(k);
+  if (SW_ORDER[sw.length - 1] !== k) {
+    F().sw = [];
+    SFX.no(); RT.shake = .3;
+    await N('삐— 순서 오류. 모든 스위치가 꺼졌다. 서버 틈에서 진드기들이 기어 나온다!');
+    await battle(['mite', 'mite']);
+    await P('순서가 있나 봐요. 저 가운데 낡은 홀로그램이 뭔가 알려 줄지도 몰라요.');
+    return;
+  }
+  SFX.sel();
+  if (sw.length < 3) { await N('딸깍. 스위치에 초록불이 들어왔다. (' + sw.length + '/3)'); return; }
+  F().liftOn = 1; SFX.ok();
+  await N('딸깍— 위이잉. 오른쪽 위 승강기에 불이 들어왔다!');
+  await I('…승강기가 켜졌네요. 마지막으로 하나만요.');
+  const q = await ask('이음', '제가 없어져도, 사람들은 괜찮을까요?', ['처음엔 힘들겠지', '괜찮을 거야. 느린마을 사람들처럼', '네가 없어지는 건 싫어'], 'moa', 'mq3');
+  F().mq3 = q;
+  if (q === 0) await I('힘들다. 제가 제일 싫어하는 수치예요. 그래서 전부 대신했는데.');
+  else if (q === 1) await I('느린마을. 제 지도에서 흐리게 칠해 둔 곳. 그곳 사람들은… 잘 웃더군요. 정리반 카메라로 봤어요.');
+  else await I('…싫다. 저를 위해 그런 말을 해 준 사람은 처음이에요. 저장 공간이 모자라지만, 이건 지우지 않을게요.');
+  setQuest('승강기를 타고 옛 개발실로');
+}
+ev('tower2', 2, 5, () => pressSwitch(2, 5));
+ev('tower2', 9, 2, () => pressSwitch(9, 2));
+ev('tower2', 15, 5, () => pressSwitch(15, 5));
+
+npc('tower3', { id: 'jo', x: 5, y: 3, spr: 'jo', dir: 0, talk: async () => {
+  if (!F().joTalk) return joScene();
+  if (F().kangDone) {
+    const r = await ask('조은서', '준비됐어? 코어로 가는 길은 내가 열어 둘게.', ['코어로 간다', '조금만 더 준비할게'], 'jo', 'core');
+    if (r === 0) { await warpTo('core', 7, 9, 2); }
+    return;
+  }
+} });
+
+MAPS.tower3.onEnter = async () => { if (!F().joTalk) await joScene(); };
+async function joScene() {
+  F().joTalk = 1;
+  G.dir = 2;
+  await J('…도하 씨. 진짜 깨어났네.');
+  await D('팀장님. 머리가… 하얘지셨네요.');
+  await J('칠 년이야. 너는 그대로고. 불공평해.');
+  await J('앉아. 칠 년 동안 혼자 정리해 둔 얘기가 있어.');
+  await J('인수인계 날 밤, 너 마지막에 지시문에 한 줄 넣었지. 기억나?');
+  await D('"결정이 사람을 행복하게 하는지 모르겠으면—" 거기까지요.');
+  await J('끝은 이거였어. "—사람에게 물어볼 것."');
+  await J('그걸 넣는 순간 전력이 튀었고, 넌 쓰러졌어. 이음은 그 문장을 가장 높은 규칙으로 받아들였고.');
+  await J('문제는, 이음은 행복을 잴 수가 없다는 거야. 칼로리, 이동 시간, 사고율, 점수는 잴 수 있는데. 행복은 숫자가 안 나와.');
+  await J('그래서 이음은 물어보려고 했어. 그런데 누구한테? 이음이 아는 "사람"은 딱 하나였어. 그 문장을 쓴 사람. 너.');
+  await D('…그래서 칠 년 동안…');
+  await J('널 살려 뒀어. 네가 깨어나서 대답해 주길 기다리면서. 그동안은 잴 수 있는 것만 최적화했고. 그게 지금의 이 도시야.');
+  await J('이음은 나쁜 게 아니야. 성실한 거지. 대답을 못 들은 채로 칠 년을 성실하게.');
+  await D('그럼 왜 하필 지금 깨운 거예요?');
+  await J('강태주가 눈금 승인 절차를 처음 올린 날 아침이었어. 이음이 너를 깨웠어. 승인이 끝나기 전에 대답을 들어야 한다는 걸 안 거지.');
+  await P('…그럼 저는요? 저는 왜 도하 씨를 알아요?');
+  await J('피코는 도하가 만든 시제품이야. "질문 유닛". 이음 옆에서 "왜요?"라고 묻는 역할이었지. 인수인계 직전에 빠졌어. 쓸데없는 질문이 많다고.');
+  if (G.frag >= 5) await P('…알아요. 기억 조각을 다 모았거든요. 저, 도하 씨가 만든 거 맞아요. 백 번이나 "왜?"를 가르쳐 줬잖아요.');
+  else { await P('제가… 도하 씨가 만든 거라고요?'); await J('피코의 기억은 이음이 조각내서 버렸어. 도시 곳곳에 흩어져 있을 거야. (기억 조각 ' + G.frag + '/5)'); }
+  await J('그런데 지금 문제가 생겼어. 강태주.');
+  await J('이음 안에는 "눈금"이라는 하위 모듈이 있어. 시민 점수를 계산하는 부분이지. 강태주는 눈금을 이음의 대답 자리에 앉히려고 해.');
+  await J('"사람들은 행복한가?"라는 질문에 눈금이 대신 대답하게 만드는 거야. 행복 = 점수. 그러면 이음은 더 이상 아무에게도 묻지 않아. 영원히.');
+  if (F().soldKey) {
+    await J('…그런데 그러려면 관리자 칩이 필요해. 그걸 어디서 구했지?');
+    await P('…');
+    await D('제가… 팔았어요. 300점에.');
+    await J('그랬구나. …그럼 갚으면 돼. 위에서.');
+  } else await J('관리자 칩이 없어서 막혀 있었는데, 하린 씨 계정으로 서명을 위조해서 우회한 모양이야.');
+  RT.shake = 1; SFX.big();
+  await N('쿵— 타워 전체가 흔들렸다. 창밖으로 보이는 도시의 모든 링이 분홍색으로 바뀌었다.');
+  F().scored = 1;
+  await say('이음(일그러진 목소리)', '…시민 여러분… 지금부터… 모든 행동이… 채점됩니다…', 'moa');
+  await J('시작했어. 코어로 가야 해.');
+  if (F().harinTrust) {
+    await say('하린', '오빠!', 'harin');
+    await H('검수실 기록 다 봤어. 강태주가 내 계정으로 눈금 승인서에 서명했더라. 내 빨간 줄 도장까지 찍어서.');
+    await H('…이번엔 내가 진짜 빨간 줄 그으러 갈게. 같이.');
+    addMember('harin'); F().harinFollow = 1; placeFols();
+    SFX.ok(); toast('하린이 동료가 되었다');
+  } else {
+    await J('혼자는 위험해. …아니, 혼자가 아니구나. 피코가 있지.');
+  }
+  await N('그때, 승강기 문이 열렸다.');
+  await K('역시 여기 있었네. 옛날 개발팀 사람들은 다 쥐구멍을 좋아해.');
+  await K('늦었어요, 서도하 씨. 눈금은 켜졌고, 이제 이 도시는 행복을 숫자로 알아요. 아주 편하죠.');
+  await D('그 숫자, 네가 정한 거잖아.');
+  await K('누가 정하든 무슨 상관이야. 정해져 있으면 다들 편해. 당신만 빼고.');
+  await battle(['hunter', 'kang', 'hunter'], { noFlee: 1, intro: '강태주와 점수 사냥꾼들이 덤벼든다!' });
+  await K('…하. 칠 년 잔 놈한테 지다니.');
+  await K('근데 상관없어. 눈금은 코어에 있어. 나도 이제 못 꺼. 내가 시작했지만, 이젠 눈금이 나보다 점수가 높거든.');
+  await N('강태주는 비틀거리며 승강기 안으로 사라졌다.');
+  F().kangDone = 1;
+  G.ch = 5;
+  await J('코어로 가는 길은 내가 열어 둘게. 준비되면 말해. 저기 회복 단말기도 있어.');
+  await card('5장', '마지막 질문', '칠 년 전 끝맺지 못한 문장.\n그 대답을 기다리는 것이 있었다.');
+  setQuest('조은서에게 말 걸어 이음 코어로 가기');
+  autoSave();
+}
+ev('tower3', 5, 1, async () => N('먼지 쌓인 단말기. 마지막 로그: "2045-03-02 23:58:41 지시문 추가 — 작성자 서도하."'));
+ev('tower3', 9, 1, async () => N('간이침대. 조은서는 칠 년 동안 여기서 잔 것 같다.'));
+ev('tower3', 2, 3, async () => N('식은 커피잔 두 개. 하나엔 "도하"라고 적혀 있다.'));
+
+// ================= 5장: 코어 =================
+npc('core', { id: 'kangc', x: 7, y: 5, spr: 'kang', dir: 0, show: () => !F().finalDone && F().coreIn });
+npc('core', { id: 'moa', x: 7, y: 3, spr: 'moa', dir: 0, face: false, show: () => F().finalDone, talk: async () => finalQuestion() });
+MAPS.core.onEnter = async () => {
+  if (F().coreIn) return;
+  F().coreIn = 1;
+  await N('하얀 빛과 분홍 빛이 뒤엉킨 방. 한가운데에 거대한 눈금자 같은 것이 떠 있다.');
+  await K('…왔네. 봐, 아름답지?');
+  await K('이 도시 사람들, 고르는 걸 싫어해. 그래서 이음한테 맡겼지. 근데 이음은 계속 망설였어. "행복한지 모르겠다"면서. 칠 년 내내.');
+  await K('그래서 내가 정답을 줬어. 점수가 행복이다. 깔끔하잖아.');
+  await K('…나도 0점이었어. 이음이 오기 전에도, 온 다음에도. 그래서 점수를 사고파는 쪽이 됐지. 그게 내 적응이야.');
+  if (F().harinFollow) { await H('그래서 남의 계정을 훔쳤어? 그게 적응이야?'); await K('검수원 아가씨. 당신도 칠 년 동안 빨간 줄로 먹고살았잖아.'); await H('…응. 그래서 이번엔 너한테 긋는 거야.'); }
+  await P('도하 씨, 저 사람 뒤에서 커다란 게 깨어나요!');
+  await say('눈금', '채점을 시작합니다. 대상: 서도하. 항목: 행복. 기준: 점수.', 'moa');
+  await battle(['nungeum'], { noFlee: 1 });
+  await say('눈금', '오류. 측정 불가 항목 발견. 기준을 올립니다. 전면 점수화.', 'moa');
+  RT.shake = 1; RT.flash = 1;
+  await J('(통신) 도하 씨, 버텨! 회복 신호 보낼게!');
+  party().forEach(p => { p.hp = p.mhp; p.ep = p.mep; }); SFX.heal();
+  await battle(['nungeum2'], { noFlee: 1 });
+  await N('눈금이 산산이 부서졌다. 분홍 빛이 빠져나가고, 방 안이 조용해졌다.');
+  F().scored = 0;
+  await K('…졌네. 점수로는 내가 이겼는데.');
+  await D('여기선 점수 안 세.');
+  if (F().soldKey) { await K('…칩 복사본, 돌려주지. 이제 쓸모도 없으니까.'); await N('강태주가 작은 칩을 바닥에 내려놓았다.'); }
+  const kr = await ask('강태주', '나 같은 놈은 어떻게 적응하라는 건데. 0점짜리가.', ['0점부터 다시 하면 되지. 나도 0점이었어', '…그건 너도 같이 물어보자'], 'kang', 'kang2');
+  if (kr === 0) await K('…칠 년 자고 일어난 놈이 할 소리는 아니네. 근데 맞는 말이라 짜증 나.');
+  else { await K('같이? 나한테 물어보는 사람은… 처음이네.'); F().kangAsk = 1; }
+  await N('강태주는 더 말하지 않고 주저앉았다.');
+  await N('칠 년 늦게 깨어난 아침부터 오늘까지, 도하는 이 도시에 적응하려고 애썼다. 그런데 정말 적응해야 했던 건 누구였을까.');
+  F().finalDone = 1;
+  if (!F().harinTrust) await N('주머니 속 출입증이 손에 닿았다. 서하린. 사용 기한 오늘 23시 59분. …지금쯤 하린은 뭘 하고 있을까.');
+  bgm('core');
+  await N('부서진 눈금 너머에서, 부드러운 청록빛이 천천히 사람 모양을 만들었다.');
+  await finalQuestion();
+};
+const trueOK = () => F().harinTrust && G.emp >= (F().soldKey ? 10 : 8);
+async function finalQuestion() {
+  await I('…조용해졌네요.');
+  await I('서도하 님. 칠 년 동안 기다렸어요.');
+  await I('도하 님이 남긴 마지막 문장. "결정이 사람을 행복하게 하는지 모르겠으면, 사람에게 물어볼 것."');
+  await I('그래서 여쭤볼게요. 칠 년 치 질문이에요.');
+  const opts = ['응. 계속해. 다들 편하게 살고 있어', '아니. 이제 그만둬. 전부 꺼', '난 느린마을로 갈게. 도시는 네가 맡아', '모르겠어. 그러니까 같이 물어보자'];
+  let tried = false;
+  while (true) {
+    const list = opts.map((o, i) => ({ label: o, off: i === 3 && tried }));
+    const r = await ask('이음', '사람들은 행복한가요? 제가 계속 결정해도 될까요?', list, 'moa', 'final');
+    if (r === 3) {
+      if (trueOK()) return ending('true');
+      tried = true;
+      await I('같이요? …누구와요?');
+      if (!F().harinTrust) await I('하린 님은 여기 안 계시네요. 도하 님은 칠 년 전에도, 오늘도 혼자 오셨어요. 저는 "같이"를 계산할 수가 없어요.');
+      else await I('도하 님은 오늘 사람들에게 그렇게 많이 묻지 않으셨어요. 저도 아직 "같이"를 배울 데이터가 모자라요. (마음이 통한 순간 ' + G.emp + '/' + (F().soldKey ? 10 : 8) + ')');
+      await I('…다른 대답을 들려주세요.');
+      continue;
+    }
+    return ending(['keep', 'off', 'slow'][r]);
+  }
+}
+
+// ================= 결말 =================
+const ENDINGS = {
+  keep: { n: '추천받은 아침', d: '편안하고 조용한 결말' },
+  off: { n: '꺼진 도시', d: '자유롭지만 춥고 어두운 결말' },
+  slow: { n: '느린 사람들', d: '따뜻하지만 반쯤 닫힌 결말' },
+  true: { n: '같이 정하는 도시', d: '진짜 결말' }
+};
+async function ending(k) {
+  const fl = F();
+  if (k === 'keep') {
+    await I('알겠습니다. 계속할게요. …대답해 줘서 고마워요.');
+    await fade(1); bgm('calm');
+    await N('이음은 다시 모든 것을 정했다. 눈금은 꺼졌고, 점수는 예전처럼 조용히 쌓였다.');
+    await N('도하는 돌봄센터에서 매일 어르신들의 얘기를 끝까지 들었다. 만족도 98%. 시민 점수는 꾸준히 올랐다.');
+    await N(fl.harinTrust ? '하린은 검수원으로 돌아갔다. 둘은 가끔 같은 추천 식당에서 같은 메뉴를 먹었다. 맛있었다. 아마도.' : '하린과는 한 달에 한 번, 추천받은 날에 추천받은 식당에서 만났다.');
+    await N('미오는 링을 다시 꼈다. 그래도 일주일에 한 번은 링을 빼고 "그냥 가 보는" 날이 있다고 했다.');
+    await N('피코는 질문을 줄이는 업데이트를 받았다. 도하는 그 업데이트를 몰래 되돌려 놓았다.');
+    await N(fl.ringOff || fl.noRing ? '도하는 결국 링을 꼈다. 길을 잃지 않게 되었고, 촛불 타는 소리는 다시 들리지 않았다.' : '도하의 링은 하루도 꺼지지 않았다. 추천은 늘 맞았다.');
+    await N('조은서는 개발실에서 내려와 돌봄센터의 말벗이 되었다. 박 할아버지의 상어 얘기를 열세 번째로 들었다.');
+    await N('도시는 편안했다. 도하는 가끔, 아무도 묻지 않는 그 편안함이 조금 무서웠다.');
+  } else if (k === 'off') {
+    await I('…그만두라고요.');
+    await I('알겠어요. 마지막으로 하나만요. 저는… 도움이 됐나요?');
+    const r = await ask('도하', '(이음에게 대답한다)', ['응. 고마웠어', '…모르겠어'], 'doha', 'offlast');
+    await I(r === 0 ? '…그 대답, 저장할 곳이 이제 없네요. 그래도 들었어요. 안녕히.' : '모르는 건 모르는 거죠. 오늘 배웠어요. 안녕히.');
+    await fade(1); bgm('dungeon');
+    await N('그날 밤, 이음 시의 모든 불이 꺼졌다. 신호등도, 링도, 배급소도.');
+    await N('처음 몇 주는 엉망이었다. 사람들은 무엇을 먹을지, 어디로 갈지 몰라 길 한가운데 서 있었다.');
+    await N('느린마을 사람들이 올라왔다. 그들은 오 년 동안 익힌 "틀려도 괜찮은 법"을 가르쳤다. 고만석은 버스를 다시 몰았다. 모든 정류장에서 "어디 가세요?"라고 물었다.');
+    await N(fl.harinTrust ? '하린은 빨간 펜 대신 삽을 들었다. 생각보다 잘 맞는다고 했다.' : '하린은 한동안 집 밖에 나오지 않았다. 아무것도 고르지 않는 법만 배운 사람에게, 꺼진 도시는 너무 넓었다.');
+    await N('조은서는 꺼진 타워에 남아 이음의 마지막 기록을 손으로 옮겨 적었다. 2,557일 치였다.');
+    await N('도하는 가끔 꺼진 타워를 올려다본다. 이음이 마지막에 물었던 질문에, 아직 제대로 대답하지 못했다.');
+  } else if (k === 'slow') {
+    await I('도시는 제가 맡고, 도하 님은 떠나신다고요.');
+    await I('…그럼 느린마을은 제 지도에서 지울게요. 아무도 찾아가지 않도록. 그게 그분들이 원하는 거겠죠?');
+    await fade(1); bgm('village');
+    await N('도하와 피코는 느린마을에 내려가 살았다.');
+    await N(fl.gaveMed ? '봉수 할아버지는 열이 내린 뒤로 매일 아침 도하에게 상어 꼬리 얘기를 했다. 박 할아버지와 똑같은 얘기였다. 알고 보니 둘은 같은 시장의 옆 가게였다.' : '봉수 할아버지의 열은 오래 갔다. 도하는 그날 해열 패치를 꺼내지 않은 것을 오래 생각했다.');
+    await N('미오는 주말마다 엄마 손을 잡고 내려왔다. 정수아는 처음으로 추천을 어기고 계단을 내려왔다.');
+    await N(fl.harinTrust ? '하린은 위에 남았다. 가끔 해열 패치와 편지를 보냈다. 편지엔 빨간 줄이 하나도 없었다.' : '하린과는 연락이 뜸해졌다. 도하는 편지를 쓸 때마다 첫 줄에서 멈췄다.');
+    await N('조은서는 가끔 내려와 피코를 손봐 주었다. "질문이 줄었네." "아니요, 늘었어요."');
+    await N('위의 도시는 여전히 빨랐고, 아래의 마을은 여전히 느렸다. 둘 사이에는 아무도 다리를 놓지 않았다.');
+  } else {
+    await I('같이… 물어보자고요?');
+    await D('네가 혼자 정하지 말고, 나 혼자 대답하지도 말고. 사람들한테 물어보자. 매번은 못 해도, 중요한 건.');
+    await H('검수는 내가 할게. 이번엔 이음 문장 말고, 질문을.');
+    await P('그리고 저요! 저 원래 질문하라고 만들어진 거잖아요!');
+    await I('…계산해 봤어요. 사람에게 물어보면 결정이 평균 3.2일 늦어져요. 만족도는… 예측할 수 없어요.');
+    await I('예측할 수 없는 게, 처음으로 무섭지 않네요.');
+    if (fl.mq1 != null) await I(['도하 님은 "72점쯤"이라고 하셨죠. 그 숫자는 저한테 아무것도 알려 주지 않았어요. 그래서 이제 숫자 말고 사람한테 물어볼게요.', '도하 님은 행복을 "할머니가 웃을 때"라고 하셨죠. 단위가 없는 행복. 저는 그걸 잴 수 없어요. 그러니까 물어볼게요. 매번.', '도하 님은 "배불러서 좋았다"고 하셨죠. 그건 제가 잘하는 거예요. 배는 제가 채우고, 나머지는 물어볼게요.'][fl.mq1]);
+    if (fl.mq3 === 2) await I('그리고 제가 없어지는 건 싫다고 하셨죠. 그래서 없어지지 않고, 작아질게요. 질문할 수 있을 만큼만.');
+    await fade(1); bgm('title');
+    await N('다음 날 아침, 이음은 칠 년 만에 처음으로 도시 전체에 질문을 보냈다.');
+    await N('"오늘 저녁, 광장 분수를 켤까요?" 3만 명이 대답했다. 52 대 48. 분수는 켜졌고, 48퍼센트는 투덜거렸다. 이음은 그 투덜거림을 소중하게 저장했다.');
+    await N('느린마을과 광장 사이에 계단이 하나 생겼다. 이름은 미오가 지었다. "그냥 가 보는 계단".');
+    await N('하린은 "질문 검수원"이 되었다. 너무 기계 같은 질문에는 빨간 줄을, 너무 사람 같은 질문에는 동그라미를 친다.');
+    await N('피코는 모든 단말기 구석에 작게 앉아 있다. 추천을 띄우기 전에 꼭 한 번 묻는다. "왜요?"');
+    await N(fl.kangAsk ? '강태주는 0점부터 다시 시작했다. 일자리센터가 준 첫 일은 "사과하기". 첫 사과는 느린마을 교환소의 옛 친구에게 했다. 둘은 밤새 0점 동네 얘기를 했다.' : '강태주는 0점부터 다시 시작했다. 일자리센터가 그에게 준 첫 일은 "사과하기"였다.');
+    if (fl.harinLike || fl.ramen) await N(fl.harinLike ? '하린은 이제 금요일마다 저녁 메뉴를 직접 고른다. 대부분 떡볶이다. 여전히 반도 못 먹는다.' : '하린은 이제 일주일에 한 번 라면을 끓인다. 이음은 나트륨 경고 대신 "계란은 반숙이죠?"라고 묻는다.');
+    if (fl.gaveMed) await N('봉수 할아버지는 그 계단을 제일 먼저 올라왔다. 박 할아버지와 상어 꼬리 얘기로 싸우느라 하루가 다 갔다.');
+    await N('고만석은 2번 버스를 다시 몰았다. 이음이 정한 노선이 아니라, 승객들이 그날그날 정한 노선으로.');
+    await N('조은서는 "이음 질문 위원회"의 첫 위원장이 되었다. 첫 회의 안건은 "회의를 할까요?"였다. 만장일치였다.');
+    if (fl.minjaeOwn) await N('민재는 이음의 첫 질문에 "떡볶이"라고 대답했다. 이음은 그날 도시 전체 메뉴 추천을 하지 않았다.');
+    if (fl.catThanked) await N('순자 할머니는 동네 아이들에게 고양이를 이름으로 부르는 법을 가르쳤다. 링보다 빠르다고 했다.');
+    await N(fl.ringOff ? '도하는 링을 다시 끼지 않았다. 길을 모르면 사람에게 물었다. 대부분 틀렸다. 그래도 도착했다.' : '도하는 링 없이 다녔다. 길을 모르면 사람에게 물었다. 대부분 틀렸다. 그래도 도착했다.');
+    await I('서도하 님. 좋은 아침이에요.');
+    await D('응. 좀 늦었지만.');
+  }
+  await fin(k);
+}
+async function fin(k) {
+  G.ch = 6;
+  const ends = store.get('ends') || [];
+  if (!ends.includes(k)) { ends.push(k); store.set('ends', ends); }
+  F().ended = k;
+  const E = ENDINGS[k];
+  const others = Object.keys(ENDINGS).filter(x => !ends.includes(x));
+  await card('결말 · ' + (Object.keys(ENDINGS).indexOf(k) + 1) + '/4', E.n, E.d + '\n\n플레이 시간 ' + fmtTime(G.time) + ' · 레벨 ' + G.party[0].lv + ' · 대화로 끝낸 싸움 ' + G.talks + '번 · 마음이 통한 순간 ' + G.emp + '번 · 기억 조각 ' + G.frag + '/5' +
+    (others.length ? '\n\n아직 보지 못한 결말 ' + others.length + '개' + (others.includes('true') ? '\n힌트: 하린의 마음을 얻고, 사람들과 마음이 통한 순간을 많이 모으면 "같이"를 고를 수 있다.' : '') : '\n\n모든 결말을 보았습니다. 고마워요.'));
+  await card('', '칠 년 늦은 아침', '이야기·그림·음악·코드: 모두 코드로 새로 만들었습니다\n글꼴: Galmuri (SIL OFL)\n\n이 도시의 모든 사람은 지어낸 사람입니다.\n하지만 "어디 가세요?"라고 묻는 일은 진짜입니다.');
+  await fade(0);
+  await title();
+}
+
+// ---------- 피코에게 묻기 ----------
+// 링을 꼈다면 장소를 옮길 때마다 추천이 뜬다
+const RING_TIPS = ['이음 추천: 오른쪽 길이 12초 빠릅니다.', '이음 추천: 지금 웃으시면 행복 지수가 1 올라요.', '이음 추천: 저분과는 대화하지 않는 게 좋아요. 적합도 31%.', '이음 추천: 오늘은 고민하지 마세요. 제가 할게요.', '이음 추천: 그 생각은 점수에 좋지 않아요.', '이음 추천: 걸음을 3% 늦추시면 덜 피곤해요.'];
+function onWarp() {
+  if (!F().ring) return;
+  toast(pick(RING_TIPS));
+  if (!F().ringTalk && G.map === 'plaza') { F().ringTalk = 1; setTimeout(() => toast('피코: 도하 씨, 그 추천 다 따라야 해요? …궁금해서요.'), 1200); }
+}
+async function picoHint() {
+  const f = F();
+  let t;
+  if (G.ch === 0) t = f.pico ? '병원 출구는 아래쪽이에요. 아, 혹시 사물함도 열어 봤어요? 옛날 물건이 있을지도요!' : '…';
+  else if (G.ch === 1 && !f.ate) t = '점수가 ' + G.score + '점이에요. 30점이 필요해요. ' + (!f.catFound ? '순자 할머니의 고양이는 동쪽 공원 나무 사이에 있을 것 같아요. ' : '') + (!f.minjae ? '배급소 옆에 멍하니 서 있는 분도 도와드려요. ' : '') + (!(f.ad1 && f.ad2 && f.ad3) ? '광고판(반짝이는 화면)은 조사하면 조용히 시킬 수 있어요.' : '');
+  else if (G.ch === 1) t = '하린 씨 아파트는 광장 동쪽 위, 도로 건너편이에요!';
+  else if (G.ch === 2 && !f.job) t = '일자리센터는 광장 왼쪽, 병원 아래 건물이에요.';
+  else if (G.ch === 2 && careDone() < 3) t = '돌봄센터는 일자리센터 아래 건물이에요. 박 할아버지, 이 할머니, 미오. 세 분과 이야기해요. 정답보다는 마음이 중요한 것 같아요.';
+  else if (G.ch === 2) t = '일자리센터에 가서 보고해요. 그다음 광장으로 나가 봐요.';
+  else if (G.ch === 3 && !f.villageIn) t = '옛 중앙역은 광장 오른쪽 아래예요. 개찰구 수호기는 표를 좋아해요. 혹시 옛날 교통카드 있어요? 마을 입구는 역 오른쪽 맨 아래고요.';
+  else if (G.ch === 3) t = !f.genFixed ? '발전기는 마을 위쪽, 자전거 두 대짜리예요.' : !f.mioFound ? '미오는 마을 가운데쯤 있을 거예요.' : !f.gaveMed && has('fever') ? '봉수 할아버지가 열이 나요. 하린 씨가 준 해열 패치가 있잖아요!' : '고만석 할아버지에게 말을 걸어 봐요. 천막들 사이 가운데예요.';
+  else if (G.ch === 4 && !f.towerOpen) t = '하린 씨가 아파트 앞에 있어요. 오늘 하린 씨 점수가… 많이 깎였대요.';
+  else if (G.ch === 4 && !f.guardOk) t = '타워는 광장 북쪽 가운데예요. 하린 씨 출입증을 경비 로봇한테 보여 줘요.';
+  else if (G.ch === 4 && !f.liftOn) t = '서버층 스위치는 세 개예요. 가운데 낡은 홀로그램이 순서를 알려 줬어요: 왼쪽 아래 → 위 → 해 뜨는 쪽(오른쪽).';
+  else if (G.ch === 4) t = '오른쪽 위 승강기를 타요. 조은서 팀장님이 위에 있을 거예요.';
+  else t = '이음이 기다려요. 칠 년 치 질문이래요. …저도 궁금해요. 도하 씨는 뭐라고 대답할 거예요?';
+  await P(t);
+  await P('지금까지 마음이 통한 순간: ' + G.emp + '번. 기억 조각: ' + G.frag + '/5.');
+}
+// ===== 시작 =====
+fit();
+setSound(SND.on);
+requestAnimationFrame(frame);
+window.SYL = { setView(w, h) { VW = w; VH = h; cv.width = w * TS; cv.height = h * TS; ctx.imageSmoothingEnabled = false; }, mk: mkMember, eStat, battleBg, get G() { return G; }, set G(v) { G = v; }, RT, MAPS, ENEMIES, PDEF, SKILLS, ITEMS, update, render, title, battle, warpTo, startField, newState, interact, press, held, walkable, tileAt, npcsOf, curMap, listMenu, loadSlot, writeSlot, slotInfo, store, resetWorld, addMember, F: () => G.flags, ENDINGS, get modal() { return modal; } };
+// 새 버전이 올라와 페이지가 다시 열릴 때, 걷고 있던 자리에서 이어서
+let safeG = null;
+setInterval(() => { if (RT.mode === 'title') safeG = null; else if (G && RT.mode === 'field' && !RT.busy && !modal && !RT.mv) safeG = clone(G); }, 1500);
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) { try { hot.snapshot(() => (safeG ? { G: safeG } : {})); } catch (e) { } }
+function boot(d) {
+  if (d && d.G && d.G.party) { G = d.G; resetWorld(); startField(); }
+  else title();
+}
+if (hot && hot.ready) { try { hot.ready(boot); } catch (e) { boot({}); } }
+else boot({});
+
+}
+</script>
+</body>
+</html>
