@@ -1,5 +1,5 @@
 I18N({
- "WorkLog 소개": "About WorkLog",
+ "WorkLog 소개": "WorkLog: daily work log for Windows with SQL queries",
  "WorkLog — 날짜별 업무일지에 표·그림·할 일·SQL 쿼리를 한곳에 기록하는 Windows 프로그램.": "WorkLog: a Windows program that keeps tables, images, to-dos and SQL queries together in a daily work log.",
  "기능": "Features",
  "시작하기": "Get started",

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>Browser games | KEISOFT</title>
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/game/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/game/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/game/">
+<meta name="description" content="Five KEISOFT games you can play in your browser with nothing to install. See what London Drive, Lumenmere and the others are about, and how to play them.">
+<link rel="canonical" href="https://keisoft.kr/en/game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:title" content="Browser games | KEISOFT">
+<meta property="og:description" content="Five KEISOFT games you can play in your browser with nothing to install. See what London Drive, Lumenmere and the others are about, and how to play them.">
+<meta property="og:url" content="https://keisoft.kr/en/game/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script src="/i18n/i18n.js" data-page="game"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#d4d4d8;font:17px/1.8 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:#60a5fa;text-underline-offset:3px}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.w{max-width:740px;margin:0 auto;padding:0 22px}
+.wide{max-width:1132px}
+.top{padding:20px 16px 0}
+.top nav{display:flex;align-items:center;gap:2px;width:max-content;max-width:100%;margin:0 auto;padding:10px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.045);font-size:14px;line-height:1.4}
+.top a{color:#a1a1aa;text-decoration:none;padding:8px 13px;white-space:nowrap}.top a:hover,.top a[aria-current]{color:#fff}
+.top a.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;padding:0 10px 0 0}
+.top button{border:0;background:none;color:#e4e4e7;font:inherit;font-weight:600;min-height:36px;padding:0 6px 0 10px;cursor:pointer;white-space:nowrap}.top button:hover{color:#93c5fd}
+.brand svg{width:36px;height:36px;border-radius:11px;background:#2563eb;padding:9px}
+h1{color:#fff;font-size:clamp(28px,5.4vw,40px);line-height:1.3;letter-spacing:-.025em;margin:60px 0 14px}
+h2{color:#fff;font-size:25px;line-height:1.4;letter-spacing:-.015em;margin:56px 0 12px}
+h3{color:#f4f4f5;font-size:18px;margin:28px 0 4px}
+b{color:#f4f4f5}
+p{margin:0 0 16px}ul,ol{margin:0 0 18px;padding-left:22px}li{margin:7px 0}
+.date{color:#a1a1aa;font-size:15px;margin-bottom:30px}
+.scroll{overflow-x:auto;margin:20px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #27272a;vertical-align:top}
+th{color:#f4f4f5;border-bottom:1px solid #71717a;white-space:nowrap}
+.note{color:#a1a1aa;font-size:15px}
+code,pre{font-family:Consolas,'D2Coding',monospace;font-size:.93em;color:#e4e4e7}
+code{background:#1c1c1f;padding:2px 6px;border-radius:4px}
+pre{background:#141416;border:1px solid #27272a;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+.app{background:#111113;border:1px solid #27272a;border-radius:20px;padding:22px 24px;margin:56px 0 0}.app p:last-child{margin:0}
+.list{list-style:none;padding:0;margin:36px 0 0}.list li{border-top:1px solid #27272a;padding:24px 0;margin:0}
+.list a{font-size:21px;font-weight:700;line-height:1.45;color:#fff;text-decoration:none}.list a:hover{color:#93c5fd}
+.list p{margin:6px 0 0;color:#a1a1aa}
+.tool{background:#0d1a33;border:1px solid #1e3a6e;border-radius:20px;color:#fff;padding:24px;margin:0 0 34px}
+.tool label{display:block;font-weight:600;margin-bottom:8px}
+.tool textarea{width:100%;min-height:92px;font:inherit;font-size:19px;padding:12px 14px;border:1px solid #3b5a94;border-radius:10px;color:#fff;background:#080808;resize:vertical}
+.tool output{display:block;min-height:46px;font-size:23px;font-weight:700;line-height:1.5;margin:6px 0 14px;white-space:pre-wrap}
+.tool .t2{margin-top:18px}.tool button,.play{display:inline-block;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;cursor:pointer}
+.tool button:hover,.play:hover{background:#1d4ed8}.tool small{display:block;color:#b6c6e3;font-size:14.5px;margin-top:12px}
+.hub{text-align:center}.hub h1{font-size:clamp(34px,6vw,48px);margin-bottom:8px}.hub p{color:#a1a1aa;max-width:620px;margin:0 auto 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#111113;border:1px solid #27272a;border-radius:24px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.card div{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
+.card h2{font-size:20px;margin:0 0 6px}.card p{color:#a1a1aa;font-size:15.5px;line-height:1.7;margin:0 0 18px}
+.card span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto}.card span a:last-child{font-size:15px}
+.read{max-width:740px;margin:0 auto}
+@media(max-width:520px){.top{padding:16px 10px 0}.top nav{padding:8px 10px;font-size:13px;gap:0}.top a{padding:8px 7px}.top a.brand{padding-right:4px;gap:6px}.top button{padding:0 4px 0 6px}.brand svg{width:32px;height:32px;padding:8px}}
+footer{border-top:1px solid #27272a;margin-top:64px;padding:24px 0 48px;color:#a1a1aa;font-size:14.5px}footer a{color:inherit;margin-left:14px}
+</style>
+</head>
+<body>
+<header class="top"><nav><a class="brand" href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 17h6"></path></svg>KEISOFT</a><a href="/en/game/" aria-current="page">Games</a><a href="/en/guide/">Guides</a><a href="/en/sw/">Software</a><button type="button" data-lang-btn="" aria-label="View in English">EN</button></nav></header>
+<main class="w wide">
+
+
+<div class="hub"><h1>Games</h1><p>Start right in your browser, with no installation or sign-up. For the 3D games we recommend a recent Chrome or Edge with graphics acceleration turned on.</p></div>
+<div class="cards"><article class="card"><a class="run" href="/game/london-drive/" target="_blank" rel="noopener" tabindex="-1"><img src="/game/shots/london-drive.jpg" width="1280" height="720" alt="A green taxi parked on a snowy London street"></a><div><h2>London Drive</h2><p>A 3D driving game where you take a small taxi around London. Pick up passengers who hail you, earn fares and tips, and park at 20 landmarks to collect postcards.</p><span><a class="play run" href="/game/london-drive/" target="_blank" rel="noopener" aria-label="Play London Drive">Play</a><a href="#london-drive" aria-label="About London Drive and its controls">About and controls</a></span></div></article>
+<article class="card"><a class="run" href="/game/lumenmere/" target="_blank" rel="noopener" tabindex="-1"><img src="/game/shots/lumenmere.jpg" width="1280" height="720" alt="A winter city of high-rises, homes and factories beside a lake"></a><div><h2>Lumenmere</h2><p>A 3D city-building game set on an island of glowing lakes. Lay roads and paint residential, commercial and industrial zones, and buildings grow with demand.</p><span><a class="play run" href="/game/lumenmere/" target="_blank" rel="noopener" aria-label="Play Lumenmere">Play</a><a href="#lumenmere" aria-label="About Lumenmere and its controls">About and controls</a></span></div></article>
+<article class="card"><a class="run" href="/game/replacing-who/" target="_blank" rel="noopener" tabindex="-1"><img src="/game/shots/replacing-who.jpg" width="1280" height="720" alt="A pixel-art office where an AI with a monitor for a face is speaking"></a><div><h2>Replacing Who, Exactly?</h2><p>A pixel RPG about five days in the life of a developer with 11 years' experience who is being edged out by AI. It opens at 9 a.m. on Monday, when the AI announces it has finished the month's 47 tasks in three minutes.</p><span><a class="play run" href="/game/replacing-who/" target="_blank" rel="noopener" aria-label="Play Replacing Who, Exactly?">Play</a><a href="#replacing-who" aria-label="About Replacing Who, Exactly? and its controls">About and controls</a></span></div></article>
+<article class="card"><a class="run" href="/game/Graven_School_Talisman.html" target="_blank" rel="noopener" tabindex="-1"><img src="/game/shots/graven-school.jpg" width="1280" height="720" alt="A Gothic castle with lit windows across a lake at night"></a><div><h2>School of the Faded Star</h2><p>A 3D game about exploring a school of magic at night. Since the Star Lamp went out, the people of Belorn have forgotten their own faces. You arrive as the new lamplighter.</p><span><a class="play run" href="/game/Graven_School_Talisman.html" target="_blank" rel="noopener" aria-label="Play School of the Faded Star">Play</a><a href="#graven-school" aria-label="About School of the Faded Star and its controls">About and controls</a></span></div></article>
+<article class="card"><a class="run" href="/game/Night_Rider3D_opus56_2.html" target="_blank" rel="noopener" tabindex="-1"><img src="/game/shots/night-rider.jpg" width="1280" height="720" alt="A red motorcycle crossing a rain-soaked bridge at night"></a><div><h2>Night Rider</h2><p>A 3D game about riding a motorcycle down a highway at night. Bridges, mountains, cities and industrial zones follow one another, and the weather shifts from clear skies to downpours.</p><span><a class="play run" href="/game/Night_Rider3D_opus56_2.html" target="_blank" rel="noopener" aria-label="Play Night Rider">Play</a><a href="#night-rider" aria-label="About Night Rider and its controls">About and controls</a></span></div></article></div>
+<div class="read">
+<h2 id="london-drive">London Drive</h2>
+<p>A 3D driving game where you take a small taxi around London. Pick up passengers who hail you, earn fares and tips, and park at 20 landmarks to collect postcards. Spend your earnings on a taxi, van, double-decker bus, electric taxi or limousine, and change their color and performance.</p><p>Day turns to night, and rain, snow and fog come and go. In December the Christmas lights come on. The game is available in 7 languages, including English.</p>
+<h3>Good to know when you start</h3>
+<ul><li>If driving feels like too much, press T to let the taxi drive itself and see the city first.</li><li>You have to park beside a landmark to collect its postcard. Driving past is not enough.</li><li>If you leave the road and get stuck, press R to return to it.</li></ul>
+<h3>Controls</h3>
+<div class="scroll"><table><tbody><tr><th>Action</th><th>Key</th></tr><tr><td>Drive</td><td>W A S D or arrow keys</td></tr><tr><td>Handbrake</td><td>Space</td></tr><tr><td>Auto-drive</td><td>T</td></tr><tr><td>Change view</td><td>V</td></tr><tr><td>Map, garage, photo</td><td>M, G, P</td></tr><tr><td>Time, weather</td><td>N, B</td></tr><tr><td>Phone</td><td>Left stick, and gas and brake buttons</td></tr></tbody></table></div>
+<p><a class="play run" href="/game/london-drive/" target="_blank" rel="noopener" aria-label="Play London Drive">Play</a></p>
+<h2 id="lumenmere">Lumenmere</h2>
+<p>A 3D city-building game set on an island of glowing lakes. Lay roads and paint residential, commercial and industrial zones, and buildings grow with demand. You connect power and water, set tax rates, and even mind the route fire engines take to a fire.</p><p>As the population rises, a hamlet can grow into a metropolis, unlocking tools such as hospitals, railways and highways along the way. It is drawn with WebGL and hand-written shaders, with no game engine.</p>
+<h3>Good to know when you start</h3>
+<ul><li>Buildings only appear in zones painted within 3 tiles of a road.</li><li>Power and water spread along roads, buildings and zones. Check that your power plant is connected to the city.</li><li>Police and fire stations unlock at a population of 150. Build them near your factories first.</li><li>You cannot build while your funds are below zero. An emergency loan from the budget window can keep you going.</li></ul>
+<h3>Controls</h3>
+<div class="scroll"><table><tbody><tr><th>Action</th><th>Key</th></tr><tr><td>Build, paint zones</td><td>Left-drag</td></tr><tr><td>Move the view</td><td>W A S D or middle-button drag</td></tr><tr><td>Zoom</td><td>Mouse wheel</td></tr><tr><td>Rotate</td><td>Right-drag, Q, E</td></tr><tr><td>Choose a tool</td><td>1 to 9, X to demolish</td></tr><tr><td>Pause</td><td>Space</td></tr><tr><td>Phone</td><td>Build with one finger; move, zoom and rotate with two</td></tr></tbody></table></div>
+<p><a class="play run" href="/game/lumenmere/" target="_blank" rel="noopener" aria-label="Play Lumenmere">Play</a></p>
+<h2 id="replacing-who">Replacing Who, Exactly?</h2>
+<p>A pixel RPG about five days in the life of a developer with 11 years' experience who is being edged out by AI. It opens at 9 a.m. on Monday, when the AI announces it has finished the month's 47 tasks in three minutes.</p><p>Choose one of three stories to begin: witty, absurd or bittersweet. Each has 3 endings, for 9 in all. There are 4 minigames, and the game is available in Korean, English and Japanese.</p>
+<h3>Good to know when you start</h3>
+<ul><li>If it is your first time, the witty story is a good place to start.</li><li>The collection on the title screen shows the endings you have seen.</li><li>Progress is saved automatically in your browser.</li></ul>
+<h3>Controls</h3>
+<div class="scroll"><table><tbody><tr><th>Action</th><th>Key</th></tr><tr><td>Move</td><td>Arrow keys or W A S D</td></tr><tr><td>Talk, examine</td><td>Space</td></tr><tr><td>Phone</td><td>On-screen buttons</td></tr></tbody></table></div>
+<p><a class="play run" href="/game/replacing-who/" target="_blank" rel="noopener" aria-label="Play Replacing Who, Exactly?">Play</a></p>
+<h2 id="graven-school">School of the Faded Star</h2>
+<p>A 3D game about exploring a school of magic at night. Since the Star Lamp went out, the people of Belorn have forgotten their own faces. You arrive as the new lamplighter. As you bring back the lights of the lake island, the library and the bell tower, you learn why the Star Lamp went out. The game itself is in Korean only.</p><p>Shoot embers from your lamp staff to light braziers, and spread your cloak to glide. Your final choice decides the ending.</p>
+<h3>Good to know when you start</h3>
+<ul><li>The first gate opens when you shoot an ember into the brazier on each side.</li><li>If you are stuck, press Q for Star Sight and look for hidden star patterns.</li><li>Press jump again in the air to glide. Push forward to dive, pull back to slow down.</li><li>If the picture stutters, lower the graphics quality in the menu.</li></ul>
+<h3>Controls</h3>
+<div class="scroll"><table><tbody><tr><th>Action</th><th>Key</th></tr><tr><td>Move, run</td><td>W A S D, Shift</td></tr><tr><td>Look</td><td>Mouse</td></tr><tr><td>Jump, glide</td><td>Space, then Space again in the air</td></tr><tr><td>Shoot an ember</td><td>Left click or F</td></tr><tr><td>Star Sight</td><td>Q</td></tr><tr><td>Talk</td><td>E</td></tr><tr><td>Go back</td><td>R</td></tr><tr><td>Phone</td><td>Move with the left circle, swipe the screen to look around</td></tr></tbody></table></div>
+<p><a class="play run" href="/game/Graven_School_Talisman.html" target="_blank" rel="noopener" aria-label="Play School of the Faded Star">Play</a></p>
+<h2 id="night-rider">Night Rider</h2>
+<p>A 3D game about riding a motorcycle down a highway at night. Bridges, mountains, cities and industrial zones follow one another, and the weather shifts from clear skies to downpours. Close overtakes score extra points, and the ride ends when you lose all 3 helmets. The game itself is in Korean only.</p><p>At a rest area you can get off the motorcycle and walk around. The file is about 22 MB, so the first load takes a while.</p>
+<h3>Good to know when you start</h3>
+<ul><li>When fuel runs low, slow to under 32 km/h in a rest area's refueling zone. The tank fills automatically.</li><li>Entering a rest area restores 1 helmet.</li><li>Braking takes longer in the rain, so leave more room to the vehicle ahead.</li><li>Watch your speed and lane changes in tunnels and at toll gates.</li></ul>
+<h3>Controls</h3>
+<div class="scroll"><table><tbody><tr><th>Action</th><th>Key</th></tr><tr><td>Speed up, slow down</td><td>W, S or up and down arrows</td></tr><tr><td>Change lanes</td><td>A, D or left and right arrows</td></tr><tr><td>Change view</td><td>V</td></tr><tr><td>Self-driving</td><td>E</td></tr><tr><td>Change weather</td><td>K</td></tr><tr><td>Park at a rest area, get off</td><td>H</td></tr><tr><td>Pause</td><td>P or Esc</td></tr><tr><td>Phone</td><td>Buttons at the bottom of the screen</td></tr></tbody></table></div>
+<p><a class="play run" href="/game/Night_Rider3D_opus56_2.html" target="_blank" rel="noopener" aria-label="Play Night Rider">Play</a></p>
+<h2>If a game will not open</h2>
+<ul>
+<li><b>Black screen or no start:</b> Turn on graphics (hardware) acceleration in your browser settings, then restart the browser.</li>
+<li><b>Slow or stuttering:</b> Close other tabs. If the game has a graphics quality setting, lower it one step.</li>
+<li><b>Saved progress is gone:</b> Progress is stored only in the browser you played in. It is not kept if you played in a private window or cleared the site data.</li>
+</ul>
+</div>
+<script>
+// PC에서는 게임을 별도 창으로 엽니다. 창이 막히거나 휴대폰이면 새 탭으로 열립니다.
+document.querySelectorAll('a.run').forEach(function(a){a.addEventListener('click',function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var w=Math.min(1280,screen.availWidth),h=Math.min(800,screen.availHeight);
+  var n=window.open(a.href,'_blank','popup=yes,resizable=yes,width='+w+',height='+h+',left='+Math.round((screen.availWidth-w)/2)+',top='+Math.round((screen.availHeight-h)/2));
+  if(n){n.opener=null;e.preventDefault();}
+});});
+</script>
+</main>
+<footer><div class="w">© 2026 KEISOFT <a href="/en/guide/">All guides</a><a href="/en/privacy/">Privacy Policy</a></div></footer>
+
+
+</body></html>

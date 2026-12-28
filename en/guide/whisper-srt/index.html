@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>How to generate SRT subtitles from video, and which Whisper model to choose | KEISOFT</title>
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/guide/whisper-srt/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/guide/whisper-srt/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/guide/whisper-srt/">
+<meta name="description" content="The steps for making subtitles with Whisper, how to choose a model from tiny to large, and what to do when timing drifts or sentences repeat.">
+<link rel="canonical" href="https://keisoft.kr/en/guide/whisper-srt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:title" content="How to generate SRT subtitles from video, and which Whisper model to choose | KEISOFT">
+<meta property="og:description" content="The steps for making subtitles with Whisper, how to choose a model from tiny to large, and what to do when timing drifts or sentences repeat.">
+<meta property="og:url" content="https://keisoft.kr/en/guide/whisper-srt/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script src="/i18n/i18n.js" data-page="whisper-srt"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#d4d4d8;font:17px/1.8 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:#60a5fa;text-underline-offset:3px}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.w{max-width:740px;margin:0 auto;padding:0 22px}
+.wide{max-width:1132px}
+.top{padding:20px 16px 0}
+.top nav{display:flex;align-items:center;gap:2px;width:max-content;max-width:100%;margin:0 auto;padding:10px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.045);font-size:14px;line-height:1.4}
+.top a{color:#a1a1aa;text-decoration:none;padding:8px 13px;white-space:nowrap}.top a:hover,.top a[aria-current]{color:#fff}
+.top a.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;padding:0 10px 0 0}
+.top button{border:0;background:none;color:#e4e4e7;font:inherit;font-weight:600;min-height:36px;padding:0 6px 0 10px;cursor:pointer;white-space:nowrap}.top button:hover{color:#93c5fd}
+.brand svg{width:36px;height:36px;border-radius:11px;background:#2563eb;padding:9px}
+h1{color:#fff;font-size:clamp(28px,5.4vw,40px);line-height:1.3;letter-spacing:-.025em;margin:60px 0 14px}
+h2{color:#fff;font-size:25px;line-height:1.4;letter-spacing:-.015em;margin:56px 0 12px}
+h3{color:#f4f4f5;font-size:18px;margin:28px 0 4px}
+b{color:#f4f4f5}
+p{margin:0 0 16px}ul,ol{margin:0 0 18px;padding-left:22px}li{margin:7px 0}
+.date{color:#a1a1aa;font-size:15px;margin-bottom:30px}
+.scroll{overflow-x:auto;margin:20px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #27272a;vertical-align:top}
+th{color:#f4f4f5;border-bottom:1px solid #71717a;white-space:nowrap}
+.note{color:#a1a1aa;font-size:15px}
+code,pre{font-family:Consolas,'D2Coding',monospace;font-size:.93em;color:#e4e4e7}
+code{background:#1c1c1f;padding:2px 6px;border-radius:4px}
+pre{background:#141416;border:1px solid #27272a;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+.app{background:#111113;border:1px solid #27272a;border-radius:20px;padding:22px 24px;margin:56px 0 0}.app p:last-child{margin:0}
+.list{list-style:none;padding:0;margin:36px 0 0}.list li{border-top:1px solid #27272a;padding:24px 0;margin:0}
+.list a{font-size:21px;font-weight:700;line-height:1.45;color:#fff;text-decoration:none}.list a:hover{color:#93c5fd}
+.list p{margin:6px 0 0;color:#a1a1aa}
+.tool{background:#0d1a33;border:1px solid #1e3a6e;border-radius:20px;color:#fff;padding:24px;margin:0 0 34px}
+.tool label{display:block;font-weight:600;margin-bottom:8px}
+.tool textarea{width:100%;min-height:92px;font:inherit;font-size:19px;padding:12px 14px;border:1px solid #3b5a94;border-radius:10px;color:#fff;background:#080808;resize:vertical}
+.tool output{display:block;min-height:46px;font-size:23px;font-weight:700;line-height:1.5;margin:6px 0 14px;white-space:pre-wrap}
+.tool .t2{margin-top:18px}.tool button,.play{display:inline-block;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;cursor:pointer}
+.tool button:hover,.play:hover{background:#1d4ed8}.tool small{display:block;color:#b6c6e3;font-size:14.5px;margin-top:12px}
+.hub{text-align:center}.hub h1{font-size:clamp(34px,6vw,48px);margin-bottom:8px}.hub p{color:#a1a1aa;max-width:620px;margin:0 auto 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#111113;border:1px solid #27272a;border-radius:24px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.card div{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
+.card h2{font-size:20px;margin:0 0 6px}.card p{color:#a1a1aa;font-size:15.5px;line-height:1.7;margin:0 0 18px}
+.card span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto}.card span a:last-child{font-size:15px}
+.read{max-width:740px;margin:0 auto}
+@media(max-width:520px){.top{padding:16px 10px 0}.top nav{padding:8px 10px;font-size:13px;gap:0}.top a{padding:8px 7px}.top a.brand{padding-right:4px;gap:6px}.top button{padding:0 4px 0 6px}.brand svg{width:32px;height:32px;padding:8px}}
+footer{border-top:1px solid #27272a;margin-top:64px;padding:24px 0 48px;color:#a1a1aa;font-size:14.5px}footer a{color:inherit;margin-left:14px}
+</style>
+</head>
+<body>
+<header class="top"><nav><a class="brand" href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 17h6"></path></svg>KEISOFT</a><a href="/en/game/">Games</a><a href="/en/guide/" aria-current="page">Guides</a><a href="/en/sw/">Software</a><button type="button" data-lang-btn="" aria-label="View in English">EN</button></nav></header>
+<main class="w">
+<h1>How to generate SRT subtitles from video, and which Whisper model to choose</h1>
+<p class="date">December 28, 2026</p>
+<p>Whisper is a speech recognition model released by OpenAI. You download the model and run it on your PC, so you can make subtitles without uploading the video to an outside server. <b>For Korean video, start with large if you have a GPU, or small if you are running on a CPU.</b></p>
+
+<h2>How the subtitles are made</h2>
+<ol>
+<li><b>Extract the audio.</b> FFmpeg takes the sound out of the video and converts it to 16 kHz mono WAV, the format Whisper takes.</li>
+<li><b>Recognize the speech.</b> Whisper turns speech into text and gives each sentence a start and end time.</li>
+<li><b>Save as SRT.</b> Numbers, times and sentences are written in a fixed format.</li>
+<li><b>Review.</b> Correct names, technical terms and numbers. Do not skip this step.</li>
+</ol>
+
+<h2>Choosing a model</h2>
+<p>Larger models are more accurate, but slower and use more memory.</p>
+<div class="scroll"><table>
+<tbody><tr><th>Model</th><th>File size</th><th>Relative speed</th><th>GPU memory needed</th><th>Good for</th></tr>
+<tr><td>tiny</td><td>About 75 MB</td><td>About 10x</td><td>About 1 GB</td><td>Checking that the program works</td></tr>
+<tr><td>base</td><td>About 140 MB</td><td>About 7x</td><td>About 1 GB</td><td>Getting the gist</td></tr>
+<tr><td>small</td><td>About 470 MB</td><td>About 4x</td><td>About 2 GB</td><td>PCs without a GPU</td></tr>
+<tr><td>medium</td><td>About 1.5 GB</td><td>About 2x</td><td>About 5 GB</td><td>When large is too slow</td></tr>
+<tr><td>large</td><td>About 3 GB</td><td>Baseline</td><td>About 10 GB</td><td>Subtitles for videos you will publish</td></tr>
+</tbody></table></div>
+<p class="note">Speed and memory figures are from the <a href="https://github.com/openai/whisper" rel="noopener">OpenAI Whisper documentation</a>. Speed was measured with English speech on an A100 GPU, so it varies with language and hardware. File sizes are for the models AutoSub downloads, and memory use also differs between programs.</p>
+<h3>For a long video, try one minute first</h3>
+<p>If you put in an hour-long video and do not like the result, all that waiting is wasted. Cut one minute where there is a lot of talking, run it through two models, and compare the number of wrong words and the time taken. With FFmpeg, this command cuts one minute starting at the 5-minute mark.</p>
+<pre>ffmpeg -ss 00:05:00 -i original.mp4 -t 60 -c copy test.mp4</pre>
+<h3>Set the language yourself</h3>
+<p>Automatic detection is convenient, but music or another language at the start can lead it to the wrong choice. For a Korean video, it is safer to set Korean.</p>
+
+<h2>What an SRT file looks like</h2>
+<pre>1
+00:00:01,200 --&gt; 00:00:03,840
+Hello, let's begin today's meeting.
+
+2
+00:00:04,100 --&gt; 00:00:07,560
+First, I'll share last week's progress.</pre>
+<p>It is plain text that you can open and edit in Notepad. If you edit it by hand, keep to three rules.</p>
+<ul>
+<li>Between seconds and milliseconds goes a <b>comma</b>, not a period.</li>
+<li>Leave one <b>blank line</b> between subtitles.</li>
+<li>Save with <b>UTF-8</b> encoding. Korean text may break in other encodings.</li>
+</ul>
+<p>If the file has the same name as the video and is in the same folder, many video players load the subtitles automatically. For <code>lecture.mp4</code>, that is <code>lecture.srt</code>.</p>
+
+<h2>When the result looks wrong</h2>
+<div class="scroll"><table>
+<tbody><tr><th>Problem</th><th>Common cause</th><th>What to try</th></tr>
+<tr><td>The same sentence keeps repeating</td><td>A long silence or a stretch of background music</td><td>Cut that part out and run it again, or delete the repeated lines</td></tr>
+<tr><td>Subtitles are slightly ahead of or behind the speech</td><td>Times are the model's estimates and can be off by 0.2 to 0.5 seconds</td><td>Use a larger model, or shift the times in a subtitle editor</td></tr>
+<tr><td>Names and terms keep coming out wrong</td><td>Proper nouns the model does not know</td><td>Fix them all at once with Replace All in an editor</td></tr>
+<tr><td>It takes far too long</td><td>It is running on the CPU instead of the GPU</td><td>Check your graphics driver, or switch to a smaller model</td></tr>
+<tr><td>Parts with several speakers are jumbled</td><td>Overlapping voices are hard to tell apart</td><td>Listen to that part and correct it by hand</td></tr>
+</tbody></table></div>
+
+<h2>Frequently asked questions</h2>
+<h3>Does it work without the internet?</h3>
+<p>Yes, once the model file has been downloaded. The speech recognition itself happens on your PC.</p>
+<h3>Can I turn a foreign-language video straight into Korean subtitles?</h3>
+<p>Whisper's translation feature turns other languages into English. For Korean subtitles, make the SRT in the original language first, then use a translation tool.</p>
+<h3>Can I upload the subtitles to YouTube?</h3>
+<p>SRT is one of the subtitle formats YouTube accepts. Be sure to check names and numbers before uploading.</p>
+
+<div class="app"><p><b>To do it without commands</b></p><p><a href="/en/autosub/">AutoSub</a> is a Windows program that carries out steps 1 to 3 above when you drag a video into its window. It downloads FFmpeg and the model for you. It is made by KEISOFT and has been checked on Windows 11.</p></div>
+</main>
+<footer><div class="w">© 2026 KEISOFT <a href="/en/guide/">All guides</a><a href="/en/privacy/">Privacy Policy</a></div></footer>
+
+
+</body></html>

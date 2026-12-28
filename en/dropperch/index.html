@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="dropperch"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>Dropperch: a temporary shelf for your files</title>
+<link rel="canonical" href="https://keisoft.kr/en/dropperch/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/dropperch/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/dropperch/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/dropperch/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A temporary shelf for Windows. Park files, folders, text and screenshots at the edge of the screen, then drag them to the window that needs them. Has a tray icon, shortcuts, dark mode, and Korean and English.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dropperch: a temporary shelf for your files">
+<meta property="og:description" content="A temporary shelf for Windows. Park files, folders, text and screenshots at the edge of the screen, then drag them to the window that needs them. Has a tray icon, shortcuts, dark mode, and Korean and English.">
+<meta property="og:url" content="https://keisoft.kr/en/dropperch/">
+<meta property="og:image" content="https://keisoft.kr/dropperch/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dropperch: a temporary shelf for your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dropperch: a temporary shelf for your files">
+<meta name="twitter:description" content="A temporary shelf for Windows. Park files, folders, text and screenshots at the edge of the screen, then drag them to the window that needs them. Has a tray icon, shortcuts, dark mode, and Korean and English.">
+<meta name="twitter:image" content="https://keisoft.kr/dropperch/og.jpg">
+<style>
+  /* #region 테마 */
+  :root {
+    --bg: #1e1f24; --panel: #282a32; --line: #3a3d48; --text: #ebecf0; --sub: #9aa0ae;
+    --accent: #2563eb; --accent2: #0ea5e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+    font-family: "Segoe UI Variable", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  h2 { font-size: 1.5rem; margin: 0 0 6px; }
+  .lead { color: var(--sub); margin: 0 0 28px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  a { color: #60a5fa; }
+  /* #endregion */
+
+  /* #region 히어로 */
+  .hero { text-align: center; padding: 72px 0 60px; }
+  .hero svg { width: 96px; height: 96px; filter: drop-shadow(0 8px 20px rgba(14, 165, 233, .4)); }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem); margin: 18px 0 8px;
+    background: linear-gradient(90deg, #60a5fa, var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--sub); font-size: 1.1rem; margin: 0 auto; max-width: 560px; }
+  .btn {
+    display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 1.05rem;
+    text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 8px 24px rgba(14, 165, 233, .3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(14, 165, 233, .45); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta { display: block; margin-top: 10px; font-size: .85rem; color: var(--sub); }
+  .shot { margin: 44px auto 0; max-width: 860px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .demo { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; max-width: 860px; }
+  .demo img, .demo video { width: 340px; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); background: #000; }
+  /* #endregion */
+
+  /* #region 카드 / 표 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--sub); font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: 0; }
+  kbd, code {
+    background: var(--line); border-radius: 6px; padding: 2px 8px; font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; white-space: nowrap;
+  }
+  ol.steps { padding-left: 1.2em; } ol.steps li { margin-bottom: 8px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent2); border-radius: 8px; padding: 14px 18px; color: var(--sub); }
+  .tablewrap { overflow-x: auto; }
+  footer { text-align: center; color: var(--sub); padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: .9rem; }
+  /* #endregion */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- #region 소개 -->
+  <header class="hero">
+    <img src="/sw/img/icon-dropperch.png" width="96" height="96" alt="Dropperch icon" style="border-radius:22px;filter:drop-shadow(0 8px 20px rgba(14,165,233,.4))">
+    <h1>Dropperch</h1>
+    <p>A temporary shelf for Windows. Park files, folders, text and screenshots at the edge of the screen, then drag them to the window that needs them.</p>
+    <a class="btn" href="https://github.com/kei-soft/keisoft/raw/main/dropperch/Dropperch.exe" download="">⬇ Download Dropperch.exe</a>
+    <span class="meta">Dropperch.exe · 72 MB · Windows 10/11 · runs without installation</span>
+    <div class="shot demo">
+      <img src="/dropperch/screenshot.png" alt="Dropperch screen (Korean)">
+      <video src="/dropperch/intro-short.mp4" poster="/dropperch/intro-poster.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata" aria-label="Dropperch intro video"></video>
+    </div>
+  </header>
+  <!-- #endregion -->
+
+  <!-- #region 사용법 -->
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">Leave files on the shelf for a moment and carry them to another window, without lining the windows up side by side.</p>
+    <div class="grid">
+      <div class="card"><h3>① Drop in</h3><p>Drag files or text from File Explorer, the desktop or a browser onto the shelf. Screenshots go in as PNG with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p></div>
+      <div class="card"><h3>② Move</h3><p>Go back to the window you were working in. The shelf always stays on top, so it is never covered.</p></div>
+      <div class="card"><h3>③ Take out</h3><p>Drag a card into a messenger, email or folder. Grab the handle at the bottom to move everything at once.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 특징 -->
+  <section>
+    <h2>Features</h2>
+    <p class="lead">Original files are not copied; only their location is remembered. Only images made from the clipboard are saved, as PNG.</p>
+    <div class="grid">
+      <div class="card"><h3>Cards by type</h3><p>Files, images, folders and text are told apart by color. Images show a thumbnail.</p></div>
+      <div class="card"><h3>Multiple selection</h3><p>Tick checkboxes to drag, zip, copy or delete only the selected items.</p></div>
+      <div class="card"><h3>Search and filter</h3><p>Search names, paths and text, and narrow down by all, files, images, folders or text.</p></div>
+      <div class="card"><h3>ZIP · copy to folder</h3><p>Pack the items on the shelf into a ZIP or copy them into one folder. The originals stay where they are.</p></div>
+      <div class="card"><h3>Pin</h3><p>Cards pinned with 📌 stay when you press "Clear".</p></div>
+      <div class="card"><h3>Dark mode · Korean/English</h3><p>One button switches between light and dark, or Korean and English. Your settings are remembered.</p></div>
+      <div class="card"><h3>Stays in the tray</h3><p>Pressing ✕ does not quit the program; it hides in the system tray. Click the icon to bring it back.</p></div>
+      <div class="card"><h3>Global shortcut</h3><p>Show or hide the shelf from any window with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>.</p></div>
+      <div class="card"><h3>Start with Windows</h3><p>Turn it on in the tray menu to start quietly in the tray when you sign in, with no window. It is off by default.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 설치 -->
+  <section>
+    <h2>Getting started</h2>
+    <p class="lead">Download and run <a href="https://github.com/kei-soft/keisoft/raw/main/dropperch/Dropperch.exe" download="">Dropperch.exe</a>. There is nothing to install. (<a href="https://github.com/kei-soft/keisoft/blob/main/dropperch/Dropperch.exe" style="color:var(--sub)">View on GitHub</a>)</p>
+    <div class="grid">
+      <div class="card"><h3>No admin rights needed</h3><p>It runs with normal rights. Settings are saved in <code>%LocalAppData%\DropShelf</code>.</p></div>
+      <div class="card"><h3>.NET included</h3><p>The runtime is inside the file, so there is nothing else to install. It unpacks briefly the first time you run it.</p></div>
+      <div class="card"><h3>To quit completely</h3><p>✕ hides it in the tray. Right-click the tray icon and choose <b>Exit</b>.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">The program is not signed, so Windows SmartScreen may show a warning on first run. If another program already uses <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, you will see a notice, and you can still use the tray icon.</p>
+  </section>
+  <!-- #endregion -->
+
+  <footer><a href="/en/sw/" style="color:var(--sub)">← All software</a><br>Dropperch · Windows 10/11 · WPF (.NET 10) · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></footer>
+</div>
+
+
+</body></html>

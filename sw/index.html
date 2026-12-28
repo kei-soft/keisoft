@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+    <script src="/i18n/i18n.js"></script>
     <title>개발 SW | 케이소프트</title>
+    <link rel="canonical" href="https://keisoft.kr/sw/">
+    <link rel="alternate" hreflang="ko" href="https://keisoft.kr/sw/">
+    <link rel="alternate" hreflang="en" href="https://keisoft.kr/en/sw/">
+    <link rel="alternate" hreflang="x-default" href="https://keisoft.kr/sw/">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="description" content="케이소프트가 직접 개발한 Windows 프로그램: ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption, PdfMate, Chargewick, PicStudio, Collivon, Runeplot, DriveAtlas.">
@@ -245,7 +250,7 @@
         </a>
 
         <!-- 언어 전환 -->
-        <button id="lang-btn" type="button" aria-label="Language"
+        <button data-lang-btn type="button" aria-label="Language"
                 class="px-3 py-2 text-sm text-zinc-300 hover:text-white transition">EN</button>
 
         <a href="../#contact" class="ml-1 px-5 py-2 bg-blue-600 rounded-full text-sm font-semibold text-white btn">
@@ -662,45 +667,12 @@
 <!-- FOOTER -->
 <footer class="border-t border-white/[.06] py-10">
     <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row gap-6 items-center justify-between">
-        <div class="text-sm text-zinc-600">© 2026 KEISOFT. All rights reserved. · <a href="/game/" target="_blank" rel="noopener" style="color:inherit" data-ko="게임" data-en="Games (Korean)">게임</a> · <a href="/guide/" style="color:inherit" data-ko="가이드" data-en="Guides (Korean)">가이드</a> · <a href="/privacy/" style="color:inherit" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a></div>
+        <div class="text-sm text-zinc-600">© 2026 KEISOFT. All rights reserved. · <a href="/game/" target="_blank" rel="noopener" style="color:inherit" data-ko="게임" data-en="Games">게임</a> · <a href="/guide/" style="color:inherit" data-ko="가이드" data-en="Guides">가이드</a> · <a href="/privacy/" style="color:inherit" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a></div>
         <a href="../" class="text-sm text-zinc-500 hover:text-white transition"><span data-ko="← 메인으로 돌아가기" data-en="← Back to home">← 메인으로 돌아가기</span></a>
     </div>
 </footer>
 
 <script>
-    /* 언어: 저장된 선택 > 브라우저 언어(ko면 한국어, 그 외 영어). 전환 버튼으로 수동 변경 */
-    var TITLE = { ko: "개발 SW | 케이소프트", en: "Software | KEISOFT" };
-    var DESC  = { ko: "케이소프트가 직접 개발한 Windows 프로그램: ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption, PdfMate, Chargewick, PicStudio, Collivon, Runeplot, DriveAtlas.", en: "Windows programs built by KEISOFT: ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption, PdfMate, Chargewick, PicStudio, Collivon, Runeplot and DriveAtlas." };
-
-    var PH = { ko: "프로그램 검색 (이름·기능)", en: "Search programs" };
-
-    function pickLang() {
-        var q = /[?&]lang=(ko|en)\b/.exec(location.search);
-        if (q) { try { localStorage.setItem('lang', q[1]); } catch (_) {} return q[1]; }
-        try { var s = localStorage.getItem('lang'); if (s === 'ko' || s === 'en') return s; } catch (_) {}
-        if (/bot|crawl|spider|slurp|mediapartners|yeti/i.test(navigator.userAgent)) return 'ko';
-        var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
-        return l.toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
-    }
-
-    function applyLang(lang) {
-        document.documentElement.lang = lang;
-        document.querySelectorAll('[data-ko]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
-        document.title = TITLE[lang];
-        document.querySelector('meta[name="description"]').setAttribute('content', DESC[lang]);
-        document.getElementById('lang-btn').textContent = lang === 'ko' ? 'EN' : '한국어';
-        document.getElementById('sw-search').placeholder = PH[lang];
-    }
-
-    var lang = pickLang();
-    applyLang(lang);
-
-    document.getElementById('lang-btn').addEventListener('click', function () {
-        lang = lang === 'ko' ? 'en' : 'ko';
-        try { localStorage.setItem('lang', lang); } catch (_) {}
-        applyLang(lang);
-    });
-
     /* 프로그램 검색: 이름 + 한/영 설명·분류를 합쳐 두고, 입력할 때마다 카드를 숨기거나 보인다 */
     var cards = Array.prototype.slice.call(document.querySelectorAll('#sw-grid > article')).map(function (el) {
         var s = el.querySelector('h2').textContent;

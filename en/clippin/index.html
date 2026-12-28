@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="clippin"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>ClipPin: clipboard manager for Windows</title>
+<link rel="canonical" href="https://keisoft.kr/en/clippin/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/clippin/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/clippin/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/clippin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ClipPin: clipboard manager for Windows">
+<meta property="og:description" content="A Windows clipboard manager that records all the text and images you copy, and pastes pinned items with a single number key.">
+<meta property="og:url" content="https://keisoft.kr/en/clippin/">
+<meta property="og:image" content="https://keisoft.kr/clippin/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClipPin: clipboard manager for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClipPin: clipboard manager for Windows">
+<meta name="twitter:description" content="A Windows clipboard manager that records all the text and images you copy, and pastes pinned items with a single number key.">
+<meta name="twitter:image" content="https://keisoft.kr/clippin/og.jpg">
+<meta name="description" content="A Windows clipboard manager that records all the text and images you copy, and pastes pinned items with a single number key.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+  :root {
+    --navy: #1b1f3b; --navy-2: #2b3060; --accent: #ff6b35; --accent-soft: #fff1ea;
+    --bg: #f4f5fa; --card: #ffffff; --text: #1b1f3b; --muted: #6b7090; --line: #e3e5f0; --select: #e6eafb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11142a; --card: #1b1f3b; --text: #eceefb; --muted: #a2a7c8; --line: #2e3463; --accent-soft: #3a2a2a; --select: #2a3166; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+         font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 64px 0 56px; }
+  .logo { width: 64px; height: 64px; display: block; }
+  .hero h1 { font-size: 44px; margin: 18px 0 6px; letter-spacing: -0.5px; }
+  .hero p { margin: 0; font-size: 18px; color: #c9cdea; max-width: 640px; }
+  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 14px; font-size: 13px; }
+  section { padding: 44px 0 4px; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; border-radius: 3px; background: var(--accent);
+               margin-right: 10px; vertical-align: -3px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+          border-radius: 14px; overflow: hidden; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  code, kbd { background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; font-size: 13.5px;
+         font-family: Consolas, "Cascadia Mono", monospace; }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .stat b { display: block; font-size: 30px; color: var(--accent); line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: 13.5px; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px;
+          font-size: 14.5px; margin: 14px 0; }
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 13.5px; text-align: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; text-decoration: none;
+         font-weight: 700; font-size: 17px; padding: 14px 28px; border-radius: 12px; transition: transform .12s, filter .12s; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .hero .actions small { color: #aab0d6; font-size: 13px; }
+  .dl-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0; }
+  .dl-box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .dl-box p b { color: var(--text); }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; max-width: 860px; margin: 0 auto; }
+  .shots figure { margin: 0; }
+  .shots figcaption { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .shot { display: block; width: 100%; max-width: 405px; margin: 0 auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(27,31,59,.18); }
+  .caption { text-align: center; color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="data:image/png;base64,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" width="64" height="64" alt="ClipPin">
+    <h1>ClipPin</h1>
+    <p>A Windows clipboard manager that records all the text and images you copy, and lets you pin the ones you use often and paste them with a single number key.</p>
+    <div class="tags"><span>Text · images</span><span>Pinned items</span><span>Dark mode</span><span>Stored only on your PC</span><span>Windows x64</span></div>
+    <div class="actions">
+      <a class="btn" href="/clippin/ClipPin-Setup.msi" download="ClipPin-Setup.msi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"></path></svg>Download</a>
+      <small>ClipPin-Setup.msi · about 50 MB · Windows x64 · no admin rights needed</small>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Main features</h2>
+    <p class="lead">We focused on making it quick and simple to find and reuse what you have copied.</p>
+    <div class="grid">
+      <div class="card"><h3>Records text and images</h3><p>Saves as soon as you copy. Images are kept as PNG, and copying the same thing again moves it to the top without a duplicate.</p></div>
+      <div class="card"><h3>Pinned items always in view</h3><p>Pin phrases or images you use often with <kbd>Ctrl+P</kbd> and they gather at the top of the list. The pinned area stays put while you scroll the recent list below, and is left out of automatic cleanup.</p></div>
+      <div class="card"><h3>Paste with a number key</h3><p>Open the popup and press a single number to paste pinned items 1 to 9.</p></div>
+      <div class="card"><h3>Pastes when you choose</h3><p>Choose an item and ClipPin returns to the window you were using and sends <kbd>Ctrl+V</kbd> for you.</p></div>
+      <div class="card"><h3>Group and collapse</h3><p>Put pinned items into groups (work, personal and so on), and click a group heading to collapse or expand it. Collapsed groups stay that way next time.</p></div>
+      <div class="card"><h3>Search right away</h3><p>You can type in the search box as soon as the popup opens, and the list filters as you type.</p></div>
+      <div class="card"><h3>Drag to pin</h3><p>Drag an item from the recent list up to the pinned area to pin it. Drop it on a group heading, or an item in the group, to put it in that group.</p></div>
+      <div class="card"><h3>Right-click menu</h3><p>Right-click an item to pin, unpin, assign a group, mark as secret or delete. You can do everything with the mouse, without knowing the shortcuts.</p></div>
+      <div class="card"><h3>Dark mode</h3><p>One press of the "Dark" button in the left sidebar switches between dark and light. Your choice is saved for next time.</p></div>
+      <div class="card"><h3>Text size</h3><p>Choose small, normal, large or extra large in Settings to change the text size in the popup.</p></div>
+      <div class="card"><h3>Delete all</h3><p>"Delete all" in the sidebar clears every unpinned item at once. It asks you to confirm first, and pinned items stay.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screens</h2>
+    <p class="lead">Press the shortcut and the popup opens near the mouse cursor.</p>
+    <div class="shots">
+      <figure><img class="shot" src="/clippin/screenshot.png" alt="ClipPin popup (light): pinned items, recent list and a hidden secret"><figcaption>Light</figcaption></figure>
+      <figure><img class="shot" src="/clippin/screenshot-dark.png" alt="ClipPin popup (dark)"><figcaption>Dark</figcaption></figure>
+    </div>
+    <p class="caption">These are real screens (with sample text). The pinned area at the top does not scroll, and items marked 🔒 are hidden as secrets. The "Dark"/"Light" button in the sidebar switches between the two, and you can drag the window to move it or drag its edges to resize it.</p>  </section>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <p class="lead">You can change the shortcut that opens the popup in Settings. The rest work while the popup is open.</p>
+    <table>
+      <tbody><tr><th style="width:34%">Key</th><th>Action</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Open or close the popup (default). If it is open behind another window, brings it to the front</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through the list. The most recent item is already selected when the popup opens, so one <kbd>Enter</kbd> pastes what you just copied</td></tr>
+      <tr><td><kbd>Enter</kbd> · double-click</td><td>Paste the selected item</td></tr>
+      <tr><td><kbd>1</kbd> ~ <kbd>9</kbd></td><td>Paste the pinned item with that number (when the search box is empty)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Pin or unpin</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>Move the selected pinned item up or down within its group (its number changes too)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Assign a group (pinned items only; pin other items first with <kbd>Ctrl</kbd>+<kbd>P</kbd>)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Mark or unmark as secret (text items). Mark what automatic detection missed, or unmark what it got wrong</td></tr>
+      <tr><td>Right-click</td><td>Menu to pin, assign a group, mark as secret or delete</td></tr>
+      <tr><td>Drag with the mouse</td><td>Drag an item from the recent list to the pinned area to pin it. Drop it on a group to put it there</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Del</kbd></td><td>Delete the item (image files are deleted too)</td></tr>
+      <tr><td><kbd>Esc</kbd> · X button</td><td>Close the popup. Clicking elsewhere does not close it</td></tr>
+    </tbody></table>
+    <div class="note">The pin, group, secret, delete, delete all, dark and settings buttons in the left sidebar do the same things with the mouse. The pin button becomes "Unpin" when a pinned item is selected, and the group button appears only for pinned items. "Delete all" removes only unpinned items. Click a group heading to collapse or expand it; <kbd>↑</kbd> <kbd>↓</kbd> skip collapsed groups.</div>
+  </section>
+
+  <section>
+    <h2>Your data stays on your PC</h2>
+    <p class="lead">Passwords and personal information often pass through the clipboard. So you can choose what is not saved, and secrets that are saved are hidden and deleted after a set time.</p>
+    <div class="grid">
+      <div class="card"><h3>Nothing is sent out</h3><p>Records are stored only in the <code>%APPDATA%\ClipPin</code> folder on this PC and are not sent anywhere.</p></div>
+      <div class="card"><h3>Respects password managers</h3><p>Copied content marked "do not record", as password managers do, is not saved.</p></div>
+      <div class="card"><h3>Exclude apps</h3><p>Enter a process name in Settings (for example <code>KeePass</code>) and nothing copied from that app is recorded.</p></div>
+      <div class="card"><h3>Pause</h3><p>Turn on "Pause" in the tray menu and nothing is recorded until you turn it off.</p></div>
+      <div class="card"><h3>Detects and hides secrets</h3><p>Finds text that looks like an API key, token, private key, connection string, card number, Korean resident registration number or password, and hides it in the list, as in <code>🔒 API key ••••••••6789</code>. Pasting still gives the original value.</p></div>
+      <div class="card"><h3>Deletes secrets automatically</h3><p>Unpinned secrets are deleted 10 minutes after you copy them (change the time in Settings; 0 turns this off). Pinned items are not deleted.</p></div>
+      <div class="card"><h3>Secrets are left out of search</h3><p>Secret items do not appear in search results, so nobody can work out the hidden content by typing in the search box.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>At a glance</h2>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>pinned slots you can paste with a number key (no limit on how many you pin)</span></div>
+      <div class="stat"><b>200</b><span>unpinned items kept by default · change it in Settings (minimum 10)</span></div>
+      <div class="stat"><b>20MB</b><span>size limit for a single image</span></div>
+      <div class="stat"><b>1 million characters</b><span>limit for a single text item</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tray and settings</h2>
+    <p class="lead">ClipPin stays in the taskbar tray without a window. If it is among the hidden icons (<code>^</code>), drag it out.</p>
+    <table>
+      <tbody><tr><th style="width:34%">Tray icon</th><th>Action</th></tr>
+      <tr><td>Left click</td><td>Open or close the popup</td></tr>
+      <tr><td>Right click</td><td>Menu to open, pause, change settings or exit</td></tr>
+    </tbody></table>
+    <p></p>
+    <table>
+      <tbody><tr><th style="width:34%">Setting</th><th>Description</th></tr>
+      <tr><td>Popup shortcut</td><td>Click the box and press the keys you want. Must include at least one of Ctrl, Alt, Shift and Win. If another program uses the combination, you are told and the old shortcut is kept</td></tr>
+      <tr><td>Items to keep</td><td>How many unpinned items to keep (image files are cleaned up too)</td></tr>
+      <tr><td>Excluded apps</td><td>Process names of apps not to record, separated by commas</td></tr>
+      <tr><td>Detects and hides secrets</td><td>When on, finds and hides secrets in copied text (on by default). Secrets already saved stay as they are</td></tr>
+      <tr><td>Deletes secrets automatically</td><td>Minutes until unpinned secrets are deleted (10 by default, 0 to never delete, 10080 at most). A change also applies right away to existing secrets, counted from when they were last used</td></tr>
+      <tr><td>Dark mode</td><td>Switches to a dark screen. Same setting as the "Dark"/"Light" button in the popup sidebar</td></tr>
+      <tr><td>Popup text size</td><td>Small, normal, large or extra large. Applies to the text on the right of the popup (takes effect when the popup opens)</td></tr>
+      <tr><td>Start with Windows</td><td>Starts ClipPin automatically when you sign in to Windows</td></tr>
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>Install and remove</h2>
+    <div class="dl-box">
+      <p><b>ClipPin-Setup.msi</b><br>Download it from keisoft.kr.</p>
+      <a class="btn" href="/clippin/ClipPin-Setup.msi" download="ClipPin-Setup.msi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"></path></svg>Download</a>
+    </div>
+    <ol>
+      <li>Run the downloaded <code>ClipPin-Setup.msi</code>. It installs for the current user only, so no admin rights are needed.</li>
+      <li>In the setup wizard, accept the terms and choose a location. The default is <code>%LOCALAPPDATA%\Programs\ClipPin</code>.</li>
+      <li>Leave "Run ClipPin now" checked on the last screen to start it right after installation. Later you can start it from the Start menu.</li>
+      <li>If an older version is installed, run the same file to install over it and upgrade.</li>
+    </ol>
+    <div class="note">The installer is not code-signed, so Windows may show an "Unknown publisher" warning. If so, choose "More info → Run anyway".</div>
+    <p>To remove ClipPin, uninstall it from "Installed apps" in Windows Settings (or Programs in Control Panel). If it was set to start with Windows, that is removed too. The <code>%APPDATA%\ClipPin</code> folder with your history and settings is kept, so delete it yourself to remove everything.</p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul>
+      <li>Text and images are recorded. Formatted text is saved as plain text, and lists of files copied in File Explorer are not recorded.</li>
+      <li>When text and an image are copied together, as in Excel, the text is saved.</li>
+      <li>"Delete all" cannot be undone. It deletes only unpinned items (including image files) and keeps pinned ones.</li>
+      <li>Larger text means fewer items fit on the screen. The sidebar text stays the same size.</li>
+      <li>The popup closes when you paste. Use the shortcut to open it again.</li>
+      <li>Items in a collapsed group can still be pasted with number keys. When you search, collapsed groups are expanded to show results.</li>
+      <li>The pinned area takes up at most 60% of the popup's height. If there are more items, it scrolls separately.</li>
+      <li>The automatic <kbd>Ctrl+V</kbd> does not reach windows running as administrator. The item is still on the clipboard, so you can paste it yourself.</li>
+      <li>If another program uses the same shortcut, you are told at startup. Click the tray icon, or set another combination in Settings.</li>
+      <li>Secret detection is a guess based on known formats (keys, tokens, card numbers and so on) and whether text looks like a random string. It can be wrong, so it is labeled "(estimated)", and you can mark or unmark items with <kbd>Ctrl</kbd>+<kbd>L</kbd>. Items you unmark do not become secret again when copied.</li>
+      <li>Hiding protects what is visible on screen. Until it is automatically deleted, the original text of a secret is stored as is in the history file on this PC (<code>%APPDATA%\ClipPin</code>).</li>
+      <li>Made and checked on Windows 11. Not yet checked on Windows 10.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>ClipPin 1.0.9 · A Windows clipboard manager for pinned items · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></footer>
+
+
+</body></html>

@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/i18n/i18n.js" data-page="home"></script>
+    <!-- Google AdSense -->
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+
+    <title>KEISOFT | AI software development</title>
+    <link rel="canonical" href="https://keisoft.kr/en/">
+    <link rel="alternate" hreflang="ko" href="https://keisoft.kr/">
+    <link rel="alternate" hreflang="en" href="https://keisoft.kr/en/">
+    <link rel="alternate" hreflang="x-default" href="https://keisoft.kr/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <meta name="description" content="KEISOFT develops AI-based software: generative AI, LLMs, RAG, AI agents, workflow automation, local AI, and web and mobile apps.">
+
+    <!-- Pretendard -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script>
+        tailwind = {
+            config: {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: [
+                                'Pretendard Variable',
+                                'Pretendard',
+                                '-apple-system',
+                                'BlinkMacSystemFont',
+                                'system-ui',
+                                'sans-serif'
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Pretendard Variable', 'Pretendard',
+                         -apple-system, BlinkMacSystemFont,
+                         system-ui, sans-serif;
+
+            background: #080808;
+            color: #f4f4f5;
+
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .keep-all {
+            word-break: keep-all;
+        }
+
+        /* 배경 노이즈 */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+
+            pointer-events: none;
+            z-index: 100;
+            opacity: .45;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                135deg,
+                #ffffff 0%,
+                #93c5fd 45%,
+                #3b82f6 75%,
+                #2563eb 100%
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.09);
+            backdrop-filter: blur(18px);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(100px);
+        }
+
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulseBlue {
+            0%,100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .4;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .float {
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .pulse-dot {
+            animation: pulseBlue 2s ease-in-out infinite;
+        }
+
+        .fade-up {
+            opacity: 0;
+            animation: fadeUp .9s cubic-bezier(.16,1,.3,1) forwards;
+        }
+
+        .delay-1 {
+            animation-delay: .1s;
+        }
+
+        .delay-2 {
+            animation-delay: .2s;
+        }
+
+        .delay-3 {
+            animation-delay: .3s;
+        }
+
+        .delay-4 {
+            animation-delay: .4s;
+        }
+
+        .card {
+            transition:
+                transform .35s cubic-bezier(.16,1,.3,1),
+                border-color .35s ease,
+                background .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59,130,246,.35);
+            background: rgba(59,130,246,.045);
+        }
+
+        .btn {
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(37,99,235,.35);
+        }
+
+        .tech-pill {
+            transition: .25s;
+        }
+
+        .tech-pill:hover {
+            border-color: rgba(96,165,250,.5);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+
+            transition:
+                opacity .7s cubic-bezier(.16,1,.3,1),
+                transform .7s cubic-bezier(.16,1,.3,1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: flex;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- ==================================================
+     HEADER
+================================================== -->
+
+<header class="fixed top-5 left-0 right-0 z-50 flex justify-center px-4">
+
+    <nav class="glass rounded-full px-4 py-2.5 flex items-center gap-2
+               shadow-2xl shadow-black/40">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 mr-3">
+
+            <div class="w-9 h-9 rounded-xl bg-blue-600
+                       flex items-center justify-center">
+
+                <iconify-icon icon="solar:programming-bold" style="font-size:18px;color:white;">
+                </iconify-icon>
+
+            </div>
+
+            <div class="leading-tight">
+                <div class="font-bold text-white text-sm">KEISOFT</div>
+
+                <div class="text-[9px] tracking-[.15em] text-zinc-500">
+                    KEISOFT
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- PC 메뉴 -->
+
+        <div class="hidden lg:flex items-center gap-1">
+
+            <a href="#about" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">About</a>
+
+            <a href="#services" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">Services</a>
+
+            <a href="#technology" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">AI tech</a>
+
+            <a href="#projects" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">Projects</a>
+
+            <a href="/en/sw/" target="_blank" rel="noopener" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">Software</a>
+
+            <a href="/en/game/" target="_blank" rel="noopener" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">Games</a>
+
+            <a href="/en/guide/" class="px-3.5 py-2 text-sm text-zinc-400
+                      hover:text-white transition">Guides</a>
+
+        </div>
+
+
+        <!-- Contact -->
+
+        <a href="#contact" class="ml-2 px-5 py-2 bg-blue-600 rounded-full
+                  text-sm font-semibold text-white btn">Contact</a>
+
+
+        <!-- 언어 전환 -->
+
+        <button type="button" data-lang-btn="" aria-label="View in English" class="ml-1 px-3 h-9 rounded-full text-sm font-semibold
+                       text-zinc-300 hover:text-white transition whitespace-nowrap">EN</button>
+
+
+        <!-- 모바일 버튼 -->
+
+        <button onclick="toggleMenu()" class="lg:hidden ml-1 w-8 h-8
+                   flex items-center justify-center">
+
+            <iconify-icon icon="solar:hamburger-menu-linear" style="font-size:20px;">
+            </iconify-icon>
+
+        </button>
+
+    </nav>
+
+</header>
+
+
+
+<!-- 모바일 메뉴 -->
+
+<div id="mobile-menu" class="fixed inset-0 z-[60]
+           bg-black/95 backdrop-blur-xl
+           flex-col items-center justify-center gap-8">
+
+    <button onclick="toggleMenu()" class="absolute top-6 right-6
+               w-11 h-11 rounded-full glass
+               flex items-center justify-center">
+
+        <iconify-icon icon="solar:close-linear" style="font-size:24px;">
+        </iconify-icon>
+
+    </button>
+
+    <a onclick="toggleMenu()" href="#about" class="text-2xl text-zinc-300">About</a>
+
+    <a onclick="toggleMenu()" href="#services" class="text-2xl text-zinc-300">Services</a>
+
+    <a onclick="toggleMenu()" href="#technology" class="text-2xl text-zinc-300">AI tech</a>
+
+    <a onclick="toggleMenu()" href="#projects" class="text-2xl text-zinc-300">Projects</a>
+
+    <a onclick="toggleMenu()" href="/en/sw/" target="_blank" rel="noopener" class="text-2xl text-zinc-300">Software</a>
+
+    <a onclick="toggleMenu()" href="/en/game/" target="_blank" rel="noopener" class="text-2xl text-zinc-300">Games</a>
+
+    <a onclick="toggleMenu()" href="/en/guide/" class="text-2xl text-zinc-300">Guides</a>
+
+    <a onclick="toggleMenu()" href="#contact" class="px-8 py-4 bg-blue-600
+              rounded-full font-semibold">Contact us</a>
+
+</div>
+
+
+
+<main>
+
+
+<!-- ==================================================
+     HERO
+================================================== -->
+
+<section class="relative min-h-screen
+           flex items-center overflow-hidden">
+
+    <div class="orb float" style="
+        width:600px;
+        height:600px;
+        background:rgba(37,99,235,.16);
+        top:-100px;
+        right:-150px;">
+    </div>
+
+    <div class="orb" style="
+        width:400px;
+        height:400px;
+        background:rgba(29,78,216,.10);
+        bottom:0;
+        left:-150px;">
+    </div>
+
+
+    <div class="max-w-7xl mx-auto
+               px-6 lg:px-8
+               pt-36 pb-24 w-full">
+
+        <div class="grid lg:grid-cols-5
+                   gap-16 items-center">
+
+
+            <!-- LEFT -->
+
+            <div class="lg:col-span-3">
+
+                <div class="fade-up delay-1">
+
+                    <span class="inline-flex items-center gap-2
+                               px-4 py-2 rounded-full
+                               text-xs tracking-[.15em]
+                               border border-blue-500/30
+                               bg-blue-600/10
+                               text-blue-300">
+
+                        <span class="w-1.5 h-1.5
+                                   rounded-full
+                                   bg-blue-400 pulse-dot">
+                        </span>
+
+                        AI SOFTWARE DEVELOPMENT
+
+                    </span>
+
+                </div>
+
+
+                <h1 class="fade-up delay-2
+                           keep-all font-bold
+                           tracking-tight leading-[1.12]
+                           text-5xl md:text-6xl
+                           lg:text-7xl mt-8">
+
+                    <span class="text-white">We build</span>
+
+                    <br>
+
+                    <span class="gradient-text">better software</span>
+
+                    <br>
+
+                    <span class="text-white">with AI</span>
+
+                </h1>
+
+
+                <p class="fade-up delay-3
+                           keep-all
+                           text-lg md:text-xl
+                           text-zinc-400
+                           leading-relaxed
+                           max-w-2xl mt-8"><strong class="text-zinc-200">KEISOFT</strong> uses generative AI, LLMs, RAG, AI agents, workflow automation, data analysis, and web and app technology to build <strong class="text-white">AI programs and software</strong> people can use in their daily work.</p>
+
+
+                <div class="fade-up delay-4
+                           flex flex-wrap gap-4
+                           items-center mt-10">
+
+                    <a href="#services" class="btn inline-flex items-center gap-3
+                              bg-blue-600
+                              px-8 py-4 rounded-full
+                              font-semibold text-white">See our services <iconify-icon icon="solar:arrow-right-linear">
+                        </iconify-icon></a>
+
+
+                    <a href="#technology" class="inline-flex items-center gap-2
+                              px-5 py-4
+                              text-zinc-400
+                              hover:text-white transition"><iconify-icon icon="solar:cpu-bolt-linear" style="font-size:22px;">
+                        </iconify-icon> See our AI tech</a>
+
+                </div>
+
+
+                <!-- 분야 -->
+
+                <div class="fade-up delay-4
+                           flex flex-wrap gap-5
+                           mt-10 text-sm
+                           text-zinc-500">
+
+                    <span class="flex items-center gap-2">
+
+                        <iconify-icon icon="solar:chat-round-dots-linear" style="color:#60a5fa;">
+                        </iconify-icon>
+
+                        LLM / RAG
+
+                    </span>
+
+                    <span class="flex items-center gap-2">
+
+                        <iconify-icon icon="solar:programming-linear" style="color:#60a5fa;">
+                        </iconify-icon>
+
+                        AI Agent
+
+                    </span>
+
+                    <span class="flex items-center gap-2">
+
+                        <iconify-icon icon="solar:server-square-linear" style="color:#60a5fa;">
+                        </iconify-icon>
+
+                        Local AI
+
+                    </span>
+
+                    <span class="flex items-center gap-2">
+
+                        <iconify-icon icon="solar:settings-linear" style="color:#60a5fa;">
+                        </iconify-icon>
+
+                        Automation
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT AI PANEL -->
+
+            <div class="lg:col-span-2">
+
+                <div class="glass rounded-[32px]
+                           p-6 md:p-8
+                           shadow-2xl
+                           shadow-blue-950/20
+                           float">
+
+                    <div class="flex items-center
+                               justify-between
+                               border-b border-white/10
+                               pb-5">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-11 h-11
+                                       rounded-2xl
+                                       bg-blue-600/20
+                                       border border-blue-500/30
+                                       flex items-center
+                                       justify-center">
+
+                                <iconify-icon icon="solar:cpu-bolt-bold" style="
+                                    color:#60a5fa;
+                                    font-size:22px;">
+                                </iconify-icon>
+
+                            </div>
+
+                            <div>
+
+                                <div class="font-semibold">
+                                    KEISOFT AI
+                                </div>
+
+                                <div class="text-xs
+                                           text-zinc-500">
+
+                                    AI Software Platform
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex items-center
+                                   gap-2 text-xs
+                                   text-green-400">
+
+                            <span class="w-2 h-2
+                                       bg-green-400
+                                       rounded-full
+                                       pulse-dot">
+                            </span>
+
+                            AI Ready
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- 질문 -->
+
+                    <div class="mt-7">
+
+                        <div class="text-xs
+                                   text-zinc-500 mb-2">
+
+                            USER
+
+                        </div>
+
+                        <div class="bg-white/5
+                                   border border-white/10
+                                   rounded-2xl
+                                   p-4 text-sm
+                                   text-zinc-300">Can you build an AI system that searches our internal PDF documents and answers questions?</div>
+
+                    </div>
+
+
+
+                    <!-- 답변 -->
+
+                    <div class="mt-5">
+
+                        <div class="text-xs
+                                   text-blue-400 mb-2">
+
+                            KEISOFT AI
+
+                        </div>
+
+                        <div class="bg-blue-600/10
+                                   border border-blue-500/20
+                                   rounded-2xl
+                                   p-4 text-sm
+                                   text-zinc-300
+                                   leading-relaxed">Yes. We analyze the PDFs, store them in a vector DB, and apply a <strong class="text-white">RAG + LLM</strong> structure, so the AI answers from your company's own material.</div>
+
+                    </div>
+
+
+                    <!-- Flow -->
+
+                    <div class="grid grid-cols-3
+                               gap-2 mt-7">
+
+                        <div class="rounded-xl
+                                   border border-white/10
+                                   bg-white/[.025]
+                                   py-3 text-center">
+
+                            <div class="text-blue-400 text-xs">
+
+                                STEP 01
+
+                            </div>
+
+                            <div class="text-xs
+                                       text-zinc-400 mt-1">
+
+                                Document
+
+                            </div>
+
+                        </div>
+
+                        <div class="rounded-xl
+                                   border border-white/10
+                                   bg-white/[.025]
+                                   py-3 text-center">
+
+                            <div class="text-blue-400 text-xs">
+
+                                STEP 02
+
+                            </div>
+
+                            <div class="text-xs
+                                       text-zinc-400 mt-1">
+
+                                RAG
+
+                            </div>
+
+                        </div>
+
+                        <div class="rounded-xl
+                                   border border-white/10
+                                   bg-white/[.025]
+                                   py-3 text-center">
+
+                            <div class="text-blue-400 text-xs">
+
+                                STEP 03
+
+                            </div>
+
+                            <div class="text-xs
+                                       text-zinc-400 mt-1">
+
+                                AI Answer
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     ABOUT
+================================================== -->
+
+<section id="about" class="py-28
+           border-t border-white/[.06]">
+
+    <div class="max-w-7xl
+               mx-auto px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-2
+                   gap-16 items-center">
+
+            <div class="reveal">
+
+                <div class="text-blue-400
+                           text-sm font-semibold
+                           tracking-[.2em] mb-5">
+
+                    ABOUT KEISOFT
+
+                </div>
+
+                <h2 class="text-4xl md:text-5xl
+                           font-bold leading-tight
+                           keep-all">Beyond simply using AI, <span class="gradient-text">we turn it into working software.</span></h2>
+
+            </div>
+
+
+            <div class="reveal
+                       text-zinc-400
+                       leading-8 keep-all">
+
+                <p>KEISOFT researches and develops ways to apply new AI technology to real services and programs.</p>
+
+                <p class="mt-5">We go further than connecting the ChatGPT API. Our goal is AI services that people can really use, with databases, web, apps, servers, vector databases and AI models connected as one system.</p>
+
+                <p class="mt-5">Besides cloud AI such as OpenAI, we also work on <strong class="text-white">local AI</strong> environments using Ollama, llama.cpp and similar tools.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     SERVICES
+================================================== -->
+
+<section id="services" class="py-28 bg-white/[.015]">
+
+    <div class="max-w-7xl mx-auto
+               px-6 lg:px-8">
+
+
+        <div class="reveal text-center">
+
+            <div class="text-blue-400
+                       text-sm font-semibold
+                       tracking-[.2em]">
+
+                DEVELOPMENT
+
+            </div>
+
+            <h2 class="text-4xl md:text-5xl
+                       font-bold mt-5">AI development services</h2>
+
+            <p class="text-zinc-500
+                       mt-5 keep-all">We combine AI models with software engineering to build services people can really use.</p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2
+                   lg:grid-cols-3
+                   gap-5 mt-16">
+
+
+            <!-- 1 -->
+
+            <div class="reveal card glass
+                       rounded-3xl p-7">
+
+                <div class="w-12 h-12
+                           rounded-2xl
+                           bg-blue-600/15
+                           flex items-center
+                           justify-center">
+
+                    <iconify-icon icon="solar:chat-round-dots-bold" style="
+                        color:#60a5fa;
+                        font-size:24px;">
+                    </iconify-icon>
+
+                </div>
+
+                <h3 class="text-xl
+                           font-semibold mt-6">Generative AI / chatbots</h3>
+
+                <p class="text-zinc-500
+                           leading-7 mt-3
+                           keep-all">We use OpenAI and other LLMs to build chatbots and services for customer support, knowledge search, work assistance and more.</p>
+
+            </div>
+
+
+
+            <!-- 2 -->
+
+            <div class="reveal card glass
+                       rounded-3xl p-7">
+
+                <div class="w-12 h-12
+                           rounded-2xl
+                           bg-blue-600/15
+                           flex items-center
+                           justify-center">
+
+                    <iconify-icon icon="solar:documents-bold" style="
+                        color:#60a5fa;
+                        font-size:24px;">
+                    </iconify-icon>
+
+                </div>
+
+                <h3 class="text-xl
+                           font-semibold mt-6">RAG document search</h3>
+
+                <p class="text-zinc-500
+                           leading-7 mt-3
+                           keep-all">We build RAG systems in which AI searches PDFs, Word files, internal documents and databases, then answers from what it finds.</p>
+
+            </div>
+
+
+
+            <!-- 3 -->
+
+            <div class="reveal card glass
+                       rounded-3xl p-7">
+
+                <div class="w-12 h-12
+                           rounded-2xl
+                           bg-blue-600/15
+                           flex items-center
+                           justify-center">
+
+                    <iconify-icon icon="solar:programming-bold" style="
+                        color:#60a5fa;
+                        font-size:24px;">
+                    </iconify-icon>
+
+                </div>
+
+                <h3 class="text-xl
+                           font-semibold mt-6">
+
+                    AI Agent
+
+                </h3>
+
+                <p class="text-zinc-500
+                           leading-7 mt-3
+                           keep-all">We develop AI agent systems that analyze a user's question, choose the tools and data they need, and carry out multi-step work.</p>
+
+            </div>
+
+
+
+            <!-- 4 -->
+
+            <div class="reveal card glass
+                       rounded-3xl p-7">
+
+                <div class="w-12 h-12
+                           rounded-2xl
+                           bg-blue-600/15
+                           flex items-center
+                           justify-center">
+
+                    <iconify-icon icon="solar:server-square-bold" style="
+                        color:#60a5fa;
+                        font-size:24px;">
+                    </iconify-icon>
+
+                </div>
+
+                <h3 class="text-xl
+                           font-semibold mt-6">
+
+                    Local AI
+
+                </h3>
+
+                <p class="text-zinc-500
+                           leading-7 mt-3
+                           keep-all">With Ollama, llama.cpp and similar tools, we build AI environments that run on your own PCs or servers without external AI APIs.</p>
+
+            </div>
+
+
+
+            <!-- 5 -->
+
+            <div class="reveal card glass
+                       rounded-3xl p-7">
+
+                <div class="w-12 h-12
+                           rounded-2xl
+                           bg-blue-600/15
+                           flex items-center
+                           justify-center">
+
+                    <iconify-icon icon="solar:settings-bold" style="
+                        color:#60a5fa;
+                        font-size:24px;">
+                    </iconify-icon>
+
+                </div>
+
+                <h3 class="text-xl
+                           font-semibold mt-6">AI workflow automation</h3>
+
+                <p class="text-zinc-500
+                           leading-7 mt-3
+                           keep-all">We automate repetitive work such as collecting material, analyzing documents, processing data, creating reports, classifying and summarizing.</p>
+
+            </div>
+
+
+
+            <!-- 6 -->
+
+            <div class="reveal card glass
+                       rounded-3xl p-7">
+
+                <div class="w-12 h-12
+                           rounded-2xl
+                           bg-blue-600/15
+                           flex items-center
+                           justify-center">
+
+                    <iconify-icon icon="solar:monitor-smartphone-bold" style="
+                        color:#60a5fa;
+                        font-size:24px;">
+                    </iconify-icon>
+
+                </div>
+
+                <h3 class="text-xl
+                           font-semibold mt-6">
+
+                    Web / App / Software
+
+                </h3>
+
+                <p class="text-zinc-500
+                           leading-7 mt-3
+                           keep-all">We also build the websites, admin systems, Windows programs, mobile apps and API servers that put AI features to use.</p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     TECHNOLOGY
+================================================== -->
+
+<section id="technology" class="py-28">
+
+    <div class="max-w-7xl mx-auto
+               px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-2
+                   gap-14 items-center">
+
+            <div class="reveal">
+
+                <div class="text-blue-400
+                           text-sm font-semibold
+                           tracking-[.2em]">
+
+                    AI TECHNOLOGY
+
+                </div>
+
+                <h2 class="text-4xl md:text-5xl
+                           font-bold mt-5
+                           keep-all">Many AI technologies, <span class="gradient-text">connected as one service.</span></h2>
+
+                <p class="text-zinc-500
+                           leading-8 mt-6
+                           max-w-xl keep-all">We are not tied to one AI model or technology. We design each AI system with what suits the project.</p>
+
+            </div>
+
+
+
+            <div class="reveal
+                       flex flex-wrap gap-3">
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    OpenAI
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    GPT
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    LLM
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    RAG
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    LangChain
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    LangGraph
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    Ollama
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    llama.cpp
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    Qdrant
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    Vector DB
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    Python
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    FastAPI
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    C#
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    .NET
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    Blazor
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    Docker
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    PostgreSQL
+                </span>
+
+                <span class="tech-pill glass rounded-full px-5 py-3 text-zinc-400">
+                    MongoDB
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     PROJECT EXAMPLES
+================================================== -->
+
+<section id="projects" class="py-28 bg-white/[.015]">
+
+    <div class="max-w-7xl
+               mx-auto px-6 lg:px-8">
+
+        <div class="reveal text-center">
+
+            <div class="text-blue-400
+                       text-sm font-semibold
+                       tracking-[.2em]">
+
+                AI PROJECT
+
+            </div>
+
+            <h2 class="text-4xl md:text-5xl
+                       font-bold mt-5">AI services we can build</h2>
+
+            <p class="text-zinc-500 mt-5">Your idea can become many kinds of AI service.</p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2
+                   gap-5 mt-16">
+
+
+            <!-- project -->
+
+            <div class="reveal card
+                       rounded-3xl
+                       border border-white/10
+                       overflow-hidden
+                       bg-gradient-to-br
+                       from-blue-950/30
+                       to-black">
+
+                <div class="p-8">
+
+                    <div class="text-blue-400
+                               text-xs font-semibold">
+
+                        RAG PLATFORM
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">AI search for internal documents</h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">An AI system that searches company PDFs, manuals and reports to answer questions</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            RAG
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Vector DB
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            LLM
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="reveal card
+                       rounded-3xl
+                       border border-white/10
+                       overflow-hidden
+                       bg-gradient-to-br
+                       from-blue-950/30
+                       to-black">
+
+                <div class="p-8">
+
+                    <div class="text-blue-400
+                               text-xs font-semibold">
+
+                        AI AGENT
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">AI work assistant</h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">An AI agent that chooses its own tools for web search, data analysis, writing documents and more</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Agent
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Tools
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Automation
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="reveal card
+                       rounded-3xl
+                       border border-white/10
+                       overflow-hidden
+                       bg-gradient-to-br
+                       from-blue-950/30
+                       to-black">
+
+                <div class="p-8">
+
+                    <div class="text-blue-400
+                               text-xs font-semibold">
+
+                        LOCAL AI
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">AI for internal networks</h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A local AI system that runs an LLM on company servers and minimizes data sent to external APIs</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Ollama
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            llama.cpp
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Local LLM
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="reveal card
+                       rounded-3xl
+                       border border-white/10
+                       overflow-hidden
+                       bg-gradient-to-br
+                       from-blue-950/30
+                       to-black">
+
+                <div class="p-8">
+
+                    <div class="text-blue-400
+                               text-xs font-semibold">
+
+                        AUTOMATION
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">AI workflow automation</h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A system that automates repetitive work such as document analysis, data collection, summarizing, classifying and report writing</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            AI
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Workflow
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            API
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- project : Shelf (오픈소스 RAG 앱) -->
+            <a href="https://github.com/kei-soft/Shelf" target="_blank" rel="noopener" class="reveal card md:col-span-2
+                       grid md:grid-cols-2
+                       rounded-3xl
+                       border border-white/10
+                       overflow-hidden
+                       bg-gradient-to-br
+                       from-blue-950/30
+                       to-black">
+
+                <div class="p-8 flex flex-col">
+
+                    <div class="text-blue-400 text-xs font-semibold">
+                        RAG · OPEN SOURCE
+                    </div>
+
+                    <h3 class="text-2xl font-semibold mt-3">Shelf: a conversation with your material</h3>
+
+                    <p class="text-zinc-500 leading-7 mt-4 keep-all flex-1">A local RAG app. Add PDFs, EPUBs, web pages or DB schemas and get answers with verified sources and a map of the evidence. Unsupported sentences are filtered out of the answer, and with Ollama it can run fully offline.</p>
+
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-xs glass rounded-full px-3 py-2">RAG</span>
+                        <span class="text-xs glass rounded-full px-3 py-2">Neo4j</span>
+                        <span class="text-xs glass rounded-full px-3 py-2">Ollama</span>
+                        <span class="text-xs glass rounded-full px-3 py-2">MIT</span>
+                    </div>
+
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-400"><iconify-icon icon="mdi:github" style="font-size:18px;"></iconify-icon> View on GitHub →</span>
+
+                </div>
+
+                <div class="bg-black md:min-h-full">
+                    <img src="/shelf/chat-citations.jpg" alt="Shelf: an answer with sources and the evidence panel" width="800" height="523" loading="lazy" class="w-full h-full object-cover object-left-top">
+                </div>
+
+            </a>
+
+            <!-- project : Collivon (오픈소스 AI 팀 협업 앱) -->
+            <a href="https://github.com/kei-soft/Collivon-v2" target="_blank" rel="noopener" class="reveal card md:col-span-2
+                       grid md:grid-cols-2
+                       rounded-3xl
+                       border border-white/10
+                       overflow-hidden
+                       bg-gradient-to-br
+                       from-blue-950/30
+                       to-black">
+
+                <div class="p-8 flex flex-col">
+
+                    <div class="text-blue-400 text-xs font-semibold">
+                        AI TEAMWORK · OPEN SOURCE
+                    </div>
+
+                    <h3 class="text-2xl font-semibold mt-3">Collivon: AI coding the whole team can see</h3>
+
+                    <p class="text-zinc-500 leading-7 mt-4 keep-all flex-1">A Windows app where you ask Codex or Claude to code in a team chat and everyone follows the progress. Answer the AI's questions, and review changed files as a team before applying them. You can carry on from a phone browser too.</p>
+
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-xs glass rounded-full px-3 py-2">WPF</span>
+                        <span class="text-xs glass rounded-full px-3 py-2">Codex</span>
+                        <span class="text-xs glass rounded-full px-3 py-2">Claude</span>
+                        <span class="text-xs glass rounded-full px-3 py-2">AGPL-3.0</span>
+                    </div>
+
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-400"><iconify-icon icon="mdi:github" style="font-size:18px;"></iconify-icon> View on GitHub →</span>
+
+                </div>
+
+                <div class="bg-black md:min-h-full">
+                    <img src="/collivon/images/review.png" alt="Collivon: AI work steps, changed files and team chat" width="1600" height="949" loading="lazy" class="w-full h-full object-cover object-left-top">
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     OTHER SOFTWARE (그 외 개발 SW)
+     - 각 카드는 https://keisoft.kr/<폴더>/ 소개 페이지로 연결
+================================================== -->
+
+<section id="software" class="py-28">
+
+    <div class="max-w-7xl
+               mx-auto px-6 lg:px-8">
+
+        <div class="reveal text-center">
+
+            <div class="text-blue-400
+                       text-sm font-semibold
+                       tracking-[.2em]">
+
+                SOFTWARE
+
+            </div>
+
+            <h2 class="text-4xl md:text-5xl
+                       font-bold mt-5">More software</h2>
+
+            <p class="text-zinc-500 mt-5">Windows programs made and distributed by KEISOFT.</p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3
+                   gap-5 mt-16">
+
+            <!-- software : ClipPin -->
+
+            <a href="/en/clippin/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            CLIPBOARD
+
+                        </div>
+
+                        <iconify-icon icon="solar:clipboard-list-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        ClipPin
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows clipboard manager that records all the text and images you copy, and pastes pinned items with a single number key</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Clipboard history</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Pinned items</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : NoeulPlayer -->
+
+            <a href="/en/noeulplayer/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            VIDEO PLAYER
+
+                        </div>
+
+                        <iconify-icon icon="solar:play-circle-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        NoeulPlayer
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A light, clean video player for Windows</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Video playback</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Shortcuts</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : WorkLog -->
+
+            <a href="/en/worklog/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            WORK JOURNAL
+
+                        </div>
+
+                        <iconify-icon icon="solar:notebook-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        WorkLog
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows program that keeps tables, images, to-dos and SQL queries together in a daily work log</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Work log</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">To-dos</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            SQL
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : ZipRush -->
+
+            <a href="/en/ziprush/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            COMPRESSION
+
+                        </div>
+
+                        <iconify-icon icon="solar:zip-file-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        ZipRush
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows compression program that uses all your CPU cores at once to compress and extract quickly. All it takes is a right-click in File Explorer</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            zip · tar.zst
+                        </span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Multithreaded</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            AES-256
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+<!-- software : QuickCapture -->
+
+            <a href="/en/quickcapture/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            SCREEN CAPTURE
+
+                        </div>
+
+                        <iconify-icon icon="solar:camera-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        QuickCapture
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A light, fast Windows capture tool that stays on top of the screen, ready to capture and edit the moment you need it</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Region and window capture</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Instant editing</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+<!-- software : PhotoView -->
+
+            <a href="/en/photoview/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            IMAGE VIEWER
+
+                        </div>
+
+                        <iconify-icon icon="solar:gallery-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        PhotoView
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A fast, light Windows image manager, viewer and editor for browsing folders, viewing images large and fixing them on the spot</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Folders and thumbnails</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">View and edit</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+<!-- software : AutoSub -->
+
+            <a href="/en/autosub/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            SUBTITLE EXTRACTOR
+
+                        </div>
+
+                        <iconify-icon icon="solar:subtitles-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        AutoSub
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">An automatic subtitle extractor for Windows. Drag in a video and Whisper speech recognition creates SRT subtitles</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Whisper speech recognition</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">SRT subtitles</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">GPU acceleration · No installation</span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+<!-- software : FastFind -->
+
+            <a href="/en/fastfind/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            FILE SEARCH
+
+                        </div>
+
+                        <iconify-icon icon="solar:magnifer-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        FastFind
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows file finder that keeps the NTFS file list in memory and searches as you type. Supports regular expressions and filters, and runs without installation</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Instant search</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Regular expressions</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">No installation</span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+<!-- software : Dropperch -->
+
+            <a href="/en/dropperch/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            TEMP SHELF
+
+                        </div>
+
+                        <iconify-icon icon="solar:download-square-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        Dropperch
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A temporary shelf for Windows. Park files, text and screenshots at the edge of the screen, then drag them to the window that needs them. Has a tray icon and shortcuts, and runs without installation</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Drag and drop</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Dark mode · Korean/English</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">No installation</span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+<!-- software : HanEngFix -->
+
+            <a href="/en/hanengfix/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            TYPO FIXER
+
+                        </div>
+
+                        <iconify-icon icon="solar:keyboard-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        HanEngFix
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows converter that fixes text typed in the wrong Korean/English mode with one shortcut (press the Han/Yeong key twice). Has a tray icon and dark mode, and runs without installation</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Korean/English typo fix</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Dark mode</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">No installation</span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : PhotoSafe -->
+
+            <a href="/en/photosafe/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            PHOTO BACKUP
+
+                        </div>
+
+                        <iconify-icon icon="solar:shield-check-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        PhotoSafe
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows program that backs up photos and videos from a USB-connected phone to your PC by date, and picks up where it stopped when you reconnect</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Photo backup</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Resumable backup</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : LiveCaption -->
+
+            <a href="/en/livecaption/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-blue-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-blue-400
+                                   text-xs font-semibold">
+
+                            LIVE CAPTION
+
+                        </div>
+
+                        <iconify-icon icon="solar:subtitles-bold" style="font-size:28px;color:#60a5fa;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        LiveCaption
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows program that turns PC sound or a microphone into live subtitles with Whisper, and shows a Korean translation alongside foreign languages</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Live subtitles</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Korean translation</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-blue-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : PdfMate -->
+
+            <a href="/en/pdfmate/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-orange-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-orange-400
+                                   text-xs font-semibold">
+
+                            PDF TOOL
+
+                        </div>
+
+                        <iconify-icon icon="solar:file-text-bold" style="font-size:28px;color:#fb923c;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        PdfMate
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows program that merges PDFs, rotates, moves and deletes pages, and splits out the ranges you want, all on your PC without uploading to a server</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Merge PDFs</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Split PDFs</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-orange-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : Chargewick -->
+
+            <a href="/en/chargewick/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-orange-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-orange-400
+                                   text-xs font-semibold">
+
+                            BATTERY MONITOR
+
+                        </div>
+
+                        <iconify-icon icon="solar:battery-charge-bold" style="font-size:28px;color:#fb923c;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        Chargewick
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows program that shows the battery level of Bluetooth mice, headsets and earphones as a ring icon in the tray, and alerts you when it runs low</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Battery level</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Low battery alerts</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-orange-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : PicStudio -->
+
+            <a href="/en/picstudio/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-orange-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-orange-400
+                                   text-xs font-semibold">
+
+                            SCREEN CAPTURE
+
+                        </div>
+
+                        <iconify-icon icon="solar:camera-bold" style="font-size:28px;color:#fb923c;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        PicStudio
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">An all-in-one Windows program for screen capture, image editing, GIF and MP4 recording, text extraction (OCR) and pinning images to the screen</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Screen capture</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Image editing</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-orange-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : Runeplot -->
+
+            <a href="/en/runeplot/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-orange-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-orange-400
+                                   text-xs font-semibold">
+
+                            GAME MAKER
+
+                        </div>
+
+                        <iconify-icon icon="solar:gamepad-bold" style="font-size:28px;color:#fb923c;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        Runeplot
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows program for drawing maps and building events to make your own 2D RPG, then test and distribute it</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">RPG maker</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Maps · Events</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-orange-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+            <!-- software : DriveAtlas -->
+
+            <a href="/en/driveatlas/" target="_blank" rel="noopener" class="reveal card block
+                      rounded-3xl
+                      border border-white/10
+                      overflow-hidden
+                      bg-gradient-to-br
+                      from-orange-950/30
+                      to-black">
+
+                <div class="p-8">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="text-orange-400
+                                   text-xs font-semibold">
+
+                            DRIVE CATALOG
+
+                        </div>
+
+                        <iconify-icon icon="solar:ssd-square-bold" style="font-size:28px;color:#fb923c;">
+                        </iconify-icon>
+
+                    </div>
+
+                    <h3 class="text-2xl
+                               font-semibold mt-3">
+
+                        DriveAtlas
+
+                    </h3>
+
+                    <p class="text-zinc-500
+                               leading-7 mt-4
+                               keep-all">A Windows drive catalog that finds which files are on your unplugged external drives and USB sticks</p>
+
+                    <div class="mt-6 flex
+                               flex-wrap gap-2">
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Offline search</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">Korean initial-consonant search</span>
+
+                        <span class="text-xs glass rounded-full px-3 py-2">
+                            Windows
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6 text-sm
+                               font-semibold text-orange-400">Learn more →</div>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     DEVELOPMENT PROCESS
+================================================== -->
+
+<section class="py-28">
+
+    <div class="max-w-7xl
+               mx-auto px-6 lg:px-8">
+
+        <div class="reveal text-center">
+
+            <div class="text-blue-400
+                       text-sm font-semibold
+                       tracking-[.2em]">
+
+                PROCESS
+
+            </div>
+
+            <h2 class="text-4xl md:text-5xl
+                       font-bold mt-5">From idea to service</h2>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-4
+                   gap-4 mt-16">
+
+
+            <div class="reveal glass
+                       rounded-3xl p-6">
+
+                <div class="text-blue-400
+                           text-sm font-bold">
+
+                    01
+
+                </div>
+
+                <h3 class="text-lg font-semibold mt-5">Requirements</h3>
+
+                <p class="text-sm
+                           text-zinc-500
+                           leading-6 mt-3">We analyze the features you need and where AI can help.</p>
+
+            </div>
+
+
+
+            <div class="reveal glass
+                       rounded-3xl p-6">
+
+                <div class="text-blue-400
+                           text-sm font-bold">
+
+                    02
+
+                </div>
+
+                <h3 class="text-lg font-semibold mt-5">AI design</h3>
+
+                <p class="text-sm
+                           text-zinc-500
+                           leading-6 mt-3">We design the AI models, RAG and data structure.</p>
+
+            </div>
+
+
+
+            <div class="reveal glass
+                       rounded-3xl p-6">
+
+                <div class="text-blue-400
+                           text-sm font-bold">
+
+                    03
+
+                </div>
+
+                <h3 class="text-lg font-semibold mt-5">Development</h3>
+
+                <p class="text-sm
+                           text-zinc-500
+                           leading-6 mt-3">We build the web, app, server and AI features.</p>
+
+            </div>
+
+
+
+            <div class="reveal glass
+                       rounded-3xl p-6">
+
+                <div class="text-blue-400
+                           text-sm font-bold">
+
+                    04
+
+                </div>
+
+                <h3 class="text-lg font-semibold mt-5">Launch</h3>
+
+                <p class="text-sm
+                           text-zinc-500
+                           leading-6 mt-3">We set up the system so that it can be used for real.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     CONTACT CTA
+================================================== -->
+
+<section id="contact" class="py-28">
+
+    <div class="max-w-6xl
+               mx-auto px-6">
+
+        <div class="reveal relative
+                   overflow-hidden
+                   rounded-[40px]
+                   border border-blue-500/20
+                   bg-gradient-to-br
+                   from-blue-950/50
+                   via-zinc-950
+                   to-black
+                   px-8 md:px-16
+                   py-16 md:py-20
+                   text-center">
+
+            <div class="orb" style="
+                width:350px;
+                height:350px;
+                background:rgba(37,99,235,.18);
+                top:-170px;
+                left:50%;
+                transform:translateX(-50%);">
+            </div>
+
+
+            <div class="relative z-10">
+
+                <div class="text-blue-400
+                           text-sm font-semibold
+                           tracking-[.2em]">
+
+                    KEISOFT
+
+                </div>
+
+
+                <h2 class="text-4xl md:text-6xl
+                           font-bold mt-6
+                           keep-all">Turn your AI idea <span class="gradient-text">into a real program</span></h2>
+
+
+                <p class="text-zinc-400
+                           max-w-2xl
+                           mx-auto mt-6
+                           leading-8 keep-all">Wondering where AI could help you? <br> We think it through with you, from the first idea to choosing AI models, development and launch.</p>
+
+
+                <a href="mailto:keisoft.kjun@gmail.com" class="btn inline-flex
+                          items-center gap-3
+                          mt-10
+                          bg-blue-600
+                          px-9 py-4
+                          rounded-full
+                          font-semibold"><iconify-icon icon="solar:letter-linear" style="font-size:20px;">
+                    </iconify-icon> Contact us</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer class="border-t
+           border-white/[.06]
+           py-10">
+
+    <div class="max-w-7xl
+               mx-auto px-6 lg:px-8
+               flex flex-col md:flex-row
+               gap-6
+               items-center
+               justify-between">
+
+
+        <div class="flex items-center gap-3">
+
+            <div class="w-9 h-9
+                       rounded-xl
+                       bg-blue-600
+                       flex items-center
+                       justify-center">
+
+                <iconify-icon icon="solar:programming-bold" style="font-size:18px;">
+                </iconify-icon>
+
+            </div>
+
+            <div>
+
+                <div class="font-semibold">KEISOFT</div>
+
+                <div class="text-xs
+                           text-zinc-600">
+
+                    KEISOFT AI Software Development
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="text-sm
+                   text-zinc-600">© 2026 KEISOFT. All rights reserved. · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></div>
+
+
+        <div class="text-sm
+                   text-zinc-600">
+
+            AI · LLM · RAG · Agent · Automation
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+    /*
+     * 모바일 메뉴
+     */
+    function toggleMenu() {
+
+        const menu =
+            document.getElementById('mobile-menu');
+
+        menu.classList.toggle('open');
+
+    }
+
+
+    /*
+     * 스크롤 등장 애니메이션
+     */
+    const observer =
+        new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(
+                    entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target
+                                .classList
+                                .add('visible');
+
+                            observer
+                                .unobserve(
+                                    entry.target
+                                );
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    document
+        .querySelectorAll('.reveal')
+        .forEach(
+            element =>
+                observer.observe(element)
+        );
+
+</script>
+
+
+
+
+</body></html>

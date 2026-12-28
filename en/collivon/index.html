@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="collivon"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>Collivon | An AI coding workspace the whole team can see</title>
+<link rel="canonical" href="https://keisoft.kr/en/collivon/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/collivon/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/collivon/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/collivon/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A Windows program that shows team chat and AI coding work on one screen. Hand work to Codex or Claude, and everyone on the team can follow it, answer questions, and review changed files before they are applied.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Collivon | An AI coding workspace the whole team can see">
+<meta property="og:description" content="A Windows program that shows team chat and AI coding work on one screen. Hand work to Codex or Claude, and everyone on the team can follow it, answer questions, and review changed files before they are applied.">
+<meta property="og:url" content="https://keisoft.kr/en/collivon/">
+<meta property="og:image" content="https://keisoft.kr/collivon/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Collivon | An AI coding workspace the whole team can see">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collivon | An AI coding workspace the whole team can see">
+<meta name="twitter:description" content="A Windows program that shows team chat and AI coding work on one screen. Hand work to Codex or Claude, and everyone on the team can follow it, answer questions, and review changed files before they are applied.">
+<meta name="twitter:image" content="https://keisoft.kr/collivon/og.jpg">
+<style>
+  /* Collivon 앱의 작업 테마와 다크 테마 색을 그대로 씁니다. */
+  :root {
+    --bar: #14213D; --bar-ink: #fff; --bar-muted: #D5DEEE;
+    --bg: #E4EAF2; --surface: #fff; --soft: #F1F4F9; --ink: #14213D; --muted: #4E5B75; --line: #CDD6E4;
+    --primary: #1E4FB8; --on: #fff; --wait: #A33D0B; --ask: #FFEBDC; --ask-ink: #14213D;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bar: #111A28; --bar-muted: #B4C2D3;
+      --bg: #1E2A3A; --surface: #162030; --soft: #1E2A3A; --ink: #DCE5F0; --muted: #A3B4C8; --line: #33445A;
+      --primary: #8FBCFF; --on: #162030; --wait: #FFB0A1; --ask: #3B3322; --ask-ink: #F4E9D4;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.7; word-break: keep-all; overflow-wrap: break-word;
+         font-family: "Pretendard", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  a { color: var(--primary); }
+  img { max-width: 100%; height: auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }
+
+  .hero { background: var(--bar); color: var(--bar-ink); padding: 40px 0 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .hero h1 { max-width: 15em; margin: 44px 0 16px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.25; letter-spacing: -.02em; }
+  .hero p { max-width: 38em; margin: 0; color: var(--bar-muted); font-size: 18px; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 30px 0 48px; }
+  .get span { color: var(--bar-muted); font-size: 15px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 6px; background: var(--primary); color: var(--on); font-weight: 700; text-decoration: none; }
+  .btn:hover { filter: brightness(1.12); }
+  .src { color: #FFB27A; font-weight: 700; }
+  .hero .btn { background: #FFB27A; color: #14213D; }
+  /* 앱의 방 탭처럼, 화면이 막대에서 이어져 나옵니다. */
+  .stage { background: linear-gradient(var(--bar) 55%, var(--bg) 0); }
+  .stage img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+
+  section.wrap { padding-top: 84px; }
+  h2 { margin: 0 0 10px; font-size: clamp(25px, 3.2vw, 34px); line-height: 1.35; letter-spacing: -.01em; }
+  .lead { max-width: 40em; margin: 0 0 30px; color: var(--muted); }
+  h3 { margin: 0 0 6px; font-size: 19px; }
+
+  /* 앱에 나오는 작업 단계 */
+  .track { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+  .track li { position: relative; padding: 38px 24px 0 0; }
+  .track li::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); }
+  .track li:not(:last-child)::after { content: ""; position: absolute; left: 22px; right: 0; top: 10px; height: 2px; background: var(--primary); }
+  .track li:last-child::before { background: var(--bg); border: 6px solid var(--wait); }
+  .track li:last-child h3 { color: var(--wait); }
+  .track p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .pair { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: center; }
+  .pair + .pair { margin-top: 64px; }
+  .pair.flip { grid-template-columns: 1fr 1.55fr; }
+  .pair.flip figure { order: 2; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .pair p { margin: 0; color: var(--muted); }
+
+  .phone { background: var(--bar); color: var(--bar-ink); margin-top: 84px; padding: 64px 0 0; overflow: hidden; }
+  .phone .wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .phone p { color: var(--bar-muted); max-width: 32em; }
+  .phone a { color: #FFB27A; }
+  .phones { display: flex; gap: 20px; align-items: flex-start; }
+  .phones img { display: block; width: 230px; border: 1px solid #4E5B75; border-bottom: 0; border-radius: 18px 18px 0 0; }
+  .phones img:first-child { margin-top: 44px; }
+
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .themes figcaption { margin-top: 8px; font-weight: 700; }
+
+  .install { margin: 0; padding: 0; list-style: none; counter-reset: n; background: var(--surface); border-radius: 8px; }
+  .install li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 4px 14px; padding: 24px 28px; }
+  .install li + li { border-top: 1px solid var(--line); }
+  .install li::before { content: counter(n); font-size: 22px; font-weight: 700; line-height: 1.5; color: var(--primary); }
+  .install p { margin: 0; color: var(--muted); }
+  .cmd { display: flex; gap: 10px; align-items: stretch; margin-top: 12px; }
+  .cmd code { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 6px; background: var(--soft); color: var(--ink); overflow-x: auto; white-space: nowrap; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 15px; }
+  .cmd button { flex: none; min-width: 72px; padding: 0 16px; border: 1.5px solid var(--primary); border-radius: 6px; background: transparent; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
+  .note { margin: 18px 0 0; padding: 16px 20px; border-radius: 8px; background: var(--ask); color: var(--ask-ink); font-size: 16px; }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 8px; font-size: 16px; }
+  th, td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th { font-weight: 700; }
+  tbody th { width: 34%; }
+  td { color: var(--muted); }
+
+  footer { margin-top: 84px; padding: 36px 0 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 900px) {
+    .pair, .pair.flip, .phone .wrap { grid-template-columns: 1fr; gap: 24px; }
+    .pair.flip figure { order: 0; }
+    .themes { grid-template-columns: repeat(2, 1fr); }
+    .phones { justify-content: center; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    section.wrap { padding-top: 64px; }
+    .track { grid-template-columns: 1fr; }
+    .track li { padding: 0 0 26px 40px; }
+    .track li:not(:last-child)::after { left: 10px; right: auto; top: 22px; bottom: 0; width: 2px; height: auto; }
+    .phones img { width: calc(50% - 10px); }
+    .install li { padding: 20px 18px; grid-template-columns: 24px minmax(0,1fr); }
+    .cmd { flex-direction: column; }
+    .cmd button { min-height: 44px; }
+    th, td { padding: 12px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="/collivon/images/icon.svg" alt="" width="40" height="40">Collivon</div>
+    <h1>Hand work to AI, and watch it as a team</h1>
+    <p>Ask Codex or Claude to code in the room where you are already talking. Everyone on the team can follow the progress, answer the AI's questions, and review changed files before they are applied.</p>
+    <div class="get">
+      <a class="btn" href="/collivon/Collivon-Setup.msi" download="">Download for Windows</a>
+      <a class="src" href="https://github.com/kei-soft/Collivon-v2" rel="noopener">View source on GitHub</a>
+      <span>v2.0.0 · 78 MB · Windows 10/11 64-bit · requires Docker Desktop</span>
+    </div>
+  </div>
+</header>
+<div class="stage"><div class="wrap">
+  <img src="/collivon/images/review.png" width="1600" height="949" alt="Collivon screen, with the code changed by AI and its work steps in the center and team chat on the right">
+</div></div>
+
+<main>
+  <section class="wrap">
+    <h2>Hand over, watch, review</h2>
+    <p class="lead">Everyone in the room sees the same steps of what the AI is doing. Changes are not applied until the team has checked them.</p>
+    <ol class="track">
+      <li><h3>Prepare</h3><p>Opens a separate workspace with a copy of the shared files.</p></li>
+      <li><h3>Work</h3><p>The AI edits the files. You can add instructions or stop it along the way.</p></li>
+      <li><h3>Verify</h3><p>For supported languages, builds and tests are run separately in Docker.</p></li>
+      <li><h3>Team review</h3><p>Compare the changed lines, then apply them or send them back.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="pair">
+      <figure><img src="/collivon/images/question.png" width="1600" height="949" loading="lazy" alt="A screen where the AI has asked a question and is waiting for an answer"></figure>
+      <div>
+        <h2>Answer the AI as soon as it asks</h2>
+        <p>One person holds control of the run. That person answers the AI's questions, while others can suggest instructions or request control.</p>
+      </div>
+    </div>
+    <div class="pair flip">
+      <figure><img src="/collivon/images/chat.png" width="1600" height="949" loading="lazy" alt="A screen showing the chat enlarged"></figure>
+      <div>
+        <h2>The rest of the time, it is your team messenger</h2>
+        <p>Public channels and private rooms, DMs, replies, mentions, file attachments and search across everything. Each room has its own shared documents and task board.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="phone">
+    <div class="wrap">
+      <div>
+        <h2>Carry on from your phone when you step away</h2>
+        <p>There is no app to install on your phone. Connect to the team server in a browser to chat, start or stop AI work, and answer questions.</p>
+        <p>To connect from phones and other PCs, you need to run the <a href="#download">team server</a> separately.</p>
+      </div>
+      <div class="phones">
+        <img src="/collivon/images/phone-chat.png" width="585" height="1200" loading="lazy" alt="Chat screen on a phone">
+        <img src="/collivon/images/phone-ai.png" width="585" height="1200" loading="lazy" alt="AI work screen on a phone">
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>Four themes</h2>
+    <p class="lead">Click your name to choose. The choice is saved separately on PC and phone.</p>
+    <div class="themes">
+      <figure><img src="/collivon/images/theme-work.png" width="1000" height="593" loading="lazy" alt="Work theme"><figcaption>Work</figcaption></figure>
+      <figure><img src="/collivon/images/theme-document.png" width="1000" height="593" loading="lazy" alt="Document theme"><figcaption>Document</figcaption></figure>
+      <figure><img src="/collivon/images/theme-messenger.png" width="1000" height="593" loading="lazy" alt="Messenger theme"><figcaption>Messenger</figcaption></figure>
+      <figure><img src="/collivon/images/theme-dark.png" width="1000" height="593" loading="lazy" alt="Dark theme"><figcaption>Dark</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Installation</h2>
+    <p class="lead">The database that stores chats and documents runs in Docker. Install <a href="https://www.docker.com/products/docker-desktop/" rel="noopener">Docker Desktop</a> first. .NET is included in the installer.</p>
+    <ol class="install">
+      <li><div><h3>Install Collivon</h3><p>Download and run <a href="/collivon/Collivon-Setup.msi" download="">Collivon-Setup.msi</a>.</p></div></li>
+      <li><div><h3>Set up the database, just once</h3><p>Start Docker Desktop and paste the command below into PowerShell.</p>
+        <div class="cmd"><code id="setup">powershell -ExecutionPolicy Bypass -File "$env:ProgramFiles\Collivon\Setup-Postgres.ps1"</code><button type="button" id="copy">Copy</button></div></div></li>
+      <li><div><h3>Open Collivon from the Start menu</h3><p>Choose a username and password to sign up. The first user is the administrator.</p></div></li>
+    </ol>
+    <p class="note">The program is not code-signed, so Windows may show an “Unknown publisher” warning during installation. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What each feature needs</h2>
+    <p class="lead">Chat, shared documents and the task board work as soon as you install. The features below need more setup.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Feature</th><th>What else you need</th></tr></thead>
+      <tbody>
+        <tr><th>File attachments</th><td>Run <code>Setup-MinIO.ps1</code> in the installation folder once</td></tr>
+        <tr><th>Personal workspace<br><code>Collivon.exe --personal</code></th><td>The Codex or Claude Code CLI, installed and signed in on your PC. Works without Docker</td></tr>
+        <tr><th>AI in team rooms<br><code>@Codex</code> <code>@Claude</code></th><td>Centaur installed on K3s in WSL Ubuntu, and model credentials. The setup is fairly involved; TEAM.md in the installation folder lists the steps</td></tr>
+        <tr><th>Access from other PCs and phones</th><td>The team server and an HTTPS address. We recommend using it inside a VPN rather than opening the server to the internet</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">When you hand work to AI, the files and chat shown in the confirmation window are sent to the AI provider you chose, and charges go to your account with that provider. Chats and documents are stored unencrypted in the server database.</p>
+  </section>
+
+  <section class="wrap" id="download">
+    <h2>Downloads</h2>
+    <p class="lead">Most people need only the installer.</p>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th><a href="/collivon/Collivon-Setup.msi" download="">Collivon-Setup.msi</a></th><td>Windows app v2.0.0, 78 MB</td></tr>
+        <tr><th><a href="/collivon/Collivon-Team-Server.zip" download="">Collivon-Team-Server.zip</a></th><td>Team server for access from several PCs and phones, 18 MB. Requires ASP.NET Core 10 Runtime and PostgreSQL</td></tr>
+        <tr id="source"><th><a href="/collivon/Collivon-2.0.0-source.zip" download="">Collivon-2.0.0-source.zip</a></th><td>Full source code of this version, 7 MB. The latest source is on <a href="https://github.com/kei-soft/Collivon-v2" rel="noopener">GitHub</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Collivon is a modified port of <a href="https://github.com/useatrium/atrium" rel="noopener">useatrium/atrium</a> to .NET and WPF, distributed under the GNU AGPL v3.0 or later. The source is available on <a href="https://github.com/kei-soft/Collivon-v2" rel="noopener">GitHub</a>. It is not affiliated with or endorsed by the original project.</p>
+  <p>Names and work shown on the screens are examples.</p>
+  <p><a href="/en/sw/">See other KEISOFT programs</a> · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></p>
+</div></footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var button = this, code = document.getElementById('setup');
+    function T(k, e) { return window.siteLang && siteLang() === 'en' ? e : k; }
+  function done(text) { button.textContent = text; setTimeout(function () { button.textContent = T('복사', 'Copy'); }, 1800); }
+    function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(T('선택됨', 'Selected')); }
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { done(T('복사됨', 'Copied')); }, select); else select();
+  });
+</script>
+
+
+</body></html>

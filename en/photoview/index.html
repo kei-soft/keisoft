@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="photoview"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>PhotoView: a fast image manager, viewer and editor</title>
+<link rel="canonical" href="https://keisoft.kr/en/photoview/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/photoview/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/photoview/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/photoview/">
+<meta name="description" content="Browse folders, view images large and fix them on the spot: a fast, light image tool for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PhotoView: a fast image manager, viewer and editor">
+<meta property="og:description" content="Browse folders, view images large and fix them on the spot: a fast, light image tool for Windows.">
+<meta property="og:url" content="https://keisoft.kr/en/photoview/">
+<meta property="og:image" content="https://keisoft.kr/photoview/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PhotoView: a fast image manager, viewer and editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PhotoView: a fast image manager, viewer and editor">
+<meta name="twitter:description" content="Browse folders, view images large and fix them on the spot: a fast, light image tool for Windows.">
+<meta name="twitter:image" content="https://keisoft.kr/photoview/og.jpg">
+<style>
+  /* #region 테마: 앱과 같은 남색 + 주황 + 라벤더 (시스템이 다크면 검정 계열) */
+  :root {
+    --navy: #1a1f40; --accent: #f26a21; --accent2: #ff7e3a;
+    --bg: #f4f5fb; --card: #ffffff; --line: #e3e6f0; --ink: #14183b; --muted: #6b7090; --chip: #e6eafb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --navy: #0a0a0a; --bg: #101010; --card: #1a1a1a; --line: #2e2e2e; --ink: #e6e6e6; --muted: #9a9a9a; --chip: #303030; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7;
+    font-family: "Segoe UI Variable", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  h2 { font-size: 1.5rem; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  a { color: var(--accent); }
+  /* #endregion */
+
+  /* #region 히어로 */
+  .hero { background: var(--navy); color: #fff; padding: 72px 0 64px; text-align: center; }
+  .hero svg { width: 96px; height: 96px; filter: drop-shadow(0 8px 20px rgba(242, 106, 33, .45)); }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 18px 0 8px; }
+  .hero p { color: #b9bedc; font-size: 1.1rem; margin: 0 auto; max-width: 600px; }
+  .btn {
+    display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 1.05rem;
+    text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 8px 24px rgba(242, 106, 33, .35);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(242, 106, 33, .5); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta { display: block; margin-top: 10px; font-size: .85rem; color: #9096b8; }
+  /* #endregion */
+
+  /* #region 카드 / 표 / 키 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .tag { display: inline-block; background: var(--chip); color: var(--accent); font-weight: 700; font-size: .8rem; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: 0; }
+  kbd { background: var(--chip); border-radius: 6px; padding: 2px 8px; font-family: inherit; font-size: .9em; white-space: nowrap; }
+  ol.steps { padding-left: 1.2em; } ol.steps li { margin-bottom: 8px; }
+  .note { background: var(--card); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: .9rem; }
+  /* #endregion */
+  /* #region 스크린샷 */
+  figure { margin: 0 0 28px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+  figcaption { color: var(--muted); font-size: .92rem; margin-top: 10px; text-align: center; }
+  /* #endregion */
+</style>
+</head>
+<body>
+
+<!-- #region 소개 -->
+<header class="hero">
+  <div class="wrap">
+    <!-- 앱 아이콘과 같은 도안 (벡터) -->
+    <svg viewBox="0 0 48 48" role="img" aria-label="PhotoView 아이콘">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff8a4c"></stop><stop offset="1" stop-color="#f26a21"></stop></linearGradient></defs>
+      <rect width="48" height="48" rx="11" fill="url(#g)"></rect>
+      <rect x="11" y="11" width="26" height="26" rx="6" fill="none" stroke="#fff" stroke-width="2.6"></rect>
+      <circle cx="30" cy="19" r="2.6" fill="none" stroke="#fff" stroke-width="2.2"></circle>
+      <path d="M13 34l8-9 5 5 4-4 6 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <h1>PhotoView</h1>
+    <p>Browse folders, view images large and fix them on the spot: a fast, light image tool for Windows.</p>
+    <a class="btn" href="/photoview/PhotoView.msi" download="">⬇ Download the installer</a>
+    <span class="meta">PhotoView.msi · about 60 MB · Windows 10/11 (64-bit)</span>
+  </div>
+</header>
+<!-- #endregion -->
+
+<div class="wrap">
+
+  <!-- #region 화면 미리보기 -->
+  <section style="border-top:0">
+    <h2>Screenshots</h2>
+    <p class="lead">Shown in the black dark mode. There is a light mode too.</p>
+    <figure>
+      <img src="/photoview/screenshot-manage.webp" alt="PhotoView manage mode: folder tree, thumbnail grid, preview and star ratings" loading="lazy">
+      <figcaption>Manage mode: folder tree, thumbnail grid, preview and shooting information</figcaption>
+    </figure>
+    <figure>
+      <img src="/photoview/screenshot-view.webp" alt="PhotoView view mode: a large photo with a filmstrip below" loading="lazy">
+      <figcaption>View mode: a large photo, with a filmstrip below</figcaption>
+    </figure>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 세 가지 모드 -->
+  <section>
+    <h2>Three modes on one screen</h2>
+    <p class="lead">Change modes in the sidebar or with <kbd>M</kbd> <kbd>V</kbd> <kbd>E</kbd>. Double-click a photo to view it, and press <kbd>Esc</kbd> to go back to Manage.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">M · Manage</span><h3>Folders and thumbnails</h3>
+        <p>Folder tree on the left, thumbnail grid in the middle, preview on the right. Only visible rows are created, so folders with thousands of images scroll lightly. Supports sorting, star filters and thumbnail sizes.</p></div>
+      <div class="card"><span class="tag">V · View</span><h3>Large and fast</h3>
+        <p>Zoom at the cursor with the wheel, drag to move, and double-click to switch between fit and 100%. Neighboring photos are read ahead, so they appear almost instantly. Full screen and slideshow too.</p></div>
+      <div class="card"><span class="tag">E · Edit</span><h3>Draw, hide, crop</h3>
+        <p>Lines, rectangles, pen, arrows, text, mosaic and blur; crop, resize, rotate and flip; brightness, contrast and black and white. Undo anytime with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 기능 -->
+  <section>
+    <h2>Main features</h2>
+    <p class="lead">No clutter, just the things you use often.</p>
+    <div class="grid">
+      <div class="card"><h3>Double-click to open</h3><p>Double-click a photo in File Explorer to open it here. If the program is already running, it opens in that window instead of a new one.</p></div>
+      <div class="card"><h3>Star ratings</h3><p>Give 1 to 5 stars (<kbd>1</kbd>~<kbd>5</kbd>) and show only photos at or above a rating. You can rate several selected photos at once.</p></div>
+      <div class="card"><h3>Shooting information</h3><p>Shows dimensions, file size, date taken, camera, aperture, shutter, ISO and focal length. Phone photos are rotated correctly.</p></div>
+      <div class="card"><h3>Object-based editing</h3><p>Shapes you draw are objects on top of the photo, so you can select, move or delete them. They are merged into the photo when you rotate, save and so on.</p></div>
+      <div class="card"><h3>Save · copy · Paint</h3><p>Confirms overwriting, saves under another name (PNG, JPG, BMP, TIFF), copies to the clipboard and opens in Paint. Deleted files go to the Recycle Bin.</p></div>
+      <div class="card"><h3>Dark mode</h3><p>There is an easy-on-the-eyes black dark mode, and your choice is remembered.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 단축키 -->
+  <section>
+    <h2>Shortcuts</h2>
+    <table>
+      <tbody><tr><th>Key</th><th>Action</th></tr>
+      <tr><td><kbd>M</kbd> / <kbd>V</kbd> / <kbd>E</kbd></td><td>Manage / View / Edit mode</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next photo (moves around the grid in Manage mode; <kbd>↑</kbd> <kbd>↓</kbd> move by row)</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Manage: open the selected photo / View: full screen / while cropping: apply</td></tr>
+      <tr><td><kbd>F</kbd> · <kbd>1</kbd> · <kbd>+</kbd> <kbd>−</kbd></td><td>Fit to screen · 100% · zoom in/out</td></tr>
+      <tr><td><kbd>R</kbd> / <kbd>Shift</kbd>+<kbd>R</kbd></td><td>Rotate right / left</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>Slideshow (refresh in Manage mode)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> · <kbd>S</kbd> · <kbd>Shift</kbd>+<kbd>S</kbd></td><td>Open · save · save as</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>C</kbd></td><td>Undo · copy (including shapes you drew)</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Move the photo to the Recycle Bin (or delete the selected object)</td></tr>
+      <tr><td><kbd>1</kbd>~<kbd>5</kbd> / <kbd>Ctrl</kbd>+<kbd>1</kbd>~<kbd>5</kbd></td><td>Star rating (Manage mode / View and Edit modes)</td></tr>
+      <tr><td><kbd>Shift</kbd> + drag a line</td><td>Lock to horizontal or vertical</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Clear the selection, tool or crop, then return to Manage mode</td></tr>
+    </tbody></table>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 설치 -->
+  <section>
+    <h2>Install</h2>
+    <p class="lead">Download and run <a href="/photoview/PhotoView.msi" download="">PhotoView.msi</a>.</p>
+    <ol class="steps">
+      <li>Run the installer and the app is installed and started right away. A shortcut is added to the Start menu.</li>
+      <li>To open photos <b>with a double-click</b>, right-click a photo → <b>Open with → Choose another app</b>, pick PhotoView and choose <b>Always</b>. (You can also open the settings screen with the <b>Associate</b> button in the app's sidebar.)</li>
+      <li>Remove it in Settings &gt; Apps. Star ratings and settings are kept.</li>
+    </ol>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>No admin rights needed</h3><p>Installs for the current user only.</p></div>
+      <div class="card"><h3>.NET included</h3><p>The runtime is included, so there is nothing else to install.</p></div>
+      <div class="card"><h3>Install over it to upgrade</h3><p>Run a new installer and the old version is replaced automatically.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">The installer is not signed, so Windows SmartScreen may show a warning on first run. Formats such as WebP and HEIC open only if Windows has the matching codec (an image extension from the Microsoft Store).</p>
+  </section>
+  <!-- #endregion -->
+
+</div>
+
+<footer>PhotoView · Windows 10/11 · WPF (.NET 10) · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></footer>
+
+
+</body></html>

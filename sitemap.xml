@@ -1,29 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://keisoft.kr/</loc></url>
-  <url><loc>https://keisoft.kr/sw/</loc></url>
-  <url><loc>https://keisoft.kr/game/</loc></url>
-  <url><loc>https://keisoft.kr/guide/</loc></url>
-  <url><loc>https://keisoft.kr/guide/hangul-typo/</loc></url>
-  <url><loc>https://keisoft.kr/guide/zip-vs-zst/</loc></url>
-  <url><loc>https://keisoft.kr/guide/whisper-srt/</loc></url>
+  <url><loc>https://keisoft.kr/en/</loc></url>
   <url><loc>https://keisoft.kr/autosub/</loc></url>
+  <url><loc>https://keisoft.kr/en/autosub/</loc></url>
   <url><loc>https://keisoft.kr/chargewick/</loc></url>
+  <url><loc>https://keisoft.kr/en/chargewick/</loc></url>
   <url><loc>https://keisoft.kr/clippin/</loc></url>
+  <url><loc>https://keisoft.kr/en/clippin/</loc></url>
   <url><loc>https://keisoft.kr/collivon/</loc></url>
+  <url><loc>https://keisoft.kr/en/collivon/</loc></url>
   <url><loc>https://keisoft.kr/driveatlas/</loc></url>
+  <url><loc>https://keisoft.kr/en/driveatlas/</loc></url>
   <url><loc>https://keisoft.kr/dropperch/</loc></url>
+  <url><loc>https://keisoft.kr/en/dropperch/</loc></url>
   <url><loc>https://keisoft.kr/fastfind/</loc></url>
+  <url><loc>https://keisoft.kr/en/fastfind/</loc></url>
+  <url><loc>https://keisoft.kr/game/</loc></url>
+  <url><loc>https://keisoft.kr/en/game/</loc></url>
+  <url><loc>https://keisoft.kr/guide/</loc></url>
+  <url><loc>https://keisoft.kr/en/guide/</loc></url>
+  <url><loc>https://keisoft.kr/guide/hangul-typo/</loc></url>
+  <url><loc>https://keisoft.kr/en/guide/hangul-typo/</loc></url>
+  <url><loc>https://keisoft.kr/guide/whisper-srt/</loc></url>
+  <url><loc>https://keisoft.kr/en/guide/whisper-srt/</loc></url>
+  <url><loc>https://keisoft.kr/guide/zip-vs-zst/</loc></url>
+  <url><loc>https://keisoft.kr/en/guide/zip-vs-zst/</loc></url>
   <url><loc>https://keisoft.kr/hanengfix/</loc></url>
+  <url><loc>https://keisoft.kr/en/hanengfix/</loc></url>
   <url><loc>https://keisoft.kr/livecaption/</loc></url>
+  <url><loc>https://keisoft.kr/en/livecaption/</loc></url>
   <url><loc>https://keisoft.kr/noeulplayer/</loc></url>
+  <url><loc>https://keisoft.kr/en/noeulplayer/</loc></url>
   <url><loc>https://keisoft.kr/pdfmate/</loc></url>
+  <url><loc>https://keisoft.kr/en/pdfmate/</loc></url>
   <url><loc>https://keisoft.kr/photosafe/</loc></url>
+  <url><loc>https://keisoft.kr/en/photosafe/</loc></url>
   <url><loc>https://keisoft.kr/photoview/</loc></url>
+  <url><loc>https://keisoft.kr/en/photoview/</loc></url>
   <url><loc>https://keisoft.kr/picstudio/</loc></url>
-  <url><loc>https://keisoft.kr/quickcapture/</loc></url>
-  <url><loc>https://keisoft.kr/runeplot/</loc></url>
-  <url><loc>https://keisoft.kr/worklog/</loc></url>
-  <url><loc>https://keisoft.kr/ziprush/</loc></url>
+  <url><loc>https://keisoft.kr/en/picstudio/</loc></url>
   <url><loc>https://keisoft.kr/privacy/</loc></url>
+  <url><loc>https://keisoft.kr/en/privacy/</loc></url>
+  <url><loc>https://keisoft.kr/quickcapture/</loc></url>
+  <url><loc>https://keisoft.kr/en/quickcapture/</loc></url>
+  <url><loc>https://keisoft.kr/runeplot/</loc></url>
+  <url><loc>https://keisoft.kr/en/runeplot/</loc></url>
+  <url><loc>https://keisoft.kr/sw/</loc></url>
+  <url><loc>https://keisoft.kr/en/sw/</loc></url>
+  <url><loc>https://keisoft.kr/worklog/</loc></url>
+  <url><loc>https://keisoft.kr/en/worklog/</loc></url>
+  <url><loc>https://keisoft.kr/ziprush/</loc></url>
+  <url><loc>https://keisoft.kr/en/ziprush/</loc></url>
 </urlset>

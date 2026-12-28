@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="driveatlas"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>DriveAtlas: find files on drives that are not plugged in</title>
+<link rel="canonical" href="https://keisoft.kr/en/driveatlas/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/driveatlas/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/driveatlas/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/driveatlas/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A Windows program that scans the file lists of your external drives, USB sticks and folders once, then tells you which drive a file is on even after you unplug it. Supports Korean initial-consonant search and runs without installation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="DriveAtlas: find files on drives that are not plugged in">
+<meta property="og:description" content="A Windows program that scans the file lists of your external drives, USB sticks and folders once, then tells you which drive a file is on even after you unplug it. Supports Korean initial-consonant search and runs without installation.">
+<meta property="og:url" content="https://keisoft.kr/en/driveatlas/">
+<meta property="og:image" content="https://keisoft.kr/driveatlas/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DriveAtlas: find files on drives that are not plugged in">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DriveAtlas: find files on drives that are not plugged in">
+<meta name="twitter:description" content="A Windows program that scans the file lists of your external drives, USB sticks and folders once, then tells you which drive a file is on even after you unplug it. Supports Korean initial-consonant search and runs without installation.">
+<meta name="twitter:image" content="https://keisoft.kr/driveatlas/og.jpg">
+<style>
+  :root {
+    --navy: #1A1F40; --navy-2: #262C57; --accent: #F26A21; --accent-soft: #FFF0E6;
+    --bg: #F4F5FB; --card: #FFFFFF; --text: #14183B; --muted: #5F6482; --line: #E3E6F0; --select: #E6EAFB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14152B; --card: #1E1F3D; --text: #F1F2FA; --muted: #A9AECB; --line: #30325A; --accent-soft: #3A2A22; --select: #2F3668; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+         font-family: "Pretendard", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* ----- 상단 ----- */
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 56px 0 0; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+          background: linear-gradient(135deg, #FB923C, var(--accent)); box-shadow: 0 8px 22px rgba(242,106,33,.4); }
+  .logo svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .brand b { font-size: 20px; letter-spacing: .2px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; margin: 26px 0 12px; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: #FF9A5C; }
+  .hero p.sub { margin: 0; font-size: 18px; color: #C9CDEA; max-width: 640px; }
+  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none;
+         font-weight: 700; font-size: 16px; padding: 13px 26px; border-radius: 12px; transition: transform .12s, filter .12s; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.ghost { background: rgba(255,255,255,.12); }
+  .actions small { color: #AAB0D6; font-size: 13px; }
+  .shot { margin: 44px auto 0; max-width: 980px; transform: translateY(1px); }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0;
+              box-shadow: 0 -10px 50px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14); border-bottom: 0; }
+
+  /* ----- 공통 ----- */
+  section { padding: 56px 0 6px; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; border-radius: 3px; background: var(--accent);
+               margin-right: 10px; vertical-align: -3px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card .ico { width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 12px; }
+  .card .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  code, kbd { background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; font-size: 13.5px; font-family: Consolas, "Cascadia Mono", monospace; }
+  pre { background: var(--navy); color: #E6E8F8; border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.6;
+        font-family: Consolas, "Cascadia Mono", monospace; margin: 12px 0; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 14.5px; margin: 16px 0; }
+
+  /* ----- 사용 순서 ----- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+                  background: var(--select); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 4px; font-size: 16.5px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* ----- 화면 갤러리 ----- */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(26,31,64,.14); }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; text-align: center; }
+
+  /* ----- 표 ----- */
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; width: 150px; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+  .soon { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .soon span { background: var(--card); border: 1px dashed var(--line); color: var(--muted); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; }
+
+  footer { padding: 48px 0 60px; color: var(--muted); font-size: 13.5px; text-align: center; }
+  @media (max-width: 520px) { th { width: 96px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5"></path><circle cx="15" cy="16" r="1"></circle></svg>
+      </div>
+      <b>DriveAtlas</b>
+    </div>
+    <h1>Find files on your drives<br><em>even when they're unplugged</em></h1>
+    <p class="sub">“Which drive was that file on?” No need to plug them in one by one. Scan each drive once, and search all of them together, even the ones that are not connected.</p>
+    <div class="tags">
+      <span>100% offline</span><span>Read-only</span><span>Korean initial-consonant search</span><span>External drives · USB · folders</span><span>Dark theme</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/driveatlas/DriveAtlas.exe" download="">Download DriveAtlas.exe</a>
+      <a class="btn ghost" href="#features">See the features</a>
+      <small>v1.1.0 · 62 MB · a single file that runs without installation (Windows 10/11 64-bit)</small>
+    </div>
+    <div class="shot">
+      <picture>
+        <source srcset="/driveatlas/images/main-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/driveatlas/images/main-light.png" alt="DriveAtlas screen: search results from 3 sample catalogs and details of the selected file" width="1280" height="816">
+      </picture>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">File Explorer shows only the drives that are plugged in. DriveAtlas remembers the unplugged ones too.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5"></path><circle cx="15" cy="16" r="1"></circle></svg></div>
+        <h3>The list stays when the drive is gone</h3>
+        <p>One scan saves file names, sizes and modified dates on this PC. Even with the drive in a drawer, you can find out which drive a file is on.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.5-4.5"></path></svg></div>
+        <h3>Korean initial-consonant search</h3>
+        <p>Type only the initial consonants, as in <code>ㅋㅅㅌ</code>, to find <b>카세트</b>. Separate words with spaces to search for several at once.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"></path></svg></div>
+        <h3>Type and size filters</h3>
+        <p>Filter by audio, photo, video, document, archive or other, and by 10 MB, 100 MB or 1 GB and up. Sort by name, size, modified date or drive.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg></div>
+        <h3>Connection status checked for you</h3>
+        <p>Plug in a drive and it appears in the list right away, marked <b>Connected</b>. It is recognized by its volume serial number even if the drive letter changes.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path></svg></div>
+        <h3>Open in File Explorer</h3>
+        <p>For files on connected drives, you can show them in File Explorer and copy their paths. You can also save search results as CSV.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></div>
+        <h3>Read-only · offline</h3>
+        <p>Your original files are only read, never moved or deleted. File contents are not saved, and nothing is sent anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to use it</h2>
+    <p class="lead">Four steps are all it takes.</p>
+    <div class="steps">
+      <div class="step"><h3>Scan a drive</h3><p>Plug in an external drive or USB stick, choose it on the left, and press <b>Start scan</b>. To add just one folder, use <b>Add a folder</b>.</p></div>
+      <div class="step"><h3>Unplug it</h3><p>The finished catalog stays in the list. You can unplug the drive and put it away.</p></div>
+      <div class="step"><h3>Search</h3><p>Type part of a file name, or its initial consonants, and every catalog is searched to show you the drive's name.</p></div>
+      <div class="step"><h3>Get it out and open the file</h3><p>Plug the drive back in and press <b>Open in File Explorer</b>.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Screens</h2>
+    <p class="lead">Light and dark themes are supported, and your choice is saved. The files shown are sample data.</p>
+    <div class="gallery">
+      <figure>
+        <img src="/driveatlas/images/main-light.png" alt="DriveAtlas in the light theme" loading="lazy">
+        <figcaption>Light theme: searching connected and disconnected drives together</figcaption>
+      </figure>
+      <figure>
+        <img src="/driveatlas/images/main-dark.png" alt="DriveAtlas in the dark theme" loading="lazy">
+        <figcaption>Dark theme</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="spec">
+    <h2>Requirements</h2>
+    <p class="lead">This is a Windows desktop program.</p>
+    <table>
+      <tbody><tr><th>Operating system</th><td>Windows 10 or Windows 11 (64-bit)</td></tr>
+      <tr><th>Runtime</th><td>Not needed (included in the program)</td></tr>
+      <tr><th>What is scanned</th><td>Fixed and removable drives, and folders you choose. The Recycle Bin, System Volume Information and the Windows folder are excluded.</td></tr>
+      <tr><th>Save location</th><td><code>%LOCALAPPDATA%\DriveAtlas\Catalogs</code> (only file names, sizes, modified dates and types)</td></tr>
+      <tr><th>Results shown</th><td>Up to 500 at a time. CSV export also covers the results shown.</td></tr>
+    </tbody></table>
+    <div class="note">A catalog is a list from the time of the scan. If files on the drive have changed, scan it again.</div>
+  </section>
+
+  <section id="start">
+    <h2>Download</h2>
+    <p class="lead">No installation needed. Just run the downloaded <code>DriveAtlas.exe</code>. You do not have to install .NET separately.</p>
+    <p><a class="btn" href="/driveatlas/DriveAtlas.exe" download="">Download DriveAtlas.exe (62 MB)</a></p>
+    <div class="note">The program is not code-signed, so Windows SmartScreen may show an “Unknown publisher” warning on first run. Choose <b>More info → Run anyway</b>.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">DriveAtlas · KEISOFT · Your file lists never leave your PC · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></div>
+</footer>
+
+
+
+</body></html>

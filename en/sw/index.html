@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google AdSense -->
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+    <script src="/i18n/i18n.js"></script>
+    <title>Software | KEISOFT</title>
+    <link rel="canonical" href="https://keisoft.kr/en/sw/">
+    <link rel="alternate" hreflang="ko" href="https://keisoft.kr/sw/">
+    <link rel="alternate" hreflang="en" href="https://keisoft.kr/en/sw/">
+    <link rel="alternate" hreflang="x-default" href="https://keisoft.kr/sw/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="description" content="Windows programs built by KEISOFT: ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption, PdfMate, Chargewick, PicStudio, Collivon, Runeplot and DriveAtlas.">
+
+    <!-- 링크 미리보기 (카카오톡·페이스북·X 등은 JS를 실행하지 않아 한국어 고정) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KEISOFT">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Software | KEISOFT">
+    <meta property="og:description" content="Windows programs built by KEISOFT: ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption, PdfMate, Chargewick, PicStudio, Collivon, Runeplot and DriveAtlas.">
+    <meta property="og:url" content="https://keisoft.kr/en/sw/">
+    <meta property="og:image" content="https://keisoft.kr/sw/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Software | KEISOFT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Software | KEISOFT">
+    <meta name="twitter:description" content="Windows programs built by KEISOFT: ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption, PdfMate, Chargewick, PicStudio, Collivon, Runeplot and DriveAtlas.">
+    <meta name="twitter:image" content="https://keisoft.kr/sw/og.jpg">
+
+    <!-- Pretendard -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script>
+        tailwind = { config: { theme: { extend: { fontFamily: {
+            sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
+        } } } } }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Pretendard Variable', 'Pretendard',
+                         -apple-system, BlinkMacSystemFont,
+                         system-ui, sans-serif;
+
+            background: #080808;
+            color: #f4f4f5;
+
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .keep-all {
+            word-break: keep-all;
+        }
+
+        /* 배경 노이즈 */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+
+            pointer-events: none;
+            z-index: 100;
+            opacity: .45;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                135deg,
+                #ffffff 0%,
+                #93c5fd 45%,
+                #3b82f6 75%,
+                #2563eb 100%
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.09);
+            backdrop-filter: blur(18px);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(100px);
+        }
+
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulseBlue {
+            0%,100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .4;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .float {
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .pulse-dot {
+            animation: pulseBlue 2s ease-in-out infinite;
+        }
+
+        .fade-up {
+            opacity: 0;
+            animation: fadeUp .9s cubic-bezier(.16,1,.3,1) forwards;
+        }
+
+        .delay-1 {
+            animation-delay: .1s;
+        }
+
+        .delay-2 {
+            animation-delay: .2s;
+        }
+
+        .delay-3 {
+            animation-delay: .3s;
+        }
+
+        .delay-4 {
+            animation-delay: .4s;
+        }
+
+        .card {
+            transition:
+                transform .35s cubic-bezier(.16,1,.3,1),
+                border-color .35s ease,
+                background .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59,130,246,.35);
+            background: rgba(59,130,246,.045);
+        }
+
+        .btn {
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(37,99,235,.35);
+        }
+
+        .tech-pill {
+            transition: .25s;
+        }
+
+        .tech-pill:hover {
+            border-color: rgba(96,165,250,.5);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+
+            transition:
+                opacity .7s cubic-bezier(.16,1,.3,1),
+                transform .7s cubic-bezier(.16,1,.3,1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="fixed top-5 left-0 right-0 z-50 flex justify-center px-4">
+    <nav class="glass rounded-full px-4 py-2.5 flex items-center gap-2 shadow-2xl shadow-black/40">
+
+        <a href="/en/" class="flex items-center gap-2 mr-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center">
+                <iconify-icon icon="solar:programming-bold" style="font-size:18px;color:white;"></iconify-icon>
+            </div>
+            <div class="leading-tight">
+                <div class="font-bold text-white text-sm" data-ko="케이소프트" data-en="KEISOFT">KEISOFT</div>
+                <div class="text-[9px] tracking-[.15em] text-zinc-500">KEISOFT</div>
+            </div>
+        </a>
+
+        <!-- 언어 전환 -->
+        <button data-lang-btn="" type="button" aria-label="Language" class="px-3 py-2 text-sm text-zinc-300 hover:text-white transition">EN</button>
+
+        <a href="/en/#contact" class="ml-1 px-5 py-2 bg-blue-600 rounded-full text-sm font-semibold text-white btn">
+            <span data-ko="개발 문의" data-en="Contact">Contact</span>
+        </a>
+
+    </nav>
+</header>
+
+<main>
+
+<section class="pt-36 pb-10">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold" data-ko="개발 SW" data-en="Software">Software</h1>
+        <p class="text-zinc-500 mt-4" data-ko="케이소프트가 만든 Windows 프로그램" data-en="Windows programs built by KEISOFT">Windows programs built by KEISOFT</p>
+        <img src="/sw/og.jpg" alt="ClipPin, NoeulPlayer, WorkLog, ZipRush, QuickCapture, PhotoView, AutoSub, FastFind, Dropperch, HanEngFix, PhotoSafe, LiveCaption" width="1200" height="630" class="mx-auto mt-8 w-full max-w-2xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50">
+    </div>
+</section>
+
+<section class="pb-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <!-- 프로그램 검색 -->
+        <div class="relative max-w-md mx-auto mb-10">
+            <iconify-icon icon="solar:magnifer-linear" class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" style="font-size:18px;"></iconify-icon>
+            <input id="sw-search" type="search" autocomplete="off" aria-label="Search" class="w-full bg-white/[.04] border border-white/10 rounded-full pl-11 pr-5 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500 transition">
+        </div>
+        <div id="sw-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/clippin/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/clippin.png" alt="ClipPin" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-clippin.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">ClipPin</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="클립보드" data-en="Clipboard">Clipboard</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="복사한 텍스트·이미지를 기록하고, 고정 항목을 숫자 키로 붙여넣는 클립보드 관리자" data-en="A clipboard manager that records text and images and pastes pinned items with one number key">A clipboard manager that records text and images and pastes pinned items with one number key</p>
+                <a href="/clippin/ClipPin-Setup.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.0.4 · 50MB</div>
+                <a href="/en/clippin/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/noeulplayer/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/noeulplayer.jpg" alt="NoeulPlayer" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-noeulplayer.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">NoeulPlayer</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="미디어" data-en="Media">Media</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="코덱 설치 없이 바로 재생되는 가볍고 깔끔한 동영상 플레이어" data-en="A light, clean video player that plays most formats right away">A light, clean video player that plays most formats right away</p>
+                <a href="/noeulplayer/NoeulPlayer-1.1.0-x64.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.1.0 · 72MB</div>
+                <a href="/en/noeulplayer/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/worklog/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/worklog-1.png" alt="WorkLog" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-worklog.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">WorkLog</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="업무일지" data-en="Work log">Work log</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="표·그림·할 일·SQL 쿼리를 한곳에 기록하는 업무일지 프로그램" data-en="A work journal with tables, images, to-dos and SQL queries in one place">A work journal with tables, images, to-dos and SQL queries in one place</p>
+                <a href="/worklog/WorkLog-Setup.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.1.0 · 53MB</div>
+                <a href="/en/worklog/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/ziprush/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/ziprush.png" alt="ZipRush" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-ziprush.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">ZipRush</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="압축" data-en="Compression">Compression</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="모든 CPU 코어로 빠르게 압축하고 푸는 압축 프로그램" data-en="A fast ZIP tool that uses all your CPU cores, right from the Explorer menu">A fast ZIP tool that uses all your CPU cores, right from the Explorer menu</p>
+                <a href="/ziprush/ZipRush-Setup.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.2.0 · 54MB</div>
+                <a href="/en/ziprush/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/quickcapture/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/quickcapture.png" alt="QuickCapture" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-quickcapture.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">QuickCapture</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="화면 캡처" data-en="Screen capture">Screen capture</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="항상 화면 위에 떠 있다가, 필요한 순간 바로 찍고 편집하는 가볍고 빠른 캡처 도구" data-en="A light, fast capture tool that floats on screen, so you can capture and edit in an instant">A light, fast capture tool that floats on screen, so you can capture and edit in an instant</p>
+                <a href="/quickcapture/QuickCapture.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">66MB</div>
+                <a href="/en/quickcapture/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/photoview/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/photoview.webp" alt="PhotoView" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-photoview.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">PhotoView</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="이미지 뷰어" data-en="Image viewer">Image viewer</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="폴더를 훑어보고, 크게 열어 보고, 바로 고치는 빠르고 가벼운 이미지 관리자·뷰어·편집기" data-en="A fast, light image manager, viewer and editor: browse folders, view big, fix in place">A fast, light image manager, viewer and editor: browse folders, view big, fix in place</p>
+                <a href="/photoview/PhotoView.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">60MB</div>
+                <a href="/en/photoview/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/autosub/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/autosub.png" alt="AutoSub" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-autosub.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">AutoSub</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="자막 추출" data-en="Subtitle extractor">Subtitle extractor</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="영상을 끌어다 놓으면 Whisper 음성 인식으로 SRT 자막을 만들어 주는 자동 자막 추출기. 설치 없이 바로 실행" data-en="Drop in a video and get an SRT subtitle file via Whisper speech recognition. No install needed, just run it">Drop in a video and get an SRT subtitle file via Whisper speech recognition. No install needed, just run it</p>
+                <a href="/autosub/AutoSub-portable.zip" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">75MB</div>
+                <a href="/en/autosub/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/fastfind/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/fastfind.png" alt="FastFind" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-fastfind.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">FastFind</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="파일 검색" data-en="File search">File search</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="NTFS 파일 목록을 메모리에 올려 두고 입력하는 즉시 찾는 파일 검색기. 정규식·필터 지원, 설치 없이 바로 실행" data-en="An instant file finder that keeps the NTFS file list in memory, with regex and filters. No install needed, just run it">An instant file finder that keeps the NTFS file list in memory, with regex and filters. No install needed, just run it</p>
+                <a href="/fastfind/FastFind.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">68MB</div>
+                <a href="/en/fastfind/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/dropperch/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/dropperch.png" alt="Dropperch" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-dropperch.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">Dropperch</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="임시 보관함" data-en="Temporary shelf">Temporary shelf</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="파일·텍스트·스크린샷을 화면 한쪽에 잠깐 올려 두었다가 필요한 창으로 끌어다 놓는 임시 보관함. 트레이 상주·단축키 지원, 설치 없이 바로 실행" data-en="A temporary shelf to park files, text and screenshots, then drag them into any window. Tray, hotkey, no install needed, just run it">A temporary shelf to park files, text and screenshots, then drag them into any window. Tray, hotkey, no install needed, just run it</p>
+                <a href="/dropperch/Dropperch.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">72MB</div>
+                <a href="/en/dropperch/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/hanengfix/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/hanengfix.png" alt="HanEngFix" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-hanengfix.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">HanEngFix</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="한영 오타 변환기" data-en="Typo fixer">Typo fixer</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="한영 상태를 잘못 두고 친 글을 단축키 한 번(한/영 키 두 번)으로 바로 고쳐 주는 변환기. 트레이 상주·다크 모드 지원, 설치 없이 바로 실행" data-en="Fix text typed in the wrong Korean/English mode with one hotkey (double-tap the Han/Eng key). Tray, dark mode, no install needed, just run it">Fix text typed in the wrong Korean/English mode with one hotkey (double-tap the Han/Eng key). Tray, dark mode, no install needed, just run it</p>
+                <a href="/hanengfix/HanEngFix.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">72MB</div>
+                <a href="/en/hanengfix/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/photosafe/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/photosafe.png" alt="PhotoSafe" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-photosafe.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">PhotoSafe</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="사진 백업" data-en="Photo backup">Photo backup</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="휴대폰을 USB로 연결해 사진·영상을 날짜별로 PC에 백업하는 프로그램. 중지해도 다시 연결하면 이어서 백업합니다" data-en="Back up phone photos and videos to your PC over USB, sorted by date. Stop any time and resume on the next connection">Back up phone photos and videos to your PC over USB, sorted by date. Stop any time and resume on the next connection</p>
+                <a href="/photosafe/PhotoSafe.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v0.2.0 · 59MB</div>
+                <a href="/en/photosafe/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/livecaption/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/livecaption.png" alt="LiveCaption" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-livecaption.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">LiveCaption</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="실시간 자막" data-en="Live captions">Live captions</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="PC 소리나 마이크를 Whisper로 인식해 실시간 자막으로 보여 주고, 외국어는 한국어 번역(DeepL·오프라인)까지 함께 보여 주는 프로그램" data-en="Turns PC audio or mic input into live captions with Whisper, and shows a Korean translation (DeepL or offline) for foreign speech">Turns PC audio or mic input into live captions with Whisper, and shows a Korean translation (DeepL or offline) for foreign speech</p>
+                <a href="https://github.com/kei-soft/LiveCaption/releases/latest/download/LiveCaption.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.0.0 · 400MB</div>
+                <a href="/en/livecaption/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/pdfmate/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/pdfmate.png" alt="PdfMate" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-pdfmate.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">PdfMate</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-orange-300 bg-orange-500/10 rounded-full px-2.5 py-0.5" data-ko="PDF 편집" data-en="PDF tool">PDF tool</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="PDF를 서버에 올리지 않고 내 PC에서만 합치고, 페이지를 회전·이동·삭제하고, 구간별로 나눠 저장하는 프로그램" data-en="Merge PDFs, rotate, reorder and delete pages, and split by range, all offline on your PC with no uploads">Merge PDFs, rotate, reorder and delete pages, and split by range, all offline on your PC with no uploads</p>
+                <a href="/pdfmate/PdfMate.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-orange-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.0.0 · 63MB</div>
+                <a href="/en/pdfmate/" class="text-center text-sm font-semibold text-orange-400 hover:text-orange-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/chargewick/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/chargewick.png" alt="Chargewick" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-chargewick.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">Chargewick</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-orange-300 bg-orange-500/10 rounded-full px-2.5 py-0.5" data-ko="기기 배터리" data-en="Battery monitor">Battery monitor</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="블루투스 마우스·키보드·헤드셋·이어폰의 배터리 잔량을 트레이 링 아이콘과 카드로 보여 주고, 기준 아래로 떨어지면 알려 주는 프로그램" data-en="Shows the battery level of your Bluetooth mouse, keyboard, headset and earbuds in tray ring icons and cards, and alerts you when it runs low">Shows the battery level of your Bluetooth mouse, keyboard, headset and earbuds in tray ring icons and cards, and alerts you when it runs low</p>
+                <a href="/chargewick/Chargewick.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-orange-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v0.1.0 · 78MB</div>
+                <a href="/en/chargewick/" class="text-center text-sm font-semibold text-orange-400 hover:text-orange-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/picstudio/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/picstudio.png" alt="PicStudio" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-picstudio.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">PicStudio</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-orange-300 bg-orange-500/10 rounded-full px-2.5 py-0.5" data-ko="화면 캡처·편집" data-en="Capture &amp; edit">Capture &amp; edit</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="화면 캡처·이미지 편집·GIF/MP4 녹화·글자 추출(OCR)·화면 고정을 하나로 묶은 올인원 프로그램 (설치 없이 실행)" data-en="An all-in-one tool for screen capture, image editing, GIF/MP4 recording, OCR and pinning images on screen (no installation)">An all-in-one tool for screen capture, image editing, GIF/MP4 recording, OCR and pinning images on screen (no installation)</p>
+                <a href="/picstudio/PicStudio.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-orange-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.0.0 · 73MB</div>
+                <a href="/en/picstudio/" class="text-center text-sm font-semibold text-orange-400 hover:text-orange-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/collivon/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/collivon.png" alt="Collivon" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-collivon.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">Collivon</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-blue-300 bg-blue-500/10 rounded-full px-2.5 py-0.5" data-ko="AI 팀 협업" data-en="AI teamwork">AI teamwork</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="팀 대화방에서 Codex·Claude에게 코딩을 맡기고, 진행 과정과 바뀐 파일을 팀이 함께 보고 검토하는 AI 협업 프로그램. Docker Desktop 필요" data-en="Hand coding work to Codex or Claude in your team chat, then follow the progress and review the changed files together. Requires Docker Desktop">Hand coding work to Codex or Claude in your team chat, then follow the progress and review the changed files together. Requires Docker Desktop</p>
+                <a href="/collivon/Collivon-Setup.msi" class="btn mt-5 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v2.0.0 · 78MB</div>
+                <a href="/en/collivon/" class="text-center text-sm font-semibold text-blue-400 hover:text-blue-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/runeplot/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/runeplot.png" alt="Runeplot" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-runeplot.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">Runeplot</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-orange-300 bg-orange-500/10 rounded-full px-2.5 py-0.5" data-ko="게임 제작" data-en="Game maker">Game maker</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="맵을 그리고 이벤트를 짜서 2D RPG를 만들고, 바로 실행해 보고, 배포용 폴더까지 만드는 프로그램 (설치 없이 실행)" data-en="Draw maps and script events to make a 2D RPG, playtest it instantly and export a folder to share (no installation)">Draw maps and script events to make a 2D RPG, playtest it instantly and export a folder to share (no installation)</p>
+                <a href="/runeplot/Runeplot.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-orange-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.0.0 · 62MB</div>
+                <a href="/en/runeplot/" class="text-center text-sm font-semibold text-orange-400 hover:text-orange-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        <article class="reveal card rounded-3xl border border-white/10 overflow-hidden bg-white/[.03] flex flex-col">
+            <a href="/en/driveatlas/" class="block aspect-[16/10] overflow-hidden bg-black">
+                <img src="/sw/img/driveatlas.png" alt="DriveAtlas" loading="lazy" class="w-full h-full object-cover object-top">
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-3">
+                    <img src="/sw/img/icon-driveatlas.png" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                    <div>
+                        <h2 class="text-xl font-bold leading-tight">DriveAtlas</h2>
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-orange-300 bg-orange-500/10 rounded-full px-2.5 py-0.5" data-ko="파일 관리" data-en="File management">File management</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm leading-7 mt-4 keep-all flex-1" data-ko="외장하드·USB의 파일 목록을 한 번 스캔해 두면, 뽑아 둔 뒤에도 어느 드라이브에 있는지 찾아 주는 오프라인 카탈로그 (초성 검색, 설치 없이 실행)" data-en="Scan a drive once, then search its files even after unplugging it. An offline catalog for external disks and USB sticks, with Korean initial-consonant search (no installation)">Scan a drive once, then search its files even after unplugging it. An offline catalog for external disks and USB sticks, with Korean initial-consonant search (no installation)</p>
+                <a href="/driveatlas/DriveAtlas.exe" class="btn mt-5 flex items-center justify-center gap-2 bg-orange-600 text-white font-semibold rounded-full py-3">
+                    <iconify-icon icon="solar:download-minimalistic-bold" style="font-size:18px;"></iconify-icon>
+                    <span data-ko="다운로드" data-en="Download">Download</span>
+                </a>
+                <div class="text-center text-xs text-zinc-500 mt-3">v1.1.0 · 62MB</div>
+                <a href="/en/driveatlas/" class="text-center text-sm font-semibold text-orange-400 hover:text-orange-300 mt-3"><span data-ko="자세히 보기 →" data-en="Learn more →">Learn more →</span></a>
+            </div>
+        </article>
+        </div>
+        <p id="sw-empty" class="hidden text-center text-zinc-500 py-16" data-ko="검색 결과가 없습니다." data-en="No programs found.">No programs found.</p>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/[.06] py-10">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div class="text-sm text-zinc-600">© 2026 KEISOFT. All rights reserved. · <a href="/en/game/" target="_blank" rel="noopener" style="color:inherit" data-ko="게임" data-en="Games">Games</a> · <a href="/en/guide/" style="color:inherit" data-ko="가이드" data-en="Guides">Guides</a> · <a href="/en/privacy/" style="color:inherit" data-ko="개인정보처리방침" data-en="Privacy Policy">Privacy Policy</a></div>
+        <a href="/en/" class="text-sm text-zinc-500 hover:text-white transition"><span data-ko="← 메인으로 돌아가기" data-en="← Back to home">← Back to home</span></a>
+    </div>
+</footer>
+
+<script>
+    /* 프로그램 검색: 이름 + 한/영 설명·분류를 합쳐 두고, 입력할 때마다 카드를 숨기거나 보인다 */
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#sw-grid > article')).map(function (el) {
+        var s = el.querySelector('h2').textContent;
+        el.querySelectorAll('[data-ko]').forEach(function (n) { s += ' ' + n.getAttribute('data-ko') + ' ' + n.getAttribute('data-en'); });
+        return { el: el, text: s.toLowerCase() };
+    });
+    document.getElementById('sw-search').addEventListener('input', function () {
+        var words = this.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+        cards.forEach(function (c) {
+            var ok = words.every(function (w) { return c.text.indexOf(w) !== -1; });
+            c.el.classList.toggle('hidden', !ok);
+            if (ok) shown++;
+        });
+        document.getElementById('sw-empty').classList.toggle('hidden', shown > 0);
+    });
+
+    /* 스크롤 등장 애니메이션 */
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+</script>
+
+
+
+</body></html>

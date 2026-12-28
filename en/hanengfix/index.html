@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="hanengfix"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>HanEngFix: undo Korean/English typos with one shortcut</title>
+<link rel="canonical" href="https://keisoft.kr/en/hanengfix/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/hanengfix/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/hanengfix/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/hanengfix/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A Windows program that fixes text typed in the wrong Korean/English mode with one shortcut. Press the Han/Yeong key twice. Has a tray icon and dark mode, runs without installation, and does not use the internet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="HanEngFix: undo Korean/English typos with one shortcut">
+<meta property="og:description" content="A Windows program that fixes text typed in the wrong Korean/English mode with one shortcut. Press the Han/Yeong key twice. Has a tray icon and dark mode, runs without installation, and does not use the internet.">
+<meta property="og:url" content="https://keisoft.kr/en/hanengfix/">
+<meta property="og:image" content="https://keisoft.kr/hanengfix/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HanEngFix: undo Korean/English typos with one shortcut">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HanEngFix: undo Korean/English typos with one shortcut">
+<meta name="twitter:description" content="A Windows program that fixes text typed in the wrong Korean/English mode with one shortcut. Press the Han/Yeong key twice. Has a tray icon and dark mode, runs without installation, and does not use the internet.">
+<meta name="twitter:image" content="https://keisoft.kr/hanengfix/og.jpg">
+<style>
+  /* #region 테마 */
+  :root {
+    --bg: #14172e; --panel: #1e2245; --line: #30356a; --text: #ebecf0; --sub: #9aa0ae;
+    --accent: #F26A21; --accent2: #FF8F4D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+    font-family: "Segoe UI Variable", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  h2 { font-size: 1.5rem; margin: 0 0 6px; }
+  .lead { color: var(--sub); margin: 0 0 28px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  a { color: #FF9A66; }
+  /* #endregion */
+
+  /* #region 히어로 */
+  .hero { text-align: center; padding: 72px 0 60px; }
+  .hero svg { width: 96px; height: 96px; filter: drop-shadow(0 8px 20px rgba(242, 106, 33, .4)); }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem); margin: 18px 0 8px;
+    background: linear-gradient(90deg, #FF9A66, var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--sub); font-size: 1.1rem; margin: 0 auto; max-width: 560px; }
+  .btn {
+    display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 1.05rem;
+    text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 8px 24px rgba(242, 106, 33, .3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(242, 106, 33, .45); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta { display: block; margin-top: 10px; font-size: .85rem; color: var(--sub); }
+  .shot { margin: 44px auto 0; max-width: 860px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .demo { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; max-width: 860px; }
+  .demo img, .demo video { width: 340px; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); background: #000; }
+  /* #endregion */
+
+  /* #region 카드 / 표 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--sub); font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: 0; }
+  kbd, code {
+    background: var(--line); border-radius: 6px; padding: 2px 8px; font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; white-space: nowrap;
+  }
+  ol.steps { padding-left: 1.2em; } ol.steps li { margin-bottom: 8px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent2); border-radius: 8px; padding: 14px 18px; color: var(--sub); }
+  .tablewrap { overflow-x: auto; }
+  footer { text-align: center; color: var(--sub); padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: .9rem; }
+  /* #endregion */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- #region 소개 -->
+  <header class="hero">
+    <img src="/sw/img/icon-hanengfix.png" width="96" height="96" alt="HanEngFix icon" style="border-radius:22px;filter:drop-shadow(0 8px 20px rgba(242,106,33,.4))">
+    <h1>HanEngFix</h1>
+    <p>No need to delete and retype what you typed in the wrong Korean/English mode. One shortcut fixes it in place and corrects the input mode too.</p>
+    <a class="btn" href="https://github.com/kei-soft/keisoft/raw/main/hanengfix/HanEngFix.exe" download="">⬇ Download HanEngFix.exe</a>
+    <span class="meta">HanEngFix.exe · 72 MB · Windows 10/11 · runs without installation</span>
+    <div class="shot"><img src="/hanengfix/screenshot.png" alt="HanEngFix screen"></div>
+  </header>
+  <!-- #endregion -->
+
+  <!-- #region 변환 예시 -->
+  <section>
+    <h2>What it changes</h2>
+    <p class="lead">It works out the direction by itself, English keys to Korean or the other way round, and composes compound vowels, double final consonants and carried-over consonants by the standard two-set layout.</p>
+    <div class="tablewrap"><table>
+      <tbody><tr><th>What you typed</th><th>Result</th></tr>
+      <tr><td><code>dkssudgktpdy</code></td><td>안녕하세요</td></tr>
+      <tr><td><code>ㅗ디ㅣㅐ</code></td><td>hello</td></tr>
+      <tr><td><code>안녕하세요 gksrmf</code></td><td>안녕하세요 한글 <span style="color:var(--sub)">(only the last word is converted)</span></td></tr>
+    </tbody></table></div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 사용법 -->
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">You do not have to select the text. With nothing selected, it finds the word before the cursor and converts it.</p>
+    <div class="grid">
+      <div class="card"><h3>① Type</h3><p>If you forgot the input mode and typed something like <code>dkssudgktpdy</code>, leave it as it is.</p></div>
+      <div class="card"><h3>② Shortcut</h3><p>The default is the <kbd>Han/Yeong</kbd> key twice. You can change it to another combination.</p></div>
+      <div class="card"><h3>③ Keep typing</h3><p>The text becomes <b>안녕하세요</b> and the input mode is corrected, so you can carry on typing.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 특징 -->
+  <section>
+    <h2>Features</h2>
+    <p class="lead">Made to do one job precisely.</p>
+    <div class="grid">
+      <div class="card"><h3>Works both ways</h3><p>It tells apart English keys meant as Korean and Korean keys meant as English.</p></div>
+      <div class="card"><h3>Leaves correct text alone</h3><p>If the first part is fine, as in <code>안녕하세요(ㅗ디ㅣㅐ</code>, only the part after the last space or bracket is converted.</p></div>
+      <div class="card"><h3>Switches the input mode</h3><p>After converting, it sets the right Korean/English mode, so what you type next is not wrong again.</p></div>
+      <div class="card"><h3>Choose your shortcut</h3><p>Pick the Han/Yeong key twice, Ctrl+Shift+K, Alt+Space, F9 and others, or set your own combination.</p></div>
+      <div class="card"><h3>Stays in the tray</h3><p>Pressing ✕ does not quit the program; it hides in the system tray and keeps working.</p></div>
+      <div class="card"><h3>Start with Windows</h3><p>On by default: it starts quietly in the tray when you sign in, with no window. You can turn it off in Settings.</p></div>
+      <div class="card"><h3>Dark mode</h3><p>One button switches between light and dark, and your settings are saved.</p></div>
+      <div class="card"><h3>Completely offline</h3><p>It does not use the internet, and does not save or send what you type. It uses the clipboard briefly while converting, then puts it back as it was.</p></div>
+    </div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 설치 -->
+  <section>
+    <h2>Getting started</h2>
+    <p class="lead">Download and run <a href="https://github.com/kei-soft/keisoft/raw/main/hanengfix/HanEngFix.exe" download="">HanEngFix.exe</a>. There is nothing to install. (<a href="https://github.com/kei-soft/keisoft/blob/main/hanengfix/HanEngFix.exe" style="color:var(--sub)">View on GitHub</a>)</p>
+    <div class="grid">
+      <div class="card"><h3>No admin rights needed</h3><p>It runs with normal rights. Settings are saved in <code>%APPDATA%\HanEngFix</code>.</p></div>
+      <div class="card"><h3>.NET included</h3><p>The runtime is inside the file, so there is nothing else to install. It unpacks briefly the first time you run it.</p></div>
+      <div class="card"><h3>To quit completely</h3><p>✕ hides it in the tray. Right-click the tray icon and choose <b>Exit</b>.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">The program is not signed, so Windows SmartScreen may show a warning on first run. It may not work in windows running as administrator or in the input fields of some security programs, and pressing the Han/Yeong key twice may not register if another keyboard utility intercepts that key.</p>
+  </section>
+  <!-- #endregion -->
+
+  <footer><a href="/en/sw/" style="color:var(--sub)">← All software</a><br>HanEngFix · Windows 10/11 · WPF (.NET 10) · <a href="/en/guide/hangul-typo/" style="color:inherit">Korean/English typo guide</a> · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></footer>
+</div>
+
+
+</body></html>

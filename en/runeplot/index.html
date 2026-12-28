@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="runeplot"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>Runeplot: make your own 2D RPG</title>
+<link rel="canonical" href="https://keisoft.kr/en/runeplot/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/runeplot/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/runeplot/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/runeplot/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A Windows program for making 2D RPGs by drawing maps and building events. One exe does it all, from test play to a folder ready to distribute.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Runeplot: make your own 2D RPG">
+<meta property="og:description" content="A Windows program for making 2D RPGs by drawing maps and building events. One exe does it all, from test play to a folder ready to distribute.">
+<meta property="og:url" content="https://keisoft.kr/en/runeplot/">
+<meta property="og:image" content="https://keisoft.kr/runeplot/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runeplot: make your own 2D RPG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Runeplot: make your own 2D RPG">
+<meta name="twitter:description" content="A Windows program for making 2D RPGs by drawing maps and building events. One exe does it all, from test play to a folder ready to distribute.">
+<meta name="twitter:image" content="https://keisoft.kr/runeplot/og.jpg">
+<style>
+  /* #region 테마 */
+  :root {
+    --bg: #1e1f24; --panel: #282a32; --line: #3a3d48; --text: #ebecf0; --sub: #9aa0ae;
+    --accent: #ea580c; --accent2: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+    font-family: "Segoe UI Variable", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  h2 { font-size: 1.5rem; margin: 0 0 6px; }
+  .lead { color: var(--sub); margin: 0 0 28px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  a { color: #fb923c; }
+  /* #endregion */
+
+  /* #region 히어로 */
+  .hero { text-align: center; padding: 72px 0 60px; }
+  .hero svg { width: 96px; height: 96px; filter: drop-shadow(0 8px 20px rgba(242, 106, 33, .4)); }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3rem); margin: 18px 0 8px;
+    background: linear-gradient(90deg, #fb923c, var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--sub); font-size: 1.1rem; margin: 0 auto; max-width: 560px; }
+  .btn {
+    display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 1.05rem;
+    text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 8px 24px rgba(242, 106, 33, .3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(242, 106, 33, .45); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta { display: block; margin-top: 10px; font-size: .85rem; color: var(--sub); }
+  .shot { margin: 44px auto 0; max-width: 860px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  /* #endregion */
+
+  /* #region 카드 / 표 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--sub); font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: 0; }
+  kbd, code {
+    background: var(--line); border-radius: 6px; padding: 2px 8px; font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; white-space: nowrap;
+  }
+  ol.steps { padding-left: 1.2em; } ol.steps li { margin-bottom: 8px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent2); border-radius: 8px; padding: 14px 18px; color: var(--sub); }
+  .tablewrap { overflow-x: auto; }
+  footer { text-align: center; color: var(--sub); padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: .9rem; }
+  /* #endregion */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- #region 소개 -->
+  <header class="hero">
+    <img src="/sw/img/icon-runeplot.png" alt="Runeplot icon" width="96" height="96" style="border-radius:20px">
+    <h1>Runeplot</h1>
+    <p>A Windows program for drawing maps, adding a story and making your own 2D RPG.</p>
+    <a class="btn" href="https://github.com/kei-soft/keisoft/raw/main/runeplot/Runeplot.exe" download="">⬇ Download Runeplot.exe</a>
+    <span class="meta">Runeplot.exe · 62 MB · v1.0.0 · Windows 10/11 (64-bit) · runs without installation</span>
+    <div class="shot"><img src="/runeplot/images/editor.png" alt="Editing the starting village map in the Runeplot editor" width="1425" height="862"></div>
+  </header>
+  <!-- #endregion -->
+
+  <!-- #region 특징 -->
+  <section>
+    <h2>What you can do</h2>
+    <p class="lead">Edit, test and distribute with a single program.</p>
+    <div class="grid">
+      <div class="card"><h3>Map editing</h3><p>4 layers, autotiles, rectangle, ellipse and fill tools, and region editing. Finished maps can be saved as PNG.</p></div>
+      <div class="card"><h3>Events</h3><p>Pick dialogue, choice, branch, loop, movement and staging commands from a list and put them together. You can also find where things are used (Ctrl+F).</p></div>
+      <div class="card"><h3>Database</h3><p>Manage characters, classes, skills, items, enemies and states inside the editor.</p></div>
+      <div class="card"><h3>Turn-based battles</h3><p>Choose front view or side view, and write your own damage formulas.</p></div>
+      <div class="card"><h3>Test play</h3><p>Press F5 to play right away. Supports keyboard and mouse, with an autosave slot.</p></div>
+      <div class="card"><h3>Distribution</h3><p>Game &gt; Create Distribution Folder gathers the program and game data into one folder.</p></div>
+      <div class="card"><h3>Dark · light</h3><p>Change the theme in Settings. The interface is available in Korean and English.</p></div>
+      <div class="card"><h3>Sample included</h3><p>A new project comes with original tiles and characters, and village and cave maps.</p></div>
+    </div>
+    <div class="shot"><img src="/runeplot/images/game.png" alt="Walking around the village in test play" loading="lazy"></div>
+  </section>
+  <!-- #endregion -->
+
+  <!-- #region 사용 방법 -->
+  <section>
+    <h2>Your first 5 minutes</h2>
+    <p class="lead">Download and run <a href="https://github.com/kei-soft/keisoft/raw/main/runeplot/Runeplot.exe" download="">Runeplot.exe</a>. There is nothing to install, and the .NET runtime is included.</p>
+    <ol class="steps">
+      <li>Create a game with the sample from <b>File &gt; New Project</b>.</li>
+      <li>Choose tiles on the left and draw the map.</li>
+      <li>In event mode, double-click a tile to add dialogue and actions.</li>
+      <li>Press <kbd>F5</kbd> to play it.</li>
+      <li>Zip the folder made by <b>Game &gt; Create Distribution Folder</b> and send it to a friend.</li>
+    </ol>
+    <p class="note">The program is not signed, so Windows SmartScreen may show a warning on first run. Choose "More info &gt; Run anyway" to open it. Vehicles, weather, time-based battles, an animation editor, plugins, and mobile or web distribution are not supported.</p>
+  </section>
+  <!-- #endregion -->
+
+  <footer><a href="/en/sw/" style="color:var(--sub)">← All software</a><br>Runeplot · Windows 10/11 · WPF (.NET 10) · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></footer>
+</div>
+
+
+</body></html>

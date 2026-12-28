@@ -1,5 +1,5 @@
 I18N({
- "ZipRush 소개": "About ZipRush",
+ "ZipRush 소개": "ZipRush: fast multithreaded zip and tar.zst for Windows",
  "모든 CPU 코어를 한꺼번에 써서 빠르게 압축하고 푸는 Windows 압축 프로그램. 탐색기 우클릭만으로 끝납니다.": "A Windows compression program that uses all your CPU cores at once to compress and extract quickly. All it takes is a right-click in File Explorer.",
  "멀티스레드": "Multithreaded",
  "AES-256 암호": "AES-256 passwords",

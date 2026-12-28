@@ -1,5 +1,5 @@
 I18N({
- "ClipPin 소개": "About ClipPin",
+ "ClipPin 소개": "ClipPin: clipboard manager for Windows",
  "복사한 텍스트와 이미지를 모두 기록하고, 자주 쓰는 항목은 고정해 숫자 키 한 번으로 붙여넣는 Windows 클립보드 관리자.": "A Windows clipboard manager that records all the text and images you copy, and pastes pinned items with a single number key.",
  "복사한 텍스트와 이미지를 모두 기록하고, 자주 쓰는 항목은 고정해 두었다가 숫자 키 한 번으로 붙여넣는 Windows 클립보드 관리자.": "A Windows clipboard manager that records all the text and images you copy, and lets you pin the ones you use often and paste them with a single number key.",
  "텍스트 · 이미지": "Text · images",

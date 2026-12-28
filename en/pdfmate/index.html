@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="pdfmate"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>PdfMate: merge, split and tidy PDFs on your own PC</title>
+<link rel="canonical" href="https://keisoft.kr/en/pdfmate/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/pdfmate/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/pdfmate/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/pdfmate/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A Windows program that merges PDFs, rotates, moves and deletes pages, and splits them by range or into single pages, with no ads, watermarks or server uploads. Has a dark theme and runs without installation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PdfMate: merge, split and tidy PDFs on your own PC">
+<meta property="og:description" content="A Windows program that merges PDFs, rotates, moves and deletes pages, and splits them by range or into single pages, with no ads, watermarks or server uploads. Has a dark theme and runs without installation.">
+<meta property="og:url" content="https://keisoft.kr/en/pdfmate/">
+<meta property="og:image" content="https://keisoft.kr/pdfmate/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PdfMate: merge, split and tidy PDFs on your own PC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PdfMate: merge, split and tidy PDFs on your own PC">
+<meta name="twitter:description" content="A Windows program that merges PDFs, rotates, moves and deletes pages, and splits them by range or into single pages, with no ads, watermarks or server uploads. Has a dark theme and runs without installation.">
+<meta name="twitter:image" content="https://keisoft.kr/pdfmate/og.jpg">
+<style>
+  :root {
+    --navy: #1A1F40; --navy-2: #262C57; --accent: #F26A21; --accent-soft: #FFF0E6;
+    --bg: #F4F5FB; --card: #FFFFFF; --text: #14183B; --muted: #5F6482; --line: #E3E6F0; --select: #E6EAFB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14152B; --card: #1E1F3D; --text: #F1F2FA; --muted: #A9AECB; --line: #30325A; --accent-soft: #3A2A22; --select: #2F3668; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+         font-family: "Pretendard", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* ----- 상단 ----- */
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 56px 0 0; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+          background: linear-gradient(135deg, #FB923C, var(--accent)); box-shadow: 0 8px 22px rgba(242,106,33,.4); }
+  .logo svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .brand b { font-size: 20px; letter-spacing: .2px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; margin: 26px 0 12px; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: #FF9A5C; }
+  .hero p.sub { margin: 0; font-size: 18px; color: #C9CDEA; max-width: 640px; }
+  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none;
+         font-weight: 700; font-size: 16px; padding: 13px 26px; border-radius: 12px; transition: transform .12s, filter .12s; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.ghost { background: rgba(255,255,255,.12); }
+  .actions small { color: #AAB0D6; font-size: 13px; }
+  .shot { margin: 44px auto 0; max-width: 980px; transform: translateY(1px); }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0;
+              box-shadow: 0 -10px 50px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14); border-bottom: 0; }
+
+  /* ----- 공통 ----- */
+  section { padding: 56px 0 6px; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; border-radius: 3px; background: var(--accent);
+               margin-right: 10px; vertical-align: -3px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card .ico { width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 12px; }
+  .card .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  code, kbd { background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; font-size: 13.5px; font-family: Consolas, "Cascadia Mono", monospace; }
+  pre { background: var(--navy); color: #E6E8F8; border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.6;
+        font-family: Consolas, "Cascadia Mono", monospace; margin: 12px 0; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 14.5px; margin: 16px 0; }
+
+  /* ----- 사용 순서 ----- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+                  background: var(--select); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 4px; font-size: 16.5px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* ----- 화면 갤러리 ----- */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(26,31,64,.14); }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; text-align: center; }
+
+  /* ----- 표 ----- */
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; width: 150px; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+  .soon { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .soon span { background: var(--card); border: 1px dashed var(--line); color: var(--muted); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; }
+
+  footer { padding: 48px 0 60px; color: var(--muted); font-size: 13.5px; text-align: center; }
+  @media (max-width: 520px) { th { width: 96px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>
+      </div>
+      <b>PdfMate</b>
+    </div>
+    <h1>Merge, split and tidy PDFs<br><em>only on your PC</em></h1>
+    <p class="sub">No ads, no watermarks, no uploads. Drag in your files, arrange the pages, then merge them into one or split them up.</p>
+    <div class="tags">
+      <span>100% offline</span><span>No ads · no watermarks</span><span>Merge · split · extract</span><span>Rotate · reorder · delete</span><span>Dark theme</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/pdfmate/PdfMate.exe" download="">Download PdfMate.exe</a>
+      <a class="btn ghost" href="#features">See the features</a>
+      <small>v1.0.0 · 63 MB · a single file that runs without installation (Windows 10/11 64-bit)</small>
+    </div>
+    <div class="shot">
+      <picture>
+        <source srcset="/pdfmate/images/main-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/pdfmate/images/main-light.png" alt="PdfMate screen: 3 loaded PDFs and page cards for 11 pages" width="1280" height="820">
+      </picture>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">Only what you need to merge and split PDFs.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></div>
+        <h3>Completely offline</h3>
+        <p>Documents are not uploaded to a server. Sensitive PDFs such as contracts and résumés are handled only on your PC, with no ads or watermarks.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path></svg></div>
+        <h3>Several files at once</h3>
+        <p>Drag files into the window or load several with <b>+ Add PDF</b>. Each file has its own color, so you can see which page came from which file.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"></path><path d="M20 4v5h-5"></path></svg></div>
+        <h3>Rotate · move · delete</h3>
+        <p>Click page cards to select them, turn them 90° left or right, move them forward or back, and delete the ones you do not need. The original files do not change.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v10"></path><path d="m8 10 4 4 4-4"></path><path d="M5 19h14"></path></svg></div>
+        <h3>Merge and save · extract</h3>
+        <p>Save one PDF with exactly the order and rotation you set on screen. You can also save only the pages you have checked.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v16"></path><path d="M4 8h5M4 16h5M15 8h5M15 16h5"></path></svg></div>
+        <h3>Split by range · into single pages</h3>
+        <p>Enter something like <code>1-3, 4-6, 8</code> to get a PDF for each range, or split every page into its own PDF with one click.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.5 19.5 5.3v6.1c0 4.5-3.2 8-7.5 9.8-4.3-1.8-7.5-5.3-7.5-9.8V5.3z"></path><path d="m8.6 11.6 2.5 2.5 4.5-4.5"></path></svg></div>
+        <h3>Asks before overwriting</h3>
+        <p>If files with the same names as the split results exist, it lists them and asks whether to overwrite. It will not let you save over the original PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to use it</h2>
+    <p class="lead">Four steps from loading files to saving.</p>
+    <div class="steps">
+      <div class="step"><h3>Add files</h3><p>Drag PDFs into the window or press <b>Add PDF</b>. You are told about damaged or password-protected files, and the rest load as usual.</p></div>
+      <div class="step"><h3>Arrange the pages</h3><p>Click page cards to select them, then use <b>Rotate</b>, <b>Forward · Back</b> and <b>Delete selected</b>.</p></div>
+      <div class="step"><h3>Choose how to save</h3><p>Choose from <b>Merge and save</b>, <b>Extract</b> only the selected pages, <b>Split by range</b>, or <b>Split into single pages</b>.</p></div>
+      <div class="step"><h3>Save</h3><p>Choose where to save, and you are done. If a file with the same name exists, you are asked before it is overwritten.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Screens</h2>
+    <p class="lead">Light and dark themes are supported, and your choice is saved.</p>
+    <div class="gallery">
+      <figure>
+        <img src="/pdfmate/images/main-light.png" alt="Light theme: 3 files and page cards" loading="lazy">
+        <figcaption>Light theme: page cards with a different color for each file</figcaption>
+      </figure>
+      <figure>
+        <img src="/pdfmate/images/main-dark.png" alt="PdfMate in the dark theme" loading="lazy">
+        <figcaption>Dark theme</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="spec">
+    <h2>Requirements</h2>
+    <p class="lead">This is a Windows desktop program.</p>
+    <table>
+      <tbody><tr><th>Operating system</th><td>Windows 10 22H2 or later, or Windows 11 (64-bit)</td></tr>
+      <tr><th>Runtime</th><td>Not needed (included in the program)</td></tr>
+      <tr><th>Supported PDFs</th><td>Ordinary PDFs. Password-protected PDFs cannot be opened yet and are skipped.</td></tr>
+      <tr><th>Page cards</th><td>Show the page number, paper size (such as A4), orientation and rotation. There is no visual preview of page content yet.</td></tr>
+      <tr><th>Source · license</th><td>Available on <a href="https://github.com/kei-soft/pdfmate" style="color:var(--accent)">GitHub</a> · MIT License</td></tr>
+    </tbody></table>
+    <div class="note">Saving creates a new file and leaves the original alone. Choose another name or folder and the original PDF stays as it is.</div>
+  </section>
+
+  <section id="start">
+    <h2>Download</h2>
+    <p class="lead">No installation needed. Just run the downloaded <code>PdfMate.exe</code>. You do not have to install .NET separately.</p>
+    <p><a class="btn" href="/pdfmate/PdfMate.exe" download="">Download PdfMate.exe (63 MB)</a></p>
+    <div class="note">The program is not code-signed, so Windows SmartScreen may show an “Unknown publisher” warning on first run. Choose <b>More info → Run anyway</b>.</div>
+    <h3 style="margin:26px 0 4px;font-size:17px">Coming later</h3>
+    <div class="soon">
+      <span>Previews of page content</span>
+      <span>Opening password-protected PDFs</span>
+      <span>Dragging to reorder pages</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">PdfMate · KEISOFT · MIT License · Your documents never leave your PC · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></div>
+</footer>
+
+
+</body></html>

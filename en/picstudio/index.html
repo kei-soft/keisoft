@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/i18n/i18n.js" data-page="picstudio"></script>
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>PicStudio: capture, edit, record, OCR and pin in one, an all-in-one screen capture program with no installation</title>
+<link rel="canonical" href="https://keisoft.kr/en/picstudio/">
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/picstudio/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/picstudio/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/picstudio/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="A Windows program that combines screen capture (region, window, scrolling, freeform), image editing, GIF and MP4 screen recording, text extraction (OCR), pinning to the screen, and design tools such as a color picker, ruler and magnifier. Runs without installation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PicStudio: capture, edit, record, OCR and pin in one, an all-in-one screen capture program with no installation">
+<meta property="og:description" content="A Windows program that combines screen capture (region, window, scrolling, freeform), image editing, GIF and MP4 screen recording, text extraction (OCR), pinning to the screen, and design tools such as a color picker, ruler and magnifier. Runs without installation.">
+<meta property="og:url" content="https://keisoft.kr/en/picstudio/">
+<meta property="og:image" content="https://keisoft.kr/picstudio/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PicStudio: capture, edit, record, OCR and pin in one, an all-in-one screen capture program with no installation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PicStudio: capture, edit, record, OCR and pin in one, an all-in-one screen capture program with no installation">
+<meta name="twitter:description" content="A Windows program that combines screen capture (region, window, scrolling, freeform), image editing, GIF and MP4 screen recording, text extraction (OCR), pinning to the screen, and design tools such as a color picker, ruler and magnifier. Runs without installation.">
+<meta name="twitter:image" content="https://keisoft.kr/picstudio/og.jpg">
+<style>
+  :root {
+    --navy: #1A1F40; --navy-2: #262C57; --accent: #F26A21; --accent-soft: #FFF0E6;
+    --bg: #F4F5FB; --card: #FFFFFF; --text: #14183B; --muted: #5F6482; --line: #E3E6F0; --select: #E6EAFB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14152B; --card: #1E1F3D; --text: #F1F2FA; --muted: #A9AECB; --line: #30325A; --accent-soft: #3A2A22; --select: #2F3668; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+         font-family: "Pretendard", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* ----- 상단 ----- */
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 56px 0 0; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+          background: linear-gradient(135deg, #FB923C, var(--accent)); box-shadow: 0 8px 22px rgba(242,106,33,.4); }
+  .logo svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .brand b { font-size: 20px; letter-spacing: .2px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; margin: 26px 0 12px; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: #FF9A5C; }
+  .hero p.sub { margin: 0; font-size: 18px; color: #C9CDEA; max-width: 640px; }
+  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none;
+         font-weight: 700; font-size: 16px; padding: 13px 26px; border-radius: 12px; transition: transform .12s, filter .12s; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.ghost { background: rgba(255,255,255,.12); }
+  .actions small { color: #AAB0D6; font-size: 13px; }
+  .shot { margin: 44px auto 0; max-width: 980px; transform: translateY(1px); }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0;
+              box-shadow: 0 -10px 50px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14); border-bottom: 0; }
+
+  /* ----- 공통 ----- */
+  section { padding: 56px 0 6px; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; border-radius: 3px; background: var(--accent);
+               margin-right: 10px; vertical-align: -3px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card .ico { width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 12px; }
+  .card .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  code, kbd { background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; font-size: 13.5px; font-family: Consolas, "Cascadia Mono", monospace; }
+  pre { background: var(--navy); color: #E6E8F8; border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.6;
+        font-family: Consolas, "Cascadia Mono", monospace; margin: 12px 0; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 14.5px; margin: 16px 0; }
+
+  /* ----- 사용 순서 ----- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+                  background: var(--select); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 4px; font-size: 16.5px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* ----- 화면 갤러리 ----- */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(26,31,64,.14); }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; text-align: center; }
+
+  /* ----- 표 ----- */
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; width: 150px; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+  .soon { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .soon span { background: var(--card); border: 1px dashed var(--line); color: var(--muted); border-radius: 999px; padding: 4px 14px; font-size: 13.5px; }
+
+  footer { padding: 48px 0 60px; color: var(--muted); font-size: 13.5px; text-align: center; }
+  @media (max-width: 520px) { th { width: 96px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </div>
+      <b>PicStudio</b>
+    </div>
+    <h1>Capture it, edit it,<br><em>pin it to your screen</em></h1>
+    <p class="sub">An all-in-one program for screen capture, image editing, recording, text extraction (OCR) and design tools.</p>
+    <div class="tags">
+      <span>10 kinds of capture</span><span>Image editing</span><span>GIF · MP4 recording</span><span>OCR</span><span>Pin to screen</span><span>Dark theme</span><span>No installation</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/picstudio/PicStudio.exe" download="">Download PicStudio.exe</a>
+      <a class="btn ghost" href="#features">See the features</a>
+      <small>v1.0.0 · 73 MB · a single file that runs without installation (64-bit Windows 10 2004 or later)</small>
+    </div>
+    <div class="shot">
+      <img src="/picstudio/images/main-light.png" alt="PicStudio main screen: capture ribbon and empty workspace" width="1380" height="880">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">The tools you need to capture, fix and share your screen, in one place.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+        <h3>10 kinds of screen capture</h3>
+        <p>Full screen, active window, window control, region, freeform, fixed area, automatic vertical and horizontal scrolling, repeat last capture and more. You can set a delay and whether to include the mouse cursor.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"></path><path d="m14 7 3 3"></path></svg></div>
+        <h3>Image editing right away</h3>
+        <p>Add pencil, brush, highlighter, shapes, arrows, speech bubbles, number stamps and text, then crop, resize and rotate. Open several images in tabs, and undo (30 steps by default).</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16M4 12h16"></path></svg></div>
+        <h3>Effects and watermarks</h3>
+        <p>Apply blur, mosaic, sharpen, grayscale, invert, brightness and contrast, hue and saturation, frames, shadows, and text or image watermarks, to just the selected area if you like.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v4H5zM5 12h8M5 16h12"></path></svg></div>
+        <h3>Text extraction (OCR)</h3>
+        <p>Drag over part of the screen, or use the image you are editing, to copy its text to the clipboard. It uses the languages installed in Windows and chooses Korean or English automatically.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3" fill="currentColor"></circle></svg></div>
+        <h3>Screen recording</h3>
+        <p>Record the selected area as GIF, or as MP4 (with audio) if you have ffmpeg.exe. Start and stop from the recording bar, and open the save folder with one button when it is done.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3z"></path><path d="M12 13v7"></path></svg></div>
+        <h3>Pin to screen</h3>
+        <p>Pins the captured area in place as a window that always stays on top. Resize with the wheel, change opacity with Ctrl+wheel, and double-click to close. You can pin clipboard images too.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21H3z"></path><path d="m13 7 4 4"></path></svg></div>
+        <h3>Design and screen tools</h3>
+        <p>Color picker, color palette, pixel ruler, magnifier, crosshair, protractor and whiteboard. Each is a separate window you can call up with a shortcut.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></div>
+        <h3>Save and share</h3>
+        <p>Save as PNG, JPG, BMP, GIF or PDF, copy to the clipboard, print, send with your default mail app, open in another program, save to a cloud folder or upload by FTP. You can also set a file naming rule.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"></rect><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h8"></path></svg></div>
+        <h3>Global shortcuts and widget</h3>
+        <p>Capture from anywhere with shortcuts such as PrintScreen and Ctrl+Shift+1~9, which you can change in Options. It stays in the tray, and a floating widget that is always on top gives quick access.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to use it</h2>
+    <p class="lead">It stays in the tray once started, and one shortcut captures the screen.</p>
+    <div class="steps">
+      <div class="step"><h3>Run</h3><p>Run <code>PicStudio.exe</code>. The editor window opens and an icon appears in the tray.</p></div>
+      <div class="step"><h3>Capture</h3><p>Choose an area with a shortcut or a button on the Home tab. The result is saved and copied automatically, and opens in an editor tab.</p></div>
+      <div class="step"><h3>Edit</h3><p>Annotate with arrows, numbers, mosaic and text, then crop or resize. You can also drag files into the window to open them.</p></div>
+      <div class="step"><h3>Export</h3><p>Save as PNG, JPG or PDF, send to the clipboard, mail or FTP, or keep the area pinned on your screen.</p></div>
+    </div>
+  </section>
+
+  <section id="keys">
+    <h2>Default shortcuts</h2>
+    <p class="lead">You can change every shortcut in the Options window.</p>
+    <table>
+      <tbody><tr><th>Capture full screen</th><td><kbd>PrintScreen</kbd></td></tr>
+      <tr><th>Capture a region</th><td><kbd>Ctrl+Shift+1</kbd></td></tr>
+      <tr><th>Capture the active window</th><td><kbd>Alt+PrintScreen</kbd></td></tr>
+      <tr><th>Capture with vertical scrolling</th><td><kbd>Ctrl+Shift+5</kbd></td></tr>
+      <tr><th>Extract text (OCR)</th><td><kbd>Ctrl+Shift+8</kbd></td></tr>
+      <tr><th>Start/stop screen recording</th><td><kbd>Ctrl+Shift+9</kbd></td></tr>
+      <tr><th>Capture a region and pin it</th><td><kbd>Ctrl+Alt+P</kbd></td></tr>
+      <tr><th>Pin a clipboard image</th><td><kbd>Ctrl+Alt+V</kbd></td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="spec">
+    <h2>Requirements</h2>
+    <p class="lead">This is a Windows desktop program.</p>
+    <table>
+      <tbody><tr><th>Operating system</th><td>Windows 10 2004 (19041) or later, or Windows 11 (64-bit)</td></tr>
+      <tr><th>Runtime</th><td>Not needed (included in the program)</td></tr>
+      <tr><th>MP4 recording</th><td>Only with ffmpeg.exe. Without it, recordings are saved as GIF.</td></tr>
+      <tr><th>OCR</th><td>Uses the language packs installed in Windows. Recognizing Korean needs the Windows Korean language pack.</td></tr>
+      <tr><th>Save location</th><td>A settings file in <code>%AppData%\PicStudio</code>. Images stay on your PC; FTP and mail are used only when you run them yourself.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="start">
+    <h2>Download</h2>
+    <p class="lead">No installation needed. Just run the downloaded <code>PicStudio.exe</code>. You do not have to install .NET separately.</p>
+    <p><a class="btn" href="/picstudio/PicStudio.exe" download="">Download PicStudio.exe (73 MB)</a></p>
+    <div class="note">The program is not code-signed, so Windows SmartScreen may show an “Unknown publisher” warning on first run. Choose <b>More info → Run anyway</b>.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">PicStudio · KEISOFT · Captured images never leave your PC · <a href="/en/privacy/" style="color:inherit">Privacy Policy</a></div>
+</footer>
+
+
+
+</body></html>

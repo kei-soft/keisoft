@@ -1,5 +1,5 @@
 I18N({
- "AutoSub 소개": "About AutoSub",
+ "AutoSub 소개": "AutoSub: automatic subtitle extractor for Windows",
  "영상 파일을 끌어다 놓기만 하면 Whisper 음성 인식으로 SRT 자막을 만들어 주는 Windows 자동 자막 추출기. 설치 없이 실행하고, 필요한 구성 요소는 알아서 내려받습니다.": "An automatic subtitle extractor for Windows. Drag in a video file and Whisper speech recognition creates SRT subtitles. It runs without installation and downloads the components it needs.",
  "AutoSub 로고": "AutoSub logo",
  "Whisper 음성 인식": "Whisper speech recognition",

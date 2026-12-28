@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "build": "node build-en.cjs" },
+  "dependencies": { "jsdom": "^26.0.0" }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- tools/build-en.cjs 가 만든 파일입니다. 직접 고치지 마세요. --><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google AdSense -->
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2643538289217660" crossorigin="anonymous"></script>
+<title>zip vs. tar.zst: what we found by compressing real folders | KEISOFT</title>
+<link rel="alternate" hreflang="ko" href="https://keisoft.kr/guide/zip-vs-zst/">
+<link rel="alternate" hreflang="en" href="https://keisoft.kr/en/guide/zip-vs-zst/">
+<link rel="alternate" hreflang="x-default" href="https://keisoft.kr/guide/zip-vs-zst/">
+<meta name="description" content="We compressed a development folder, program files and images as zip and tar.zst, and measured time and size. Here is which one to choose, and when.">
+<link rel="canonical" href="https://keisoft.kr/en/guide/zip-vs-zst/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KEISOFT">
+<meta property="og:title" content="zip vs. tar.zst: what we found by compressing real folders | KEISOFT">
+<meta property="og:description" content="We compressed a development folder, program files and images as zip and tar.zst, and measured time and size. Here is which one to choose, and when.">
+<meta property="og:url" content="https://keisoft.kr/en/guide/zip-vs-zst/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script src="/i18n/i18n.js" data-page="zip-vs-zst"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#d4d4d8;font:17px/1.8 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:#60a5fa;text-underline-offset:3px}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.w{max-width:740px;margin:0 auto;padding:0 22px}
+.wide{max-width:1132px}
+.top{padding:20px 16px 0}
+.top nav{display:flex;align-items:center;gap:2px;width:max-content;max-width:100%;margin:0 auto;padding:10px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.045);font-size:14px;line-height:1.4}
+.top a{color:#a1a1aa;text-decoration:none;padding:8px 13px;white-space:nowrap}.top a:hover,.top a[aria-current]{color:#fff}
+.top a.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;padding:0 10px 0 0}
+.top button{border:0;background:none;color:#e4e4e7;font:inherit;font-weight:600;min-height:36px;padding:0 6px 0 10px;cursor:pointer;white-space:nowrap}.top button:hover{color:#93c5fd}
+.brand svg{width:36px;height:36px;border-radius:11px;background:#2563eb;padding:9px}
+h1{color:#fff;font-size:clamp(28px,5.4vw,40px);line-height:1.3;letter-spacing:-.025em;margin:60px 0 14px}
+h2{color:#fff;font-size:25px;line-height:1.4;letter-spacing:-.015em;margin:56px 0 12px}
+h3{color:#f4f4f5;font-size:18px;margin:28px 0 4px}
+b{color:#f4f4f5}
+p{margin:0 0 16px}ul,ol{margin:0 0 18px;padding-left:22px}li{margin:7px 0}
+.date{color:#a1a1aa;font-size:15px;margin-bottom:30px}
+.scroll{overflow-x:auto;margin:20px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #27272a;vertical-align:top}
+th{color:#f4f4f5;border-bottom:1px solid #71717a;white-space:nowrap}
+.note{color:#a1a1aa;font-size:15px}
+code,pre{font-family:Consolas,'D2Coding',monospace;font-size:.93em;color:#e4e4e7}
+code{background:#1c1c1f;padding:2px 6px;border-radius:4px}
+pre{background:#141416;border:1px solid #27272a;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+.app{background:#111113;border:1px solid #27272a;border-radius:20px;padding:22px 24px;margin:56px 0 0}.app p:last-child{margin:0}
+.list{list-style:none;padding:0;margin:36px 0 0}.list li{border-top:1px solid #27272a;padding:24px 0;margin:0}
+.list a{font-size:21px;font-weight:700;line-height:1.45;color:#fff;text-decoration:none}.list a:hover{color:#93c5fd}
+.list p{margin:6px 0 0;color:#a1a1aa}
+.tool{background:#0d1a33;border:1px solid #1e3a6e;border-radius:20px;color:#fff;padding:24px;margin:0 0 34px}
+.tool label{display:block;font-weight:600;margin-bottom:8px}
+.tool textarea{width:100%;min-height:92px;font:inherit;font-size:19px;padding:12px 14px;border:1px solid #3b5a94;border-radius:10px;color:#fff;background:#080808;resize:vertical}
+.tool output{display:block;min-height:46px;font-size:23px;font-weight:700;line-height:1.5;margin:6px 0 14px;white-space:pre-wrap}
+.tool .t2{margin-top:18px}.tool button,.play{display:inline-block;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;cursor:pointer}
+.tool button:hover,.play:hover{background:#1d4ed8}.tool small{display:block;color:#b6c6e3;font-size:14.5px;margin-top:12px}
+.hub{text-align:center}.hub h1{font-size:clamp(34px,6vw,48px);margin-bottom:8px}.hub p{color:#a1a1aa;max-width:620px;margin:0 auto 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#111113;border:1px solid #27272a;border-radius:24px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.card div{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
+.card h2{font-size:20px;margin:0 0 6px}.card p{color:#a1a1aa;font-size:15.5px;line-height:1.7;margin:0 0 18px}
+.card span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto}.card span a:last-child{font-size:15px}
+.read{max-width:740px;margin:0 auto}
+@media(max-width:520px){.top{padding:16px 10px 0}.top nav{padding:8px 10px;font-size:13px;gap:0}.top a{padding:8px 7px}.top a.brand{padding-right:4px;gap:6px}.top button{padding:0 4px 0 6px}.brand svg{width:32px;height:32px;padding:8px}}
+footer{border-top:1px solid #27272a;margin-top:64px;padding:24px 0 48px;color:#a1a1aa;font-size:14.5px}footer a{color:inherit;margin-left:14px}
+</style>
+</head>
+<body>
+<header class="top"><nav><a class="brand" href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 17h6"></path></svg>KEISOFT</a><a href="/en/game/">Games</a><a href="/en/guide/" aria-current="page">Guides</a><a href="/en/sw/">Software</a><button type="button" data-lang-btn="" aria-label="View in English">EN</button></nav></header>
+<main class="w">
+<h1>zip vs. tar.zst: what we found by compressing real folders</h1>
+<p class="date">December 28, 2026</p>
+<p><b>Use zip for files you send to others, and tar.zst for large folders you keep or move yourself.</b> On a development folder, tar.zst was more than 6 times faster and 15% smaller. Images barely shrank with either.</p>
+
+<h2>Results</h2>
+<p>We compressed three different kinds of folder on the same computer. Shorter times and smaller sizes are better.</p>
+<h3>Development folder (node_modules, 7,613 files, 154.3 MB)</h3>
+<div class="scroll"><table>
+<tbody><tr><th>Method</th><th>Compress</th><th>Compressed size</th><th>Extract</th></tr>
+<tr><td>zip, level 6</td><td>4.37 s</td><td>40.9MB (26.5%)</td><td>1.03 s</td></tr>
+<tr><td>tar.zst, level 3, 1 thread</td><td>0.69 s</td><td>34.8MB (22.5%)</td><td>0.51 s</td></tr>
+<tr><td>tar.zst, level 3, 2 threads</td><td>0.38 s</td><td>34.7MB (22.5%)</td><td>0.49 s</td></tr>
+<tr><td>tar.zst, level 9, 2 threads</td><td>1.09 s</td><td>29.0MB (18.8%)</td><td>0.48 s</td></tr>
+<tr><td>tar.zst, level 19, 2 threads</td><td>36.01 s</td><td>22.7MB (14.7%)</td><td>0.54 s</td></tr>
+</tbody></table></div>
+<h3>Program files (233 libraries, 302.1 MB)</h3>
+<div class="scroll"><table>
+<tbody><tr><th>Method</th><th>Compress</th><th>Compressed size</th><th>Extract</th></tr>
+<tr><td>zip, level 6</td><td>13.01 s</td><td>126.8MB (42.0%)</td><td>2.15 s</td></tr>
+<tr><td>tar.zst, level 3, 1 thread</td><td>2.19 s</td><td>126.9MB (42.0%)</td><td>0.78 s</td></tr>
+<tr><td>tar.zst, level 3, 2 threads</td><td>1.24 s</td><td>126.1MB (41.7%)</td><td>0.70 s</td></tr>
+<tr><td>tar.zst, level 9, 2 threads</td><td>3.04 s</td><td>117.8MB (39.0%)</td><td>0.77 s</td></tr>
+<tr><td>tar.zst, level 19, 2 threads</td><td>84.62 s</td><td>106.6MB (35.3%)</td><td>1.01 s</td></tr>
+</tbody></table></div>
+<h3>Images (110 PNG and JPG files, 16.6 MB)</h3>
+<div class="scroll"><table>
+<tbody><tr><th>Method</th><th>Compress</th><th>Compressed size</th></tr>
+<tr><td>zip, level 6</td><td>0.45 s</td><td>16.0MB (96.5%)</td></tr>
+<tr><td>tar.zst, level 3, 2 threads</td><td>0.05 s</td><td>16.1MB (97.0%)</td></tr>
+<tr><td>tar.zst, level 19, 2 threads</td><td>5.33 s</td><td>15.9MB (95.9%)</td></tr>
+</tbody></table></div>
+<p class="note">Test setup: a Linux virtual server with an Intel Xeon 2.30 GHz and 2 CPU cores, using Info-ZIP 3.0 and zstd 1.6.0. We ran each task three times and took the middle value; only level 19 compression was timed once. The zip program we used runs on 1 thread, so the time gap would be smaller with a zip program that uses several cores.</p>
+
+<h2>What stands out</h2>
+<h3>The more small files, the better tar.zst does</h3>
+<p>zip compresses each file separately, so even with thousands of similar files it cannot use what they have in common. tar.zst packs the folder into one block before compressing, so it also shrinks content repeated across files. That is why the sizes differ on the development folder.</p>
+<h3>It is not always smaller</h3>
+<p>On program files, zip and tar.zst level 3 came out practically the same size. The gain there is time, not space. To save space as well, raise the level to about 9, which was still more than 4 times faster than zip.</p>
+<h3>The highest level is rarely worth it</h3>
+<p>Level 19 made the development folder 22% smaller than level 9 but took 33 times as long. It suits a release file that is compressed once and downloaded by many people, not a daily backup.</p>
+<h3>Compressing photos and videos does not help</h3>
+<p>JPG, PNG and MP4 are already compressed. Put such files in an archive to bundle them into one file, not to save space.</p>
+
+<h2>Which one to choose</h2>
+<div class="scroll"><table>
+<tbody><tr><th>Situation</th><th>Choose</th><th>Why</th></tr>
+<tr><td>Sending by email or messenger</td><td>zip</td><td>The other person has nothing to install</td></tr>
+<tr><td>You need a password</td><td>zip (AES-256)</td><td>The tar.zst format itself has no password feature</td></tr>
+<tr><td>You often take out a single file</td><td>zip</td><td>You can extract just the file you need. tar.zst has to be read from the beginning</td></tr>
+<tr><td>Backing up source code or development folders</td><td>tar.zst</td><td>Many small files, so you save both time and space</td></tr>
+<tr><td>Moving a folder of tens of GB</td><td>tar.zst</td><td>Both compressing and extracting are fast</td></tr>
+</tbody></table></div>
+
+<h2>How does the other person open a tar.zst?</h2>
+<p>Since the October 2023 update (KB5031455), Windows 11 can open .tar.zst directly in File Explorer. It has to be version 22H2 or later with the update installed. For someone on Windows 10, zip is the safe choice. (<a href="https://www.techspot.com/news/100663-windows-11-extends-support-archive-formats-thanks-open.html" rel="noopener">List of supported formats, TechSpot</a>)</p>
+
+<div class="app"><p><b>To compress with a right-click on Windows</b></p><p><a href="/en/ziprush/">ZipRush</a> is a Windows program that makes both zip and tar.zst files, and it splits zip compression across several cores too. It turned a 331 MB folder of 21,245 files into an 82 MB zip in 2.7 seconds. That was measured on a different computer and folder from the tables above, so the numbers cannot be compared directly. It is made by KEISOFT.</p></div>
+</main>
+<footer><div class="w">© 2026 KEISOFT <a href="/en/guide/">All guides</a><a href="/en/privacy/">Privacy Policy</a></div></footer>
+
+
+</body></html>
