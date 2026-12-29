@@ -39,7 +39,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #searchWrap{position:relative;width:min(300px,100%)}
 #q{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 14px 0 38px;font-size:16px;outline:none;backdrop-filter:blur(12px)}
 #q:focus{border-color:var(--gold)}
-#searchWrap svg{position:absolute;left:12px;top:13px;opacity:.7}
+#searchWrap svg{position:absolute;left:12px;top:13px;opacity:.7;z-index:1;pointer-events:none}
 #results{position:absolute;top:50px;left:0;right:0;padding:6px;display:none;max-height:60vh;overflow:auto}
 #results.on{display:block}
 #results button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;cursor:pointer}
@@ -94,7 +94,9 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px}
 #toast{left:50%;top:calc(var(--topH,56px) + 22px + var(--safe-t));transform:translateX(-50%);padding:9px 16px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 20px);text-align:center}
 #toast.on{opacity:1}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4;transition:opacity .35s}
-#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:9}
+#err{position:fixed;left:50%;top:calc(var(--topH,56px) + 22px);transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:none;padding:8px 14px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:13px}
+#err h2{display:none}
+#err p{margin:0;color:var(--mute)}
 .only-space{display:none}
 body.space .only-space{display:revert}
 body.space .only-ground{display:none}
@@ -1018,7 +1020,7 @@ function persist() {
 /* ---------------- renderer ---------------- */
 const cv = $('gl'), lc = $('lbl'), ctx = lc.getContext('2d');
 let rend;
-try { rend = new SkyRenderer(cv); } catch (e) { $('err').style.display = 'grid'; console.error(e); }
+try { rend = new SkyRenderer(cv); } catch (e) { console.warn(e); showNoGL(e); }
 if (rend) {
   rend.setStars(sdata, NS);
   rend.setLines('con', conSegs); rend.setLines('border', borderSegs); rend.setLines('eq', eqGrid); rend.setLines('equator', equator);
@@ -1026,6 +1028,10 @@ if (rend) {
   if (typeof MW_IMG === 'string') { const im = new Image(); im.onload = () => { try { rend.setMilkyWay(im); } catch (e) { console.warn(e); } }; im.src = MW_IMG; }
 }
 
+function showNoGL(e) {
+  const box = $('err'); box.style.display = 'block';
+  box.querySelector('p').textContent = (st.lang === 'en' ? 'This browser cannot draw 3D (WebGL), so a simpler 2D sky is shown. ' : '이 브라우저는 3D(WebGL)를 그릴 수 없어서 간단한 2D 하늘로 보여 드려요. ') + (e && e.message && e.message !== 'nogl' ? '(' + e.message.slice(0, 120) + ')' : '');
+}
 /* ---------------- camera ---------------- */
 const cam = { W: 1, H: 1, px: 1, aspect: 1, view: new Float32Array(16), proj: new Float32Array(16), invRotCM: new Float32Array(9), eye: [0, 0, 0], fwd: [0, 0, -1], F: 1, tanH: 1, stereo: true, axes: null };
 function fwdFrom(yaw, pitch) { const a = pitch * D2R, z = yaw * D2R; return [Math.cos(a) * Math.sin(z), Math.sin(a), -Math.cos(a) * Math.cos(z)]; }
@@ -1161,6 +1167,7 @@ function drawOverlay() {
   ctx.setTransform(cam.px, 0, 0, cam.px, 0, 0);
   ctx.clearRect(0, 0, W, H);
   rects = [];
+  if (!rend) drawFallback(W, H);
   const farSide = w => S.outside > 0.5 && dot(nrm(w), nrm(cam.eye)) < 0.05;
   const hidden = w => (ground && L.ground && altOf(w) < 0.8) || farSide(w);
   const fov = ground ? st.g.fov : st.s.fov;
@@ -1284,6 +1291,40 @@ function drawOverlay() {
         ctx.globalAlpha = 1;
       }
     }
+  }
+}
+/* 2D sky for browsers without WebGL */
+function drawFallback(W, H) {
+  const ground = S.horizon, L = st.lay;
+  ctx.fillStyle = ground && L.atmo && S.sunAlt > -4 ? '#3f6fb8' : '#03050b'; ctx.fillRect(0, 0, W, H);
+  if (L.lines) {
+    ctx.lineWidth = 1.2;
+    for (const c of CN) {
+      ctx.strokeStyle = c.i === S.selCon ? 'rgba(255,204,107,.95)' : 'rgba(122,168,255,.45)';
+      ctx.beginPath();
+      for (const seg of c.segs) for (let k = 0; k < seg.length - 1; k++) {
+        const wa = starWorld(seg[k]), wb = starWorld(seg[k + 1]);
+        if (ground && L.ground && (altOf(wa) < 0 || altOf(wb) < 0)) continue;
+        const a = project(wa), b = project(wb);
+        if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) > Math.max(W, H)) continue;
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      }
+      ctx.stroke();
+    }
+  }
+  for (let i = 0; i < NS; i++) {
+    const w = starWorld(i);
+    if (ground && L.ground && altOf(w) < 0) continue;
+    const Lm = S.mlim + S.boost - starAppMag(i, w); if (Lm < 0) continue;
+    const p = project(w); if (!p || p.x < 0 || p.y < 0 || p.x > W || p.y > H) continue;
+    const c = sdata.subarray(i * 10 + 7, i * 10 + 10);
+    ctx.fillStyle = `rgba(${c[0] * 255 | 0},${c[1] * 255 | 0},${c[2] * 255 | 0},${Math.min(1, 0.35 + Lm * 0.15)})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, (0.6 + Lm * 0.45) * L.size, 0, 7); ctx.fill();
+  }
+  if (ground && L.ground) {
+    ctx.strokeStyle = 'rgba(243,197,107,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); let first = true;
+    for (let az = 0; az <= 360; az += 2) { const p = project(mul(hz(0, az), R)); if (!p) { first = true; continue; } if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y); }
+    ctx.stroke();
   }
 }
 function shadowText(s, x, y) {
