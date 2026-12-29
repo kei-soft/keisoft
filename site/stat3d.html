@@ -440,7 +440,7 @@ void main() {
   }
   vec3 col = aCol;
   if (uHorizon > 0.5) {
-    float s = max(dir.y, 0.0);
+    float s = abs(dir.y);
     float X = 1.0 / (s + 0.025 * exp(-11.0 * s));
     m += 0.25 * (min(X, 40.0) - 1.0);
     col *= mix(vec3(1.0), vec3(1.0, 0.72, 0.5), clamp((X - 1.0) / 8.0, 0.0, 1.0));
@@ -613,7 +613,10 @@ void main() {
     c += vec3(0.95, 0.62, 0.32) * uLP * 0.16 * exp(-h * 7.0) * (1.0 - day);
     c += vec3(0.30, 0.26, 0.22) * uLP * 0.02 * (1.0 - day);
     float dark = (1.0 - smoothstep(-0.30, -0.10, s)) * (1.0 - uLP * 0.75);
-    if (uMW > 0.5) c += milkyWay(d) * dark * smoothstep(-0.02, 0.25, alt);
+    float below = smoothstep(0.0, -0.12, alt);
+    float nightF = 1.0 - smoothstep(-0.2, 0.0, s);
+    c = mix(c, mix(c * 0.35, vec3(0.006, 0.008, 0.016), nightF), below);
+    if (uMW > 0.5) c += milkyWay(d) * mix(dark * smoothstep(-0.02, 0.25, alt), 0.8 * (1.0 - uLP * 0.6) * nightF, below);
   } else {
     c = vec3(0.0015, 0.002, 0.005);
     if (uMW > 0.5) c += milkyWay(d) * (uHorizon > 0.5 ? (1.0 - uLP * 0.6) : 0.9);
@@ -625,7 +628,7 @@ const FS_GROUND = `
 precision highp float;
 varying vec2 vP;
 uniform vec3 uSun;
-uniform float uLP, uAtmo;
+uniform float uLP, uAtmo, uGA;
 ${GLSL_RAY}
 float ridge(float az) {
   vec3 p = vec3(cos(az), sin(az), 0.0);
@@ -646,7 +649,8 @@ void main() {
   g += vec3(0.04, 0.035, 0.03) * uLP * edge * (1.0 - day);
   float n = fbm(d * 40.0);
   g *= 0.8 + 0.4 * n;
-  gl_FragColor = vec4(g, 1.0);
+  float a = mix(uGA, 1.0, smoothstep(h - 0.012, h, d.y) * 0.6);
+  gl_FragColor = vec4(g * a, a);
 }`;
 
 const VS_GLOBE = `
@@ -868,7 +872,8 @@ SkyRenderer.prototype.draw = function (cam, S) {
   if (S.horizon && S.ground) {
     p = this.pGround; gl.useProgram(p.p); this.common(p, cam);
     gl.uniform3fv(p.u.uSun, S.sunScene); gl.uniform1f(p.u.uLP, S.lp); gl.uniform1f(p.u.uAtmo, S.atmo ? 1 : 0);
-    gl.disable(gl.BLEND);
+    gl.uniform1f(p.u.uGA, S.groundAlpha);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.quad); this.attr(p, 'aP', 2, 2, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.resetAttribs();
@@ -1121,7 +1126,8 @@ function skyState(clock) {
   return {
     jd, M, eqToScene: M, bodies, sun, sunScene, sunAlt, lst, horizon: ground, atmo: L.atmo, milky: L.milky, ground: L.ground, lp: L.lp,
     mlim, boost, R, t, starSize: L.size, twinkle: ground && L.tw && L.atmo ? 1 : 0, clock, lineDraws: draws,
-    globeRot, globeRadius: 22 * (1 - t), globeAlpha: 1 - smooth(0.05, 0.4, t), selCon, dark, outside
+    globeRot, globeRadius: 22 * (1 - t), globeAlpha: 1 - smooth(0.05, 0.4, t), selCon, dark, outside,
+    groundAlpha: ground ? 0.4 + 0.6 * smooth(-38, -4, st.g.pitch) : 1
   };
 }
 /* faintest visible magnitude as the Sun sets */
@@ -1140,7 +1146,7 @@ function starAppMag(i, w) {
   const s = ST[i];
   let m = s.mag;
   if (S.t > 0 && s.dist > 0) m = lerp(m, Math.max(s.mag + 5 * Math.log10(Math.max(Math.hypot(...sub(w, cam.eye)), 0.01) / s.dist), -6), S.t);
-  if (S.horizon && S.atmo) { const sa = Math.max(nrm(w)[1], 0), X = 1 / (sa + 0.025 * Math.exp(-11 * sa)); m += 0.25 * (Math.min(X, 40) - 1); }
+  if (S.horizon && S.atmo) { const sa = Math.abs(nrm(w)[1]), X = 1 / (sa + 0.025 * Math.exp(-11 * sa)); m += 0.25 * (Math.min(X, 40) - 1); }
   return m;
 }
 function bodyWorld(b) {
@@ -1169,7 +1175,9 @@ function drawOverlay() {
   rects = [];
   if (!rend) drawFallback(W, H);
   const farSide = w => S.outside > 0.5 && dot(nrm(w), nrm(cam.eye)) < 0.05;
-  const hidden = w => (ground && L.ground && altOf(w) < 0.8) || farSide(w);
+  const seeThrough = S.groundAlpha < 0.85;
+  const hidden = w => (ground && L.ground && !seeThrough && altOf(w) < 0.8) || farSide(w);
+  const belowA = w => ground && L.ground && seeThrough && altOf(w) < 0.8 ? 0.55 : 1;
   const fov = ground ? st.g.fov : st.s.fov;
   ctx.textBaseline = 'middle';
   const lang = st.lang;
@@ -1194,7 +1202,7 @@ function drawOverlay() {
       const w = bodyWorld(b); if (hidden(w)) continue;
       const p = project(w); if (!p || p.x < -40 || p.y < -40 || p.x > W + 40 || p.y > H + 40) continue;
       const degPx = H / fov;
-      ctx.globalAlpha = a;
+      ctx.globalAlpha = a * belowA(w);
       if (b.id === 'sun') {
         const r = Math.max(0.27 * degPx, 7);
         const g = ctx.createRadialGradient(p.x, p.y, r * 0.3, p.x, p.y, r * 4);
@@ -1232,12 +1240,14 @@ function drawOverlay() {
       const w = conCenterWorld(c); if (hidden(w)) continue;
       const p = project(w); if (!p || p.x < -60 || p.y < -20 || p.x > W + 60 || p.y > H + 20) continue;
       const name = lang === 'ko' ? c.ko : c.en;
+      ctx.globalAlpha = belowA(w);
       ctx.font = `${isSel ? 600 : 500} ${isSel ? 15 : 13}px "IBM Plex Sans KR",sans-serif`;
       const tw = ctx.measureText(name).width;
       if (!isSel && !free(p.x - tw / 2 - 3, p.y - 9, tw + 6, 18)) continue;
       ctx.fillStyle = isSel ? 'rgba(255,214,128,1)' : 'rgba(150,185,255,.78)';
       ctx.textAlign = 'center'; shadowText(name, p.x, p.y);
     }
+    ctx.globalAlpha = 1;
   }
   // star names
   if (L.star) {
@@ -1255,7 +1265,9 @@ function drawOverlay() {
       ctx.font = `${isSel ? 600 : 400} 12px "IBM Plex Sans KR",sans-serif`;
       const tw = ctx.measureText(name).width, x = p.x + 7;
       if (!isSel && !free(x, p.y - 8, tw, 16)) continue;
+      ctx.globalAlpha = belowA(w);
       ctx.fillStyle = isSel ? '#ffd680' : 'rgba(255,240,214,.82)'; ctx.textAlign = 'left'; shadowText(name, x, p.y);
+      ctx.globalAlpha = 1;
     }
   }
   // cardinal points
@@ -1304,7 +1316,7 @@ function drawFallback(W, H) {
       ctx.beginPath();
       for (const seg of c.segs) for (let k = 0; k < seg.length - 1; k++) {
         const wa = starWorld(seg[k]), wb = starWorld(seg[k + 1]);
-        if (ground && L.ground && (altOf(wa) < 0 || altOf(wb) < 0)) continue;
+        if (ground && L.ground && S.groundAlpha > 0.85 && (altOf(wa) < 0 || altOf(wb) < 0)) continue;
         const a = project(wa), b = project(wb);
         if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) > Math.max(W, H)) continue;
         ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
@@ -1314,7 +1326,7 @@ function drawFallback(W, H) {
   }
   for (let i = 0; i < NS; i++) {
     const w = starWorld(i);
-    if (ground && L.ground && altOf(w) < 0) continue;
+    if (ground && L.ground && S.groundAlpha > 0.85 && altOf(w) < 0) continue;
     const Lm = S.mlim + S.boost - starAppMag(i, w); if (Lm < 0) continue;
     const p = project(w); if (!p || p.x < 0 || p.y < 0 || p.x > W || p.y > H) continue;
     const c = sdata.subarray(i * 10 + 7, i * 10 + 10);
@@ -1358,7 +1370,7 @@ function pick(x, y) {
   const ground = S.horizon;
   for (let i = 0; i < NS; i++) {
     const w = starWorld(i);
-    if (ground && st.lay.ground && altOf(w) < 0) continue;
+    if (ground && st.lay.ground && S.groundAlpha > 0.85 && altOf(w) < 0) continue;
     if (S.outside > 0.5 && dot(nrm(w), nrm(cam.eye)) < 0) continue;
     const m = starAppMag(i, w), Lm = S.mlim + S.boost - m;
     if (Lm < 0) continue;
@@ -1370,7 +1382,7 @@ function pick(x, y) {
     if (sc < bs) { bs = sc; best = { type: 'star', ref: i }; }
   }
   if (st.lay.planet && S.t < 0.5) for (const b of S.bodies) {
-    const w = bodyWorld(b); if (ground && st.lay.ground && altOf(w) < 0) continue;
+    const w = bodyWorld(b); if (ground && st.lay.ground && S.groundAlpha > 0.85 && altOf(w) < 0) continue;
     if (S.outside > 0.5 && dot(nrm(w), nrm(cam.eye)) < 0) continue;
     const p = project(w); if (!p) continue;
     const d = Math.hypot(p.x - x, p.y - y);
@@ -1525,7 +1537,7 @@ function focusSel() {
   const fovFor = sel.type === 'con' ? clamp(conSpan(sel.ref) * 2.8, 24, 120) : sel.type === 'body' && sel.ref === 'moon' ? 8 : 40;
   if (S.horizon) {
     const [al, az] = altAz(w);
-    animateTo({ mode: 'g', yaw: az, pitch: st.lay.ground ? Math.max(al, 8) : al, fov: Math.min(fovFor, st.g.fov > fovFor ? st.g.fov : fovFor) });
+    animateTo({ mode: 'g', yaw: az, pitch: st.lay.ground && al > -12 ? Math.max(al, 8) : al, fov: Math.min(fovFor, st.g.fov > fovFor ? st.g.fov : fovFor) });
     if (al < 0 && st.lay.ground) {
       let rs = null;
       if (sel.type === 'star') rs = riseSet(ST[sel.ref].ra, ST[sel.ref].dec, st.lat, S.lst, -0.57);
