@@ -1100,6 +1100,11 @@ const W = {
   node(k, l) { return { k, l, x: k * B, z: l * B }; },
   neighbors(k, l) { const o = []; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = k + a, y = l + b; if (x >= 0 && x <= N && y >= 0 && y <= N) o.push([x, y]); } return o; },
 
+  // 건물 원형을 조금씩 나눠 만든다 (화면이 멈추지 않게)
+  async makeProtos(Q, onProg) {
+    const NT = [10, 16, 24][Q], NMg = [2, 3, 5][Q], all = NT + NMg; this._protos = [];
+    for (let i = 0; i < all; i++) { this._protos.push(ORIG.buildTower(i < NT ? i : 44 + i - NT, i >= NT)); onProg && onProg(i + 1, all); await new Promise(r => setTimeout(r, 0)); }
+  },
   build(scene, Q) {
     const R = rng(20261229);
     this.R = R; this.Q = Q;
@@ -1110,9 +1115,8 @@ const W = {
     // ---- 원본(cab-9-chase) 건물 원형: 층이 꺾여 들어가는 탑, 상점 1층, 옥상 설비, 비상계단, 물탱크, 철탑 ----
     
     const NT = [10, 16, 24][Q], NMg = [2, 3, 5][Q];
-    const protos = [];
-    for (let i = 0; i < NT; i++) protos.push(ORIG.buildTower(i, false));
-    for (let i = 0; i < NMg; i++) protos.push(ORIG.buildTower(44 + i, true));
+    const protos = this._protos || [];
+    for (let i = protos.length; i < NT + NMg; i++) protos.push(ORIG.buildTower(i < NT ? i : 44 + i - NT, i >= NT));
     const low = [], high = [], mega = [];
     protos.forEach((p, i) => (i >= NT ? mega : p.height < 40 ? low : high).push(i));
     this.protos = protos; 
@@ -1157,7 +1161,7 @@ const W = {
       gate.quad([x - w / 2, h, z - d / 2], [x - w / 2, h, z + d / 2], [x + w / 2, h, z + d / 2], [x + w / 2, h, z - d / 2], OM.ROOF);
     }
     this.buildings = bl;
-    const omat = OMAT.make({ oct: 4, amb: 0.3, env: 0.55 }); this.omat = omat;
+    const omat = OMAT.make({ oct: 4, amb: 0.3, env: 0.55, kind: 1 }); this.omat = omat;
     const gm = new THREE.InstancedMesh(OMAT.attrs(gate.geometry(), 1), omat, 1); OMAT.setInst(gm.geometry, 0, 4242, [.8, .8, .85], [.3, .5, 0, 0], 0); gm.setMatrixAt(0, m.identity()); gm.frustumCulled = false; scene.add(gm);
     // 블록마다 연석 있는 보도 (원본 buildSidewalkBlock, 도로 폭에 맞춘 크기)
     const blocks = []; for (let i = -3; i < N + 3; i++) for (let j = -3; j < N + 3; j++) blocks.push([i * B + B / 2, j * B + B / 2]);
@@ -1501,7 +1505,7 @@ const OMAT = {
     this.uni.uText.value = this.textTex;
     const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.6, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: opt.env || 1, side: opt.side || THREE.FrontSide });
     m.fog = false;
-    m.defines = Object.assign(m.defines || {}, { ORIG_OCT: opt.oct || 4 });
+    m.defines = Object.assign(m.defines || {}, { ORIG_OCT: opt.oct || 4, ORIG_KIND: opt.kind || 0 });
     m.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, U, this.uni, { uAmbK: { value: opt.amb || 0.35 } });
       sh.vertexShader = sh.vertexShader
@@ -1537,7 +1541,7 @@ const OMAT = {
           reflectedLight.indirectDiffuse += material.diffuseColor * (fakeLights(vWP, sNw) + vec3(.7) * uFlash) * .9;`)
         .replace('#include <fog_fragment>', 'gl_FragColor.rgb = applyFog(gl_FragColor.rgb, vWP);');
     };
-    m.customProgramCacheKey = () => 'orig' + (opt.oct || 4) + '_' + (opt.amb || 0.35);
+    m.customProgramCacheKey = () => 'orig' + (opt.oct || 4) + '_' + (opt.amb || 0.35) + '_' + (opt.kind || 0);
     this.mats.push(m);
     return m;
   },
@@ -1574,11 +1578,14 @@ float noise(vec3 p) { return noise3(p).x; }
 float fbm(vec3 p, int oct) { float a = 0.5, s = 0.0, n = 0.0; for (int i = 0; i < 6; i++) { if (i >= oct) break; s += a * noise(p); n += a; p = p * 2.03 + 17.1; a *= 0.5; } return s / n; }
 vec3 bump(vec3 N, vec3 p, float k) { return normalize(N + (noise3(p) - 0.5) * k); }
 // 원본은 선분 글꼴 거리장을 쓰지만 여기서는 글자 그림(알파)으로 대신한다
+#if ORIG_KIND != 1
 float textMask(float row, vec2 uv, float asp) {
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
   vec2 t = vec2(0.5 + (uv.x - 0.5) * asp / 8.0, (row + 1.0 - uv.y) / 8.0);
   return texture2D(uText, vec2(t.x, 1.0 - t.y)).a;
 }
+#endif
+#if ORIG_KIND != 2
 vec3 room(vec2 uv, vec3 d, float depth, uint seed, float litP, bool office) {
   vec2 cell = floor(uv), f = fract(uv); vec3 h = hash32(cell, seed), hf = hash32(vec2(floor(cell.x / 41.0), cell.y), seed + 77u);
   float on = office ? (hf.x < litP ? step(h.x, 0.86) : step(h.x, 0.07)) : step(h.x, litP);
@@ -1603,6 +1610,7 @@ vec3 room(vec2 uv, vec3 d, float depth, uint seed, float litP, bool office) {
   else if (bl > 0.62 && f.y > 1.35 - bl) c = mix(c, vec3(0.5), 0.35 + 0.6 * step(0.35, fract(f.y * 26.0)));
   return c * col * power;
 }
+#endif
 void rusty(inout Surf s, vec3 p, vec3 paint, float amount, int oct) {
   float big = fbm(p * 1.7, oct), mid = fbm(p * 7.0 + 3.1, oct), fine = noise(p * 46.0);
   float drip = fbm(vec3(p.x * 13.0, p.y * 1.1, p.z * 13.0), 3);
@@ -1615,11 +1623,14 @@ void rusty(inout Surf s, vec3 p, vec3 paint, float amount, int oct) {
   s.coat = mix(1.0, 0.45, rust); s.coatRough = mix(0.06 + 0.10 * stain, 0.24, rust);
   s.N = bump(s.N, p * 60.0, 0.65 * rust + 0.02); s.Nc = bump(s.Nc, p * 34.0, 0.22 * rust + 0.012);
 }
+#if ORIG_KIND != 1
 void droplets(inout Surf s, vec3 p, float k) {
   vec3 q = p * 42.0; ivec3 c = ivec3(floor(q)); vec3 h = hash33(c), d = fract(q) - 0.5 - (h - 0.5) * 0.4; float r = length(d);
   if (h.x < 0.5 && r < 0.36) s.Nc = normalize(s.Nc + d * 2.6 * k);
 }
 // 창: 원본 M_WINDOW/M_CURTAIN/M_SHOP 분기
+#endif
+#if ORIG_KIND != 2
 void windowSurf(inout Surf s, int mat, vec3 No, vec3 V, vec3 To, vec2 uv, uint seed, float p0, vec3 N, float time) {
   vec3 Nf = dot(No, V) > 0.0 ? -No : No; vec3 T = cross(vec3(0, 1, 0), Nf); if (dot(T, To) < 0.0) T = -T;
   bool shop = mat == 5, off = mat == 4; vec2 cs = shop ? vec2(5.7, 5.2) : off ? vec2(2.4, 3.9) : vec2(3.0, 3.4);
@@ -1646,6 +1657,7 @@ void wallSurf(inout Surf s, int mat, vec3 P, vec3 p, vec3 No, vec3 N, vec3 sp, u
   s.base = c; s.N = bump(N, sp * 11.0, mat == 1 ? 0.05 : 0.22); s.coat = 0.55 + 0.4 * up; s.coatRough = mix(0.27, 0.12, up); s.Nc = bump(N, sp * 7.0, 0.08);
   s.emit = s.base * mix(vec3(0.30, 0.205, 0.23), vec3(0.105, 0.105, 0.17), clamp(P.y / 170.0, 0.0, 1.0)) * (0.85 - 0.35 * N.y);
 }
+#endif
 Surf origSurface() {
   int mat = int(vMat + 0.5);
   vec3 P = vWP, p = vOP, No = normalize(vON); vec2 uv = vOUv; float time = uTime;
@@ -1655,7 +1667,9 @@ Surf origSurface() {
   Surf s; s.N = N; s.Nc = N; s.base = vec3(0.5); s.rough = 0.7; s.metal = 0.0; s.coat = 0.0; s.coatRough = 0.2; s.emit = vec3(0); s.emitL = vec3(0);
   uint seed = uint(vSeed + 0.5); vec3 sp = p + float(seed & 1023u) * 3.7; int oct = dist < 60.0 ? ORIG_OCT : 3; float up = clamp(N.y, 0.0, 1.0);
   vec3 icol = vCol; float p0 = vPar.x, p1 = vPar.y, p2 = vPar.z, p3 = vPar.w; int word = int(vWord + 0.5);
-  if (mat <= 2) wallSurf(s, mat, P, p, No, N, sp, seed, icol, oct);
+  if (mat < 0) {}
+#if ORIG_KIND != 2
+  else if (mat <= 2) wallSurf(s, mat, P, p, No, N, sp, seed, icol, oct);
   else if (mat <= 5) windowSurf(s, mat, No, V, To, uv, seed, p0, N, time);
   else if (mat >= 38 && mat <= 43) {
     // 먼 건물: 평평한 외벽 위에 원본과 같은 칸 좌표로 창·벽을 나눠 그린다
@@ -1674,11 +1688,13 @@ Surf origSurface() {
   else if (mat == 7) { vec2 q = P.xz, e = abs(fract(q / 1.5) - 0.5); vec3 h = hash32(floor(q / 1.5), 5u); float n = fbm(vec3(q * 2.0, 1.0), oct), d = fbm(vec3(q * 0.3, 2.0), 4);
     s.base = vec3(0.13, 0.125, 0.12) * (0.65 + 0.4 * h.x) * (0.55 + 0.9 * n); if (max(e.x, e.y) > 0.49) s.base *= 0.35; s.rough = 0.85; float pud = smoothstep(0.52, 0.62, d); s.coat = 1.0; s.coatRough = mix(0.19, 0.03, pud); s.N = bump(N, vec3(q * 30.0, 0), 0.2);
     vec3 wn = (noise3(vec3(q * 21.0, 5.0)) - 0.5) * 0.14; s.Nc = normalize(N + vec3(wn.x, 0, wn.y) * mix(1.0, 0.08, pud)); }
+#endif
   else if (mat == 9) { float n = fbm(sp * 3.0, oct); s.base = vec3(0.055, 0.057, 0.062) * (0.5 + n); s.metal = 0.6; s.rough = 0.42 + 0.2 * n; s.coat = 0.7; s.coatRough = 0.15; s.Nc = bump(N, sp * 21.0, 0.05); }
   else if (mat == 10) rusty(s, sp, vec3(0.13, 0.15, 0.15), 0.62, oct);
   else if (mat == 11) { float n = fbm(sp * 9.0, 4), pit = smoothstep(0.60, 0.74, n); s.base = mix(vec3(0.56, 0.57, 0.58), vec3(0.16, 0.06, 0.025), pit); s.metal = 1.0 - pit; s.rough = mix(0.14, 0.8, pit); s.coat = 0.5; s.coatRough = 0.08; }
   else if (mat == 12) { s.base = vec3(0.018); s.rough = 0.8; s.coat = 0.6; s.coatRough = 0.25; }
   else if (mat == 13) { s.base = vec3(0.012); s.rough = 0.5; s.coat = 0.6; s.coatRough = 0.18; }
+#if ORIG_KIND != 1
   else if (mat >= 14 && mat <= 16) {
     bool cab = mat == 15, cop = mat == 16; float side = step(0.55, abs(No.x)); vec3 paint = icol; float am = p0;
     if (cop) {
@@ -1710,15 +1726,22 @@ Surf origSurface() {
   else if (mat == 21) { vec3 c = (p1 > 0.4 || abs(No.y) > 0.6) ? vec3(0.22, 0.58, 1.0) : vec3(1.0, 0.38, 0.09); float fl = 0.75 + 0.5 * noise(vec3(p.xy * 14.0, time * 30.0)); s.base = vec3(0.05); s.emitL = mix(c, vec3(1), 0.22) * 15.0 * fl; }
   else if (mat == 25) { float d = textMask(1.0, uv, 5.0); s.emitL = mix(vec3(1.0, 0.60, 0.13) * 2.3, vec3(0.02), d); s.coat = 1.0; s.coatRough = 0.08; s.base = vec3(0.3); }
   else if (mat == 26) { float d = textMask(word == 26 ? 2.0 : word == 2 ? 4.0 : 5.0, uv, 3.0); s.base = mix(vec3(0.62, 0.58, 0.42), vec3(0.03, 0.03, 0.12), d); s.rough = 0.5; s.coat = 1.0; s.coatRough = 0.1; s.emit = s.base * 0.35; }
+#endif
+#if ORIG_KIND != 2
   else if (mat == 27) { s.emitL = vec3(1.0, 0.03, 0.015) * 26.0 * (0.25 + 0.75 * step(0.45, fract(time * 0.7 + float(seed & 7u) * 0.125))); }
   else if (mat == 28) { vec3 c = vec3(p2, p3, float(word) / 255.0); c = length(c) < 0.05 ? vec3(0.5, 0.8, 1.0) : c; s.emitL = mix(c, vec3(1), 0.10) * 2.6 * (0.35 + 0.65 * step(0.10, fract(p.y * 0.8))) * (0.7 + 0.5 * noise(vec3(p.y * 0.6, float(seed), 1.0))); }
+#endif
+#if ORIG_KIND != 1
   else if (mat == 29) { s.base = vec3(0.10, 0.035, 0.022) * (0.6 + 0.7 * fbm(sp * 14.0, 3)); s.rough = 0.55; s.emit = s.base * vec3(0.55, 0.40, 0.22); }
   else if (mat == 30) { s.base = vec3(0.42, 0.24, 0.16); s.rough = 0.5; s.emit = seed == 99u ? s.base * vec3(0.30, 0.24, 0.16) : vec3(0); }
+#endif
   else if (mat == 31) { s.base = seed == 99u ? vec3(0.06, 0.055, 0.05) : icol * (0.35 + 0.5 * fbm(sp * 6.0, 3)); s.rough = 0.95; s.coat = 0.25; s.coatRough = 0.4; if (seed == 99u) s.emit = s.base * 0.25; }
+#if ORIG_KIND != 1
   else if (mat == 32) { s.base = vec3(0.3, 0.01, 0.01); s.emitL = vec3(1.0, 0.03, 0.02) * (0.4 + 46.0 * p2); s.coat = 1.0; s.coatRough = 0.06; }
   else if (mat == 33) { s.base = vec3(0.01, 0.03, 0.3); s.emitL = vec3(0.03, 0.13, 1.0) * (0.4 + 60.0 * p3); s.coat = 1.0; s.coatRough = 0.06; }
   else if (mat == 34) { vec2 g = uv * vec2(24.0, 4.0); vec3 h = hash32(floor(g), 4u); s.emit = (h.x > 0.45 ? mix(vec3(0.1, 0.9, 0.55), vec3(1.0, 0.45, 0.08), step(0.6, h.y)) * 1.6 : vec3(0.02)) * step(0.15, fract(g.x)) * step(0.2, fract(g.y)); }
   else if (mat == 22) { s.base = vec3(0.6); s.emitL = vec3(p1, p2, p3) * 30.0; }
+#endif
   return s;
 }
 `
@@ -1805,7 +1828,7 @@ const VEH = {
   geo(key, f) { if (!this.geoCache[key]) { const g = f().geometry(); OMAT.attrs(g, 1); this.geoCache[key] = g; } return this.geoCache[key]; },
   origMesh(geo, seed, col, p, word) {
     const g = geo.clone(); OMAT.attrs(g, 1); OMAT.setInst(g, 0, seed, col, p, word); OMAT.dirty(g);
-    const m = new THREE.InstancedMesh(g, this.omat || (this.omat = OMAT.make({ oct: 5, amb: 0.5, env: 1 })), 1);
+    const m = new THREE.InstancedMesh(g, this.omat || (this.omat = OMAT.make({ oct: 5, amb: 0.5, env: 1, kind: 2 })), 1);
     m.setMatrixAt(0, new THREE.Matrix4()); m.rotation.y = Math.PI / 2; m.frustumCulled = false; return m;
   },
   thrustCones(g, pts, col, k) {
@@ -1867,7 +1890,7 @@ const VEH = {
       const taxi = R() < .1;
       civ.push({ p, seed: (R() * 65535) | 0, col: taxi ? [.75, .36, .03] : CC[(R() * CC.length) | 0], pr: [Math.pow(R(), .7) * (ground ? 1 : .8), R(), R() < .15 ? 1 : 0, 0], m: new THREE.Matrix4(), pos: new THREE.Vector3() });
     }
-    const mat = this.omat || (this.omat = OMAT.make({ oct: 5, amb: 0.5, env: 1 }));
+    const mat = this.omat || (this.omat = OMAT.make({ oct: 5, amb: 0.5, env: 1, kind: 2 }));
     const body = new THREE.Group();
     for (const p of protos) {
       const cnt = civ.filter(c => c.p === p).length; if (!cnt) continue;
@@ -2748,7 +2771,7 @@ function boot(d) {
   if (booted) return; booted = true;
   UI.load(d || {});
   if (typeof THREE === 'undefined') { $('loading').textContent = T().loadErr; return; }
-  const go = () => { try { start(); } catch (e) { console.error(e); $('loading').textContent = T().glErr + ' (' + e.message + ')'; } };
+  const go = () => { start().catch(e => { console.error(e); $('loading').textContent = T().glErr + ' (' + e.message + ')'; $('loading').classList.remove('hide'); }); };
   let fr = Promise.resolve();
   try { if (document.fonts) fr = Promise.all(['68px "Black Han Sans"', '700 56px "Chakra Petch"', '20px "Do Hyeon"'].map(f => document.fonts.load(f))).catch(() => { }); } catch (e) { }
   Promise.race([fr, new Promise(r => setTimeout(r, 2500))]).then(go);
@@ -2756,8 +2779,23 @@ function boot(d) {
   try { start(); } catch (e) { console.error(e); $('loading').textContent = T().glErr + ' (' + e.message + ')'; $('loading').classList.remove('hide'); }
 }
 
-function start() {
+// 셰이더를 백그라운드로 만들고(KHR_parallel_shader_compile) 다 될 때까지 화면을 멈추지 않고 기다린다
+async function waitShaders(msg) {
+  const gl = renderer.getContext(), ext = gl.getExtension('KHR_parallel_shader_compile');
+  renderer.compile(scene, camera);
+  const t0 = performance.now(), progs = () => renderer.info.programs || [];
+  if (ext) for (;;) {
+    const left = progs().filter(p => !gl.getProgramParameter(p.program, ext.COMPLETION_STATUS_KHR)).length;
+    if (!left) break;
+    $('loading').textContent = msg + ' ' + Math.round((performance.now() - t0) / 1000) + 's';
+    await new Promise(r => setTimeout(r, 120));
+  }
+  for (const p of progs()) if (!p._fdChecked) { p._fdChecked = true; if (!gl.getProgramParameter(p.program, gl.LINK_STATUS)) { console.error('shader link failed', p.name, gl.getProgramInfoLog(p.program)); throw new Error('shader'); } }
+}
+
+async function start() {
   const Q = +UI.set.q;
+  const say = async t => { $('loading').textContent = t; await new Promise(r => setTimeout(r, 0)); };
   const cv = $('gl');
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: Q > 0, powerPreference: 'high-performance' });
   const pr = Math.min(devicePixelRatio || 1, [1, 1.25, 2][Q]);
@@ -2766,11 +2804,17 @@ function start() {
   camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, 0.3, 3200);
   scene.add(new THREE.HemisphereLight(0x6a58b0, 0x140a1c, 0.9));
   const moon = new THREE.DirectionalLight(0x8a9cff, 0.55); moon.position.set(-300, 600, 200); scene.add(moon);
+  renderer.debug.checkShaderErrors = false; // 오류 검사는 waitShaders 에서 (검사하면 컴파일이 끝날 때까지 화면이 멈춘다)
+  await W.makeProtos(Q, (i, n) => { $('loading').textContent = `도시를 짓는 중… ${i}/${n} / Building the city… ${i}/${n}`; });
+  await say('도시를 짓는 중… / Building the city…');
   W.build(scene, Q);
   G.init(scene, Q);
-  W.captureEnv(renderer, scene); 
+  const shMsg = '그래픽 준비 중 (처음 한 번은 오래 걸릴 수 있어요) / Preparing graphics (the first time can be slow)…';
+  await waitShaders(shMsg);
+  W.captureEnv(renderer, scene);
   VEH.setEnv(U.uEnv.value);
   OMAT.setEnv(U.uEnv.value);
+  await waitShaders(shMsg);
   // 후처리: 빛 번짐 + 톤매핑 + 비네트 + 필름 입자
   try {
     const rt = new THREE.WebGLRenderTarget(innerWidth * pr, innerHeight * pr, { type: THREE.HalfFloatType });
